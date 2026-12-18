@@ -1,0 +1,577 @@
+﻿2026-12-18T08:27:33.6909668Z Current runner version: '2.338.2'
+2026-12-18T08:27:33.6932209Z ##[group]Runner Image Provisioner
+2026-12-18T08:27:33.6932942Z Hosted Compute Agent
+2026-12-18T08:27:33.6933434Z Version: 20261207.648
+2026-12-18T08:27:33.6934041Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T08:27:33.6934683Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T08:27:33.6935307Z Worker ID: {16f366b5-3632-4e0d-b379-7faee972aa4a}
+2026-12-18T08:27:33.6936131Z Region: eastus
+2026-12-18T08:27:33.6936569Z Cloud: Azure
+2026-12-18T08:27:33.6937076Z ##[endgroup]
+2026-12-18T08:27:33.6938219Z ##[group]Operating System
+2026-12-18T08:27:33.6938762Z Ubuntu
+2026-12-18T08:27:33.6939207Z 26.04.1
+2026-12-18T08:27:33.6939631Z LTS
+2026-12-18T08:27:33.6940102Z ##[endgroup]
+2026-12-18T08:27:33.6940621Z ##[group]Runner Image
+2026-12-18T08:27:33.6941132Z Image: ubuntu-26.04
+2026-12-18T08:27:33.6941606Z Version: 20261214.36.1
+2026-12-18T08:27:33.6942625Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T08:27:33.6943858Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T08:27:33.6944637Z ##[endgroup]
+2026-12-18T08:27:33.6945535Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T08:27:33.6947752Z Contents: read
+2026-12-18T08:27:33.6948287Z Metadata: read
+2026-12-18T08:27:33.6948744Z ##[endgroup]
+2026-12-18T08:27:33.6950532Z Secret source: Actions
+2026-12-18T08:27:33.6951289Z Cache mode: write
+2026-12-18T08:27:33.6952244Z Prepare workflow directory
+2026-12-18T08:27:33.7216274Z Prepare all required actions
+2026-12-18T08:27:33.7272427Z Getting action download info
+2026-12-18T08:27:34.0281619Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-18T08:27:34.3205422Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-18T08:27:34.3874767Z Download action repository 'pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413' (SHA:ea17c68df8912ef543352723c149a84f56e3d413)
+2026-12-18T08:27:34.5274096Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-18T08:27:34.7536352Z Complete job name: Astro Build for Node.js 24
+2026-12-18T08:27:34.8356325Z ##[group]Run set -euo pipefail
+2026-12-18T08:27:34.8356950Z [36;1mset -euo pipefail[0m
+2026-12-18T08:27:34.8357424Z [36;1m[[ "$SCOPE_RESULT" == "success" ]][0m
+2026-12-18T08:27:34.8357952Z [36;1m[[ "$AUDIT_RESULT" == "success" ]][0m
+2026-12-18T08:27:34.8358507Z [36;1m[[ "$SCOPE" =~ ^(docs|routine|qualifying)$ ]][0m
+2026-12-18T08:27:34.8359055Z [36;1mif [[ "$SCOPE" == "qualifying" ]]; then[0m
+2026-12-18T08:27:34.8359609Z [36;1m  [[ "$QUALIFICATION_RESULT" == "success" ]][0m
+2026-12-18T08:27:34.8360120Z [36;1melse[0m
+2026-12-18T08:27:34.8360529Z [36;1m  [[ "$QUALIFICATION_RESULT" == "skipped" ]][0m
+2026-12-18T08:27:34.8361053Z [36;1mfi[0m
+2026-12-18T08:27:34.8361504Z [36;1mif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then[0m
+2026-12-18T08:27:34.8362090Z [36;1m  [[ "$QUALITY_RELEASE_RESULT" == "success" ]][0m
+2026-12-18T08:27:34.8362584Z [36;1melse[0m
+2026-12-18T08:27:34.8363005Z [36;1m  [[ "$QUALITY_RELEASE_RESULT" == "skipped" ]][0m
+2026-12-18T08:27:34.8363542Z [36;1mfi[0m
+2026-12-18T08:27:34.8364223Z [36;1mecho "scope=$SCOPE qualification=$QUALIFICATION_RESULT quality_release=$QUALITY_RELEASE_RESULT"[0m
+2026-12-18T08:27:34.8403235Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T08:27:34.8404029Z env:
+2026-12-18T08:27:34.8404396Z   SCOPE_RESULT: success
+2026-12-18T08:27:34.8404798Z   AUDIT_RESULT: success
+2026-12-18T08:27:34.8405201Z   QUALIFICATION_RESULT: success
+2026-12-18T08:27:34.8405789Z   QUALITY_RELEASE_RESULT: skipped
+2026-12-18T08:27:34.8406242Z   EVENT_NAME: pull_request
+2026-12-18T08:27:34.8406648Z   SCOPE: qualifying
+2026-12-18T08:27:34.8407040Z ##[endgroup]
+2026-12-18T08:27:34.8522340Z scope=qualifying qualification=success quality_release=skipped
+2026-12-18T08:27:34.8695013Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-18T08:27:34.8695841Z with:
+2026-12-18T08:27:34.8696210Z   node-version: 24
+2026-12-18T08:27:34.8696605Z   check-latest: false
+2026-12-18T08:27:34.8700010Z   token: ***
+2026-12-18T08:27:34.8700410Z   package-manager-cache: true
+2026-12-18T08:27:34.8700965Z ##[endgroup]
+2026-12-18T08:27:34.9819368Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2026-12-18T08:27:35.6815997Z ##[group]Environment details
+2026-12-18T08:27:37.4075166Z node: v24.24.0
+2026-12-18T08:27:37.4075936Z npm: 11.21.3
+2026-12-18T08:27:37.4076248Z yarn: 1.22.22
+2026-12-18T08:27:37.4077226Z ##[endgroup]
+2026-12-18T08:27:37.4276744Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-18T08:27:37.4277114Z with:
+2026-12-18T08:27:37.4277352Z   ref: 03cd9c0def2bfa14d78148a4f64593bd9d804beb
+2026-12-18T08:27:37.4277636Z   fetch-depth: 0
+2026-12-18T08:27:37.4277880Z   persist-credentials: false
+2026-12-18T08:27:37.4278136Z   repository: Skyline-Gazer/Suntory
+2026-12-18T08:27:37.4280420Z   token: ***
+2026-12-18T08:27:37.4280640Z   ssh-strict: true
+2026-12-18T08:27:37.4280852Z   ssh-user: git
+2026-12-18T08:27:37.4281065Z   clean: true
+2026-12-18T08:27:37.4281300Z   sparse-checkout-cone-mode: true
+2026-12-18T08:27:37.4281581Z   fetch-tags: false
+2026-12-18T08:27:37.4281799Z   show-progress: true
+2026-12-18T08:27:37.4282013Z   lfs: false
+2026-12-18T08:27:37.4282221Z   submodules: false
+2026-12-18T08:27:37.4282447Z   set-safe-directory: true
+2026-12-18T08:27:37.4282699Z   allow-unsafe-pr-checkout: false
+2026-12-18T08:27:37.4282952Z ##[endgroup]
+2026-12-18T08:27:37.4975246Z Syncing repository: Skyline-Gazer/Suntory
+2026-12-18T08:27:37.4976855Z ##[group]Getting Git version info
+2026-12-18T08:27:37.4977810Z Working directory is '/home/runner/work/Suntory/Suntory'
+2026-12-18T08:27:37.5002351Z [command]/usr/bin/git version
+2026-12-18T08:27:37.5039603Z git version 2.56.1
+2026-12-18T08:27:37.5053817Z ##[endgroup]
+2026-12-18T08:27:37.5062392Z Temporarily overriding HOME='/home/runner/work/_temp/4d084419-3333-4ae8-af62-5bfd0ba9b268' before making global git config changes
+2026-12-18T08:27:37.5063772Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T08:27:37.5066613Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Suntory/Suntory
+2026-12-18T08:27:37.5238254Z Deleting the contents of '/home/runner/work/Suntory/Suntory'
+2026-12-18T08:27:37.5240523Z ##[group]Determining repository object format
+2026-12-18T08:27:37.5242019Z ##[endgroup]
+2026-12-18T08:27:37.5242544Z ##[group]Initializing the repository
+2026-12-18T08:27:37.5245980Z [command]/usr/bin/git init /home/runner/work/Suntory/Suntory
+2026-12-18T08:27:37.5479052Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T08:27:37.5480090Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T08:27:37.5481039Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T08:27:37.5481613Z hint: call:
+2026-12-18T08:27:37.5481935Z hint:
+2026-12-18T08:27:37.5482428Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T08:27:37.5482898Z hint:
+2026-12-18T08:27:37.5483472Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T08:27:37.5484316Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T08:27:37.5484848Z hint:
+2026-12-18T08:27:37.5485165Z hint: 	git branch -m <name>
+2026-12-18T08:27:37.5485500Z hint:
+2026-12-18T08:27:37.5486430Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T08:27:37.5501320Z Initialized empty Git repository in /home/runner/work/Suntory/Suntory/.git/
+2026-12-18T08:27:37.5511437Z [command]/usr/bin/git remote add origin https://github.com/Skyline-Gazer/Suntory
+2026-12-18T08:27:37.5568612Z ##[endgroup]
+2026-12-18T08:27:37.5569585Z ##[group]Disabling automatic garbage collection
+2026-12-18T08:27:37.5572801Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T08:27:37.5609763Z ##[endgroup]
+2026-12-18T08:27:37.5610540Z ##[group]Setting up auth
+2026-12-18T08:27:37.5611329Z Removing SSH command configuration
+2026-12-18T08:27:37.5614470Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T08:27:37.5667248Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T08:27:37.6154562Z Removing HTTP extra header
+2026-12-18T08:27:37.6156066Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T08:27:37.6178474Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T08:27:37.6462805Z Removing includeIf entries pointing to credentials config files
+2026-12-18T08:27:37.6467511Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T08:27:37.6499121Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T08:27:37.6748746Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1cf5ee08-ac26-46e1-b792-560982370dd6.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T08:27:37.6785976Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Suntory/Suntory/.git.path /home/runner/work/_temp/git-credentials-1cf5ee08-ac26-46e1-b792-560982370dd6.config
+2026-12-18T08:27:37.6815480Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1cf5ee08-ac26-46e1-b792-560982370dd6.config
+2026-12-18T08:27:37.6847942Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1cf5ee08-ac26-46e1-b792-560982370dd6.config
+2026-12-18T08:27:37.6877308Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1cf5ee08-ac26-46e1-b792-560982370dd6.config
+2026-12-18T08:27:37.6904690Z ##[endgroup]
+2026-12-18T08:27:37.6905247Z ##[group]Fetching the repository
+2026-12-18T08:27:37.6911526Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-18T08:27:41.7738249Z From https://github.com/Skyline-Gazer/Suntory
+2026-12-18T08:27:41.7739000Z  * [new branch]        audit-and-analysis          -> origin/audit-and-analysis
+2026-12-18T08:27:41.7739662Z  * [new branch]        ci/s154-delivery            -> origin/ci/s154-delivery
+2026-12-18T08:27:41.7740396Z  * [new branch]        ci/s154-g23-nc-frozen-step  -> origin/ci/s154-g23-nc-frozen-step
+2026-12-18T08:27:41.7741174Z  * [new branch]        ci/s154-g23-nc-guard-bypassed -> origin/ci/s154-g23-nc-guard-bypassed
+2026-12-18T08:27:41.7741935Z  * [new branch]        ci/s154-g23-nc-guard-missing -> origin/ci/s154-g23-nc-guard-missing
+2026-12-18T08:27:41.7742829Z  * [new branch]        ci/s154-g23-nc-invocation-missing -> origin/ci/s154-g23-nc-invocation-missing
+2026-12-18T08:27:41.7743638Z  * [new branch]        ci/s154-measure-base        -> origin/ci/s154-measure-base
+2026-12-18T08:27:41.7744288Z  * [new branch]        ci/s154-measure-docs        -> origin/ci/s154-measure-docs
+2026-12-18T08:27:41.7744998Z  * [new branch]        ci/s154-measure-routine     -> origin/ci/s154-measure-routine
+2026-12-18T08:27:41.7745866Z  * [new branch]        ci/s154-p15-bypass-9504182b -> origin/ci/s154-p15-bypass-9504182b
+2026-12-18T08:27:41.7746620Z  * [new branch]        ci/s154-p15-guard-9504182b  -> origin/ci/s154-p15-guard-9504182b
+2026-12-18T08:27:41.7747715Z  * [new branch]        ci/s154-p15-invocation-9504182b -> origin/ci/s154-p15-invocation-9504182b
+2026-12-18T08:27:41.7748600Z  * [new branch]        ci/s154-p15-nc-frozen-step-mutation -> origin/ci/s154-p15-nc-frozen-step-mutation
+2026-12-18T08:27:41.7749465Z  * [new branch]        ci/s154-p15-nc-guard-bypassed -> origin/ci/s154-p15-nc-guard-bypassed
+2026-12-18T08:27:41.7750216Z  * [new branch]        ci/s154-p15-nc-guard-missing -> origin/ci/s154-p15-nc-guard-missing
+2026-12-18T08:27:41.7751047Z  * [new branch]        ci/s154-p15-nc-invocation-missing -> origin/ci/s154-p15-nc-invocation-missing
+2026-12-18T08:27:41.7751845Z  * [new branch]        ci/s154-p15-proof           -> origin/ci/s154-p15-proof
+2026-12-18T08:27:41.7752921Z  * [new branch]        ci/simplify-decouple-ci-r9-candidate-03ed -> origin/ci/simplify-decouple-ci-r9-candidate-03ed
+2026-12-18T08:27:41.7754159Z  * [new branch]        ci/simplify-decouple-ci-r9-p15-invocation-removed -> origin/ci/simplify-decouple-ci-r9-p15-invocation-removed
+2026-12-18T08:27:41.7755475Z  * [new branch]        dependabot-github_actions-github-actions-f61d1227a2 -> origin/dependabot-github_actions-github-actions-f61d1227a2
+2026-12-18T08:27:41.7756854Z  * [new branch]        dependabot-npm_and_yarn-minor-updates-70be446ec1 -> origin/dependabot-npm_and_yarn-minor-updates-70be446ec1
+2026-12-18T08:27:41.7758048Z  * [new branch]        dependabot-npm_and_yarn-patch-updates-6d5cbcd113 -> origin/dependabot-npm_and_yarn-patch-updates-6d5cbcd113
+2026-12-18T08:27:41.7758906Z  * [new branch]        dev                         -> origin/dev
+2026-12-18T08:27:41.7759312Z  * [new branch]        docs/s154-p15-activation    -> origin/docs/s154-p15-activation
+2026-12-18T08:27:41.7759757Z  * [new branch]        evidence/s154-g23-base      -> origin/evidence/s154-g23-base
+2026-12-18T08:27:41.7760193Z  * [new branch]        evidence/s154-g23-docs      -> origin/evidence/s154-g23-docs
+2026-12-18T08:27:41.7760619Z  * [new branch]        evidence/s154-g23-routine   -> origin/evidence/s154-g23-routine
+2026-12-18T08:27:41.7761069Z  * [new branch]        evidence/s154-measure-base  -> origin/evidence/s154-measure-base
+2026-12-18T08:27:41.7761578Z  * [new branch]        evidence/s154-measure-docs  -> origin/evidence/s154-measure-docs
+2026-12-18T08:27:41.7762064Z  * [new branch]        evidence/s154-measure-routine -> origin/evidence/s154-measure-routine
+2026-12-18T08:27:41.7762472Z  * [new branch]        main                        -> origin/main
+2026-12-18T08:27:41.7763015Z  * [new tag]           archive/agent/suntory-composer-executor/7eb93aa03864 -> archive/agent/suntory-composer-executor/7eb93aa03864
+2026-12-18T08:27:41.7763698Z  * [new tag]           archive/attempt/b2-w0-errata/e1764728000-0076a2d5 -> archive/attempt/b2-w0-errata/e1764728000-0076a2d5
+2026-12-18T08:27:41.7764533Z  * [new tag]           archive/attempt/b2-w0-errata/e2-0076a2d5 -> archive/attempt/b2-w0-errata/e2-0076a2d5
+2026-12-18T08:27:41.7765506Z  * [new tag]           archive/attempt/b2-w0-errata/e3-0076a2d5 -> archive/attempt/b2-w0-errata/e3-0076a2d5
+2026-12-18T08:27:41.7766677Z  * [new tag]           archive/attempt/b2-w0-errata/tip-2026-12-10 -> archive/attempt/b2-w0-errata/tip-2026-12-10
+2026-12-18T08:27:41.7767489Z  * [new tag]           archive/attempt/b2-w0-fault-poc/e1-1f27bd93 -> archive/attempt/b2-w0-fault-poc/e1-1f27bd93
+2026-12-18T08:27:41.7768274Z  * [new tag]           archive/attempt/b2-w0-fault-poc/e1-e990baba -> archive/attempt/b2-w0-fault-poc/e1-e990baba
+2026-12-18T08:27:41.7769212Z  * [new tag]           archive/attempt/b2-w0-fault-poc/e2-692c270b -> archive/attempt/b2-w0-fault-poc/e2-692c270b
+2026-12-18T08:27:41.7770185Z  * [new tag]           archive/attempt/b2-w0-fault-poc/e3-7f6c06c5 -> archive/attempt/b2-w0-fault-poc/e3-7f6c06c5
+2026-12-18T08:27:41.7771160Z  * [new tag]           archive/attempt/b2-w0-fault-poc/e4-f48a4c50 -> archive/attempt/b2-w0-fault-poc/e4-f48a4c50
+2026-12-18T08:27:41.7772181Z  * [new tag]           archive/attempt/b2-w0-fault-poc/tip-2026-12-10 -> archive/attempt/b2-w0-fault-poc/tip-2026-12-10
+2026-12-18T08:27:41.7773395Z  * [new tag]           archive/attempt/b2-w0-gm-poc/e1796263426-6a979c22 -> archive/attempt/b2-w0-gm-poc/e1796263426-6a979c22
+2026-12-18T08:27:41.7774450Z  * [new tag]           archive/attempt/b2-w0-gm-poc/e2-6b2c7789 -> archive/attempt/b2-w0-gm-poc/e2-6b2c7789
+2026-12-18T08:27:41.7775310Z  * [new tag]           archive/attempt/b2-w0-gm-poc/e2-probe-n4 -> archive/attempt/b2-w0-gm-poc/e2-probe-n4
+2026-12-18T08:27:41.7776329Z  * [new tag]           archive/attempt/b2-w0-gm-poc/e3-0132bcc4 -> archive/attempt/b2-w0-gm-poc/e3-0132bcc4
+2026-12-18T08:27:41.7777172Z  * [new tag]           archive/attempt/b2-w0-gm-poc/e4-251278c5 -> archive/attempt/b2-w0-gm-poc/e4-251278c5
+2026-12-18T08:27:41.7778216Z  * [new tag]           archive/attempt/b2-w0-gm-poc/tip-2026-12-10 -> archive/attempt/b2-w0-gm-poc/tip-2026-12-10
+2026-12-18T08:27:41.7779165Z  * [new tag]           archive/attempt/b2-w0-lockfix/e1764753812-4638fdc9 -> archive/attempt/b2-w0-lockfix/e1764753812-4638fdc9
+2026-12-18T08:27:41.7780134Z  * [new tag]           archive/attempt/b2-w0-lockfix/e3-fd832237 -> archive/attempt/b2-w0-lockfix/e3-fd832237
+2026-12-18T08:27:41.7781118Z  * [new tag]           archive/attempt/b2-w0-perf-base/e1796263390-933fa0cd -> archive/attempt/b2-w0-perf-base/e1796263390-933fa0cd
+2026-12-18T08:27:41.7782156Z  * [new tag]           archive/attempt/b2-w0-perf-base/tip-2026-12-10 -> archive/attempt/b2-w0-perf-base/tip-2026-12-10
+2026-12-18T08:27:41.7783196Z  * [new tag]           archive/attempt/b2-w0-toolchain/e1764729031-aed6e11d -> archive/attempt/b2-w0-toolchain/e1764729031-aed6e11d
+2026-12-18T08:27:41.7784309Z  * [new tag]           archive/attempt/b2-w0-toolchain/e2-aed6e11d -> archive/attempt/b2-w0-toolchain/e2-aed6e11d
+2026-12-18T08:27:41.7785232Z  * [new tag]           archive/attempt/b2-w0-toolchain/e3-e3defeda -> archive/attempt/b2-w0-toolchain/e3-e3defeda
+2026-12-18T08:27:41.7786340Z  * [new tag]           archive/attempt/b2-w0-toolchain/tip-2026-12-10 -> archive/attempt/b2-w0-toolchain/tip-2026-12-10
+2026-12-18T08:27:41.7787425Z  * [new tag]           archive/attempt/b2-w1-attach-contain/tip-2026-12-10 -> archive/attempt/b2-w1-attach-contain/tip-2026-12-10
+2026-12-18T08:27:41.7788574Z  * [new tag]           archive/attempt/b2-w1-config-diag-sec/tip-2026-12-10 -> archive/attempt/b2-w1-config-diag-sec/tip-2026-12-10
+2026-12-18T08:27:41.7789404Z  * [new tag]           archive/attempt/b2-w1-pagefind/tip-2026-12-10 -> archive/attempt/b2-w1-pagefind/tip-2026-12-10
+2026-12-18T08:27:41.7790076Z  * [new tag]           archive/attempt/b2-w1-surfaces-feeds-index/tip-2026-12-10 -> archive/attempt/b2-w1-surfaces-feeds-index/tip-2026-12-10
+2026-12-18T08:27:41.7790779Z  * [new tag]           archive/attempt/b2-w1-tax-id-legacy/tip-2026-12-10 -> archive/attempt/b2-w1-tax-id-legacy/tip-2026-12-10
+2026-12-18T08:27:41.7791935Z  * [new tag]           archive/attempt/b2-w2-candidate-integrate/tip-2026-12-10 -> archive/attempt/b2-w2-candidate-integrate/tip-2026-12-10
+2026-12-18T08:27:41.7793028Z  * [new tag]           archive/attempt/b2-w3-qpkg-qual/tip-2026-12-10 -> archive/attempt/b2-w3-qpkg-qual/tip-2026-12-10
+2026-12-18T08:27:41.7794012Z  * [new tag]           archive/attempt/b2-w4-c3-routers/tip-2026-12-10 -> archive/attempt/b2-w4-c3-routers/tip-2026-12-10
+2026-12-18T08:27:41.7794880Z  * [new tag]           archive/attempt/b2-w4-sp01/tip-2026-12-10 -> archive/attempt/b2-w4-sp01/tip-2026-12-10
+2026-12-18T08:27:41.7795457Z  * [new tag]           archive/attempt/b2-w4-sp02/tip-2026-12-10 -> archive/attempt/b2-w4-sp02/tip-2026-12-10
+2026-12-18T08:27:41.7796167Z  * [new tag]           archive/attempt/b2-w4-sp03/tip-2026-12-10 -> archive/attempt/b2-w4-sp03/tip-2026-12-10
+2026-12-18T08:27:41.7796860Z  * [new tag]           archive/attempt/b2-w4-sp04/tip-2026-12-10 -> archive/attempt/b2-w4-sp04/tip-2026-12-10
+2026-12-18T08:27:41.7797481Z  * [new tag]           archive/attempt/b2-w4-sp05/tip-2026-12-10 -> archive/attempt/b2-w4-sp05/tip-2026-12-10
+2026-12-18T08:27:41.7798362Z  * [new tag]           archive/attempt/b2-w4-sp06/tip-2026-12-10 -> archive/attempt/b2-w4-sp06/tip-2026-12-10
+2026-12-18T08:27:41.7799491Z  * [new tag]           archive/attempt/b2-w4-sp07-base/tip-2026-12-10 -> archive/attempt/b2-w4-sp07-base/tip-2026-12-10
+2026-12-18T08:27:41.7800444Z  * [new tag]           archive/attempt/b2-w4-sp08/tip-2026-12-10 -> archive/attempt/b2-w4-sp08/tip-2026-12-10
+2026-12-18T08:27:41.7801177Z  * [new tag]           archive/attempt/b2-w4-sp09-base/tip-2026-12-10 -> archive/attempt/b2-w4-sp09-base/tip-2026-12-10
+2026-12-18T08:27:41.7801785Z  * [new tag]           archive/attempt/b2-w4-sp10/tip-2026-12-10 -> archive/attempt/b2-w4-sp10/tip-2026-12-10
+2026-12-18T08:27:41.7802435Z  * [new tag]           archive/attempt/b2-w4-sp11/tip-2026-12-10 -> archive/attempt/b2-w4-sp11/tip-2026-12-10
+2026-12-18T08:27:41.7802991Z  * [new tag]           archive/attempt/b2-w4-sp12/tip-2026-12-10 -> archive/attempt/b2-w4-sp12/tip-2026-12-10
+2026-12-18T08:27:41.7803570Z  * [new tag]           archive/attempt/b2-w5-od10-brief/tip-2026-12-10 -> archive/attempt/b2-w5-od10-brief/tip-2026-12-10
+2026-12-18T08:27:41.7804214Z  * [new tag]           archive/attempt/b2-w5-perf-proposal/tip-2026-12-10 -> archive/attempt/b2-w5-perf-proposal/tip-2026-12-10
+2026-12-18T08:27:41.7804824Z  * [new tag]           archive/attempt/b2-w5-sp07-incr/tip-2026-12-10 -> archive/attempt/b2-w5-sp07-incr/tip-2026-12-10
+2026-12-18T08:27:41.7805434Z  * [new tag]           archive/attempt/b2-w6-od08-brief/tip-2026-12-10 -> archive/attempt/b2-w6-od08-brief/tip-2026-12-10
+2026-12-18T08:27:41.7806185Z  * [new tag]           archive/attempt/b2-w6-sp09-final/tip-2026-12-10 -> archive/attempt/b2-w6-sp09-final/tip-2026-12-10
+2026-12-18T08:27:41.7806837Z  * [new tag]           archive/attempt/b2-w6-sp11-budget-gate/tip-2026-12-10 -> archive/attempt/b2-w6-sp11-budget-gate/tip-2026-12-10
+2026-12-18T08:27:41.7807565Z  * [new tag]           archive/attempt/b2-w6b-qpkg-qual/tip-2026-12-10 -> archive/attempt/b2-w6b-qpkg-qual/tip-2026-12-10
+2026-12-18T08:27:41.7808253Z  * [new tag]           archive/attempt/b2-w6b-regression/tip-2026-12-10 -> archive/attempt/b2-w6b-regression/tip-2026-12-10
+2026-12-18T08:27:41.7808922Z  * [new tag]           archive/attempt/b2-w6b-router-integrate/tip-2026-12-10 -> archive/attempt/b2-w6b-router-integrate/tip-2026-12-10
+2026-12-18T08:27:41.7809570Z  * [new tag]           archive/attempt/b2-w7-consolidate/tip-2026-12-10 -> archive/attempt/b2-w7-consolidate/tip-2026-12-10
+2026-12-18T08:27:41.7810193Z  * [new tag]           archive/attempt/b2-w7-final-accept/tip-2026-12-10 -> archive/attempt/b2-w7-final-accept/tip-2026-12-10
+2026-12-18T08:27:41.7810961Z  * [new tag]           archive/attempt/node24-negative-dev-b77f7d6f/tested-merge-2026-12-15 -> archive/attempt/node24-negative-dev-b77f7d6f/tested-merge-2026-12-15
+2026-12-18T08:27:41.7811766Z  * [new tag]           archive/attempt/node24-negative-dev-b77f7d6f/tip-2026-12-15 -> archive/attempt/node24-negative-dev-b77f7d6f/tip-2026-12-15
+2026-12-18T08:27:41.7812591Z  * [new tag]           archive/attempt/node24-negative-main-b77f7d6f/tested-merge-2026-12-15 -> archive/attempt/node24-negative-main-b77f7d6f/tested-merge-2026-12-15
+2026-12-18T08:27:41.7813420Z  * [new tag]           archive/attempt/node24-negative-main-b77f7d6f/tip-2026-12-15 -> archive/attempt/node24-negative-main-b77f7d6f/tip-2026-12-15
+2026-12-18T08:27:41.7814305Z  * [new tag]           archive/audit-and-analysis/baseline-2026-12-08 -> archive/audit-and-analysis/baseline-2026-12-08
+2026-12-18T08:27:41.7815256Z  * [new tag]           archive/c3-router-compare   -> archive/c3-router-compare
+2026-12-18T08:27:41.7816090Z  * [new tag]           archive/ci/review-closure-gate -> archive/ci/review-closure-gate
+2026-12-18T08:27:41.7816925Z  * [new tag]           archive/dispatch/devbox-phase-c-2026-12-05 -> archive/dispatch/devbox-phase-c-2026-12-05
+2026-12-18T08:27:41.7818114Z  * [new tag]           archive/dispatch/devbox-phase-d-recovery-routing-2026-12-05 -> archive/dispatch/devbox-phase-d-recovery-routing-2026-12-05
+2026-12-18T08:27:41.7819350Z  * [new tag]           archive/evidence/r2-q-gm-poc -> archive/evidence/r2-q-gm-poc
+2026-12-18T08:27:41.7820174Z  * [new tag]           archive/l5-product-spec-plan-75e2350a -> archive/l5-product-spec-plan-75e2350a
+2026-12-18T08:27:41.7821063Z  * [new tag]           archive/multica-v3-assets-4ba2e893 -> archive/multica-v3-assets-4ba2e893
+2026-12-18T08:27:41.7821888Z  * [new tag]           archive/multica-v3-assets-6afe7e42 -> archive/multica-v3-assets-6afe7e42
+2026-12-18T08:27:41.7822863Z  * [new tag]           archive/multica-v3-spec-plan-1ee43d40 -> archive/multica-v3-spec-plan-1ee43d40
+2026-12-18T08:27:41.7823647Z  * [new tag]           archive/rea-2026-12-final   -> archive/rea-2026-12-final
+2026-12-18T08:27:41.7824548Z  * [new tag]           archive/rea-2026-12/tip-2026-12-10 -> archive/rea-2026-12/tip-2026-12-10
+2026-12-18T08:27:41.7825236Z  * [new tag]           archive/rea-wp07-r0         -> archive/rea-wp07-r0
+2026-12-18T08:27:41.7826229Z  * [new tag]           archive/recovery/tmp-cleanup-20261205-7f79f46f -> archive/recovery/tmp-cleanup-20261205-7f79f46f
+2026-12-18T08:27:41.7827277Z  * [new tag]           archive/recovery/tmp-cleanup-20261205-e04a6035 -> archive/recovery/tmp-cleanup-20261205-e04a6035
+2026-12-18T08:27:41.7828347Z  * [new tag]           archive/recovery/tmp-cleanup-20261205-qfix-clean -> archive/recovery/tmp-cleanup-20261205-qfix-clean
+2026-12-18T08:27:41.7829443Z  * [new tag]           archive/recovery/tmp-cleanup-20261205-qfix-clean2 -> archive/recovery/tmp-cleanup-20261205-qfix-clean2
+2026-12-18T08:27:41.7830546Z  * [new tag]           archive/recovery/tmp-cleanup-20261205-qfix-clean3 -> archive/recovery/tmp-cleanup-20261205-qfix-clean3
+2026-12-18T08:27:41.7831574Z  * [new tag]           archive/research/integrated-cross-review -> archive/research/integrated-cross-review
+2026-12-18T08:27:41.7832527Z  * [new tag]           archive/research/p1b-planner-harness-poc -> archive/research/p1b-planner-harness-poc
+2026-12-18T08:27:41.7833427Z  * [new tag]           archive/research/product-trim-decision -> archive/research/product-trim-decision
+2026-12-18T08:27:41.7834172Z  * [new tag]           archive/research/r01        -> archive/research/r01
+2026-12-18T08:27:41.7834746Z  * [new tag]           archive/research/r02        -> archive/research/r02
+2026-12-18T08:27:41.7835325Z  * [new tag]           archive/research/r03        -> archive/research/r03
+2026-12-18T08:27:41.7836056Z  * [new tag]           archive/research/r04        -> archive/research/r04
+2026-12-18T08:27:41.7836621Z  * [new tag]           archive/research/r05        -> archive/research/r05
+2026-12-18T08:27:41.7837206Z  * [new tag]           archive/research/r06        -> archive/research/r06
+2026-12-18T08:27:41.7837806Z  * [new tag]           archive/research/r07        -> archive/research/r07
+2026-12-18T08:27:41.7838392Z  * [new tag]           archive/research/r08        -> archive/research/r08
+2026-12-18T08:27:41.7838951Z  * [new tag]           archive/research/r09        -> archive/research/r09
+2026-12-18T08:27:41.7839518Z  * [new tag]           archive/research/r10        -> archive/research/r10
+2026-12-18T08:27:41.7840106Z  * [new tag]           archive/research/r11        -> archive/research/r11
+2026-12-18T08:27:41.7840843Z  * [new tag]           archive/research/round2-neon-planning -> archive/research/round2-neon-planning
+2026-12-18T08:27:41.7841838Z  * [new tag]           archive/research/round2-neon-planning-closeout -> archive/research/round2-neon-planning-closeout
+2026-12-18T08:27:41.7842774Z  * [new tag]           archive/research/scope-closeout-p1 -> archive/research/scope-closeout-p1
+2026-12-18T08:27:41.7843595Z  * [new tag]           archive/research/scope-closeout-p2 -> archive/research/scope-closeout-p2
+2026-12-18T08:27:41.7844401Z  * [new tag]           archive/research/scope-closeout-p3 -> archive/research/scope-closeout-p3
+2026-12-18T08:27:41.7845234Z  * [new tag]           archive/research/scope-closeout-p4-a -> archive/research/scope-closeout-p4-a
+2026-12-18T08:27:41.7870926Z  * [new tag]           archive/research/scope-closeout-p4-b -> archive/research/scope-closeout-p4-b
+2026-12-18T08:27:41.7872259Z  * [new tag]           archive/research/scope-closeout-p4-c -> archive/research/scope-closeout-p4-c
+2026-12-18T08:27:41.7873188Z  * [new tag]           archive/research/scope-closeout-p4-d -> archive/research/scope-closeout-p4-d
+2026-12-18T08:27:41.7874024Z  * [new tag]           archive/research/scope-closeout-p4-e -> archive/research/scope-closeout-p4-e
+2026-12-18T08:27:41.7874665Z  * [new tag]           archive/review/devbox-phase-b-closeout-2026-12-04 -> archive/review/devbox-phase-b-closeout-2026-12-04
+2026-12-18T08:27:41.7875623Z  * [new tag]           archive/review/devbox-phase-b-qualification-2026-12-04 -> archive/review/devbox-phase-b-qualification-2026-12-04
+2026-12-18T08:27:41.7876611Z  * [new tag]           archive/review/devbox-phase-c-2026-12-05 -> archive/review/devbox-phase-c-2026-12-05
+2026-12-18T08:27:41.7877173Z  * [new tag]           archive/review/devbox-phase-d-2026-12-05 -> archive/review/devbox-phase-d-2026-12-05
+2026-12-18T08:27:41.7877844Z  * [new tag]           archive/review/devbox-phase-d-execution-neon-2026-12-05 -> archive/review/devbox-phase-d-execution-neon-2026-12-05
+2026-12-18T08:27:41.7878569Z  * [new tag]           archive/review/devbox-shared-env-rca-wp09-2026-12-04 -> archive/review/devbox-shared-env-rca-wp09-2026-12-04
+2026-12-18T08:27:41.7879380Z  * [new tag]           archive/review/final-consensus-implementation-readiness-2026-12-04 -> archive/review/final-consensus-implementation-readiness-2026-12-04
+2026-12-18T08:27:41.7880155Z  * [new tag]           archive/review/h1-stage0-preparation-2026-12-04 -> archive/review/h1-stage0-preparation-2026-12-04
+2026-12-18T08:27:41.7880797Z  * [new tag]           archive/review/h1-stage1-host-ops-2026-12-04 -> archive/review/h1-stage1-host-ops-2026-12-04
+2026-12-18T08:27:41.7881444Z  * [new tag]           archive/review/h1-stage2-qualification-2026-12-04 -> archive/review/h1-stage2-qualification-2026-12-04
+2026-12-18T08:27:41.7882126Z  * [new tag]           archive/review/neon-audit-counterreview-2026-12-04 -> archive/review/neon-audit-counterreview-2026-12-04
+2026-12-18T08:27:41.7882889Z  * [new tag]           archive/review/neon-final-implementation-readiness-2026-12-04 -> archive/review/neon-final-implementation-readiness-2026-12-04
+2026-12-18T08:27:41.7883703Z  * [new tag]           archive/review/neon-independent-audit-rebuttal-r2-2026-12-04 -> archive/review/neon-independent-audit-rebuttal-r2-2026-12-04
+2026-12-18T08:27:41.7884442Z  * [new tag]           archive/review/neon-independent-v3-audit-2026-12-04 -> archive/review/neon-independent-v3-audit-2026-12-04
+2026-12-18T08:27:41.7885210Z  * [new tag]           archive/review/neon-owner-premise-reconciliation-2026-12-04 -> archive/review/neon-owner-premise-reconciliation-2026-12-04
+2026-12-18T08:27:41.7886096Z  * [new tag]           archive/review/p1b-planner-harness-preparation -> archive/review/p1b-planner-harness-preparation
+2026-12-18T08:27:41.7886657Z  * [new tag]           archive/review/round2-p1-final -> archive/review/round2-p1-final
+2026-12-18T08:27:41.7887102Z  * [new tag]           archive/sandbox/r2-probe-n4 -> archive/sandbox/r2-probe-n4
+2026-12-18T08:27:41.7887490Z  * [new tag]           archive/sp-01-poc           -> archive/sp-01-poc
+2026-12-18T08:27:41.7887847Z  * [new tag]           archive/sp-02-evid          -> archive/sp-02-evid
+2026-12-18T08:27:41.7888195Z  * [new tag]           archive/sp-03-poc           -> archive/sp-03-poc
+2026-12-18T08:27:41.7888542Z  * [new tag]           archive/sp-04-poc           -> archive/sp-04-poc
+2026-12-18T08:27:41.7888871Z  * [new tag]           archive/sp-05-poc           -> archive/sp-05-poc
+2026-12-18T08:27:41.7889210Z  * [new tag]           archive/sp-06-poc           -> archive/sp-06-poc
+2026-12-18T08:27:41.7889546Z  * [new tag]           archive/sp-07-poc           -> archive/sp-07-poc
+2026-12-18T08:27:41.7889876Z  * [new tag]           archive/sp-08-poc           -> archive/sp-08-poc
+2026-12-18T08:27:41.7890372Z  * [new tag]           archive/sp-09-evid          -> archive/sp-09-evid
+2026-12-18T08:27:41.7890729Z  * [new tag]           archive/sp-10-evid          -> archive/sp-10-evid
+2026-12-18T08:27:41.7891085Z  * [new tag]           archive/sp-11-poc           -> archive/sp-11-poc
+2026-12-18T08:27:41.7891424Z  * [new tag]           archive/sp-12-evid          -> archive/sp-12-evid
+2026-12-18T08:27:41.7891834Z  * [new tag]           archive/wp-l5-pkg/tip-2026-12-12 -> archive/wp-l5-pkg/tip-2026-12-12
+2026-12-18T08:27:41.7892244Z  * [new tag]           pre-alpha-baseline          -> pre-alpha-baseline
+2026-12-18T08:27:41.7892581Z  * [new tag]           v0.1.0                      -> v0.1.0
+2026-12-18T08:27:41.7893027Z  * [new tag]           v0.2.1                      -> v0.2.1
+2026-12-18T08:27:41.7893318Z  * [new tag]           v0.3.0                      -> v0.3.0
+2026-12-18T08:27:41.7893603Z  * [new tag]           v0.3.1                      -> v0.3.1
+2026-12-18T08:27:41.7893881Z  * [new tag]           v0.4.0                      -> v0.4.0
+2026-12-18T08:27:41.7894176Z  * [new tag]           v0.4.1                      -> v0.4.1
+2026-12-18T08:27:41.7894454Z  * [new tag]           v0.5.0                      -> v0.5.0
+2026-12-18T08:27:41.7894731Z  * [new tag]           v0.5.1                      -> v0.5.1
+2026-12-18T08:27:41.7895814Z [command]/usr/bin/git rev-parse --verify --quiet 03cd9c0def2bfa14d78148a4f64593bd9d804beb^{object}
+2026-12-18T08:27:41.7896833Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin 03cd9c0def2bfa14d78148a4f64593bd9d804beb
+2026-12-18T08:27:41.9573029Z From https://github.com/Skyline-Gazer/Suntory
+2026-12-18T08:27:41.9573879Z  * branch              03cd9c0def2bfa14d78148a4f64593bd9d804beb -> FETCH_HEAD
+2026-12-18T08:27:41.9582902Z [command]/usr/bin/git rev-parse --verify --quiet 03cd9c0def2bfa14d78148a4f64593bd9d804beb^{object}
+2026-12-18T08:27:41.9607036Z 03cd9c0def2bfa14d78148a4f64593bd9d804beb
+2026-12-18T08:27:41.9610736Z ##[endgroup]
+2026-12-18T08:27:41.9611317Z ##[group]Determining the checkout info
+2026-12-18T08:27:41.9612018Z ##[endgroup]
+2026-12-18T08:27:41.9617277Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T08:27:41.9674874Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T08:27:41.9700834Z ##[group]Checking out the ref
+2026-12-18T08:27:41.9703908Z [command]/usr/bin/git checkout --progress --force 03cd9c0def2bfa14d78148a4f64593bd9d804beb
+2026-12-18T08:27:42.0247296Z Note: switching to '03cd9c0def2bfa14d78148a4f64593bd9d804beb'.
+2026-12-18T08:27:42.0247689Z 
+2026-12-18T08:27:42.0248090Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-18T08:27:42.0248851Z changes and commit them, and you can discard any commits you make in this
+2026-12-18T08:27:42.0249537Z state without impacting any branches by switching back to a branch.
+2026-12-18T08:27:42.0249859Z 
+2026-12-18T08:27:42.0250175Z If you want to create a new branch to retain commits you create, you may
+2026-12-18T08:27:42.0250819Z do so (now or later) by using -c with the switch command. Example:
+2026-12-18T08:27:42.0251126Z 
+2026-12-18T08:27:42.0251289Z   git switch -c <new-branch-name>
+2026-12-18T08:27:42.0251501Z 
+2026-12-18T08:27:42.0251666Z Or undo this operation with:
+2026-12-18T08:27:42.0251872Z 
+2026-12-18T08:27:42.0251985Z   git switch -
+2026-12-18T08:27:42.0252157Z 
+2026-12-18T08:27:42.0252525Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-18T08:27:42.0252895Z 
+2026-12-18T08:27:42.0253497Z HEAD is now at 03cd9c0d Merge 6f047fe758eff59b93dc958e898893cb5ba03f54 into b6eec48002f4f186b0afa840c81d1a737a90c020
+2026-12-18T08:27:42.0260941Z ##[endgroup]
+2026-12-18T08:27:42.0307654Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T08:27:42.0343647Z 03cd9c0def2bfa14d78148a4f64593bd9d804beb
+2026-12-18T08:27:42.0353449Z ##[group]Removing auth
+2026-12-18T08:27:42.0353883Z Removing SSH command configuration
+2026-12-18T08:27:42.0356561Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T08:27:42.0384649Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T08:27:42.0622218Z Removing HTTP extra header
+2026-12-18T08:27:42.0625951Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T08:27:42.0654887Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T08:27:42.0888788Z Removing includeIf entries pointing to credentials config files
+2026-12-18T08:27:42.0891721Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T08:27:42.0915136Z includeif.gitdir:/home/runner/work/Suntory/Suntory/.git.path
+2026-12-18T08:27:42.0915992Z includeif.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path
+2026-12-18T08:27:42.0916630Z includeif.gitdir:/github/workspace/.git.path
+2026-12-18T08:27:42.0917162Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T08:27:42.0922836Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Suntory/Suntory/.git.path
+2026-12-18T08:27:42.0943053Z /home/runner/work/_temp/git-credentials-1cf5ee08-ac26-46e1-b792-560982370dd6.config
+2026-12-18T08:27:42.0951160Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Suntory/Suntory/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-1cf5ee08\-ac26\-46e1\-b792\-560982370dd6\.config
+2026-12-18T08:27:42.0985400Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path
+2026-12-18T08:27:42.1007598Z /home/runner/work/_temp/git-credentials-1cf5ee08-ac26-46e1-b792-560982370dd6.config
+2026-12-18T08:27:42.1014260Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-1cf5ee08\-ac26\-46e1\-b792\-560982370dd6\.config
+2026-12-18T08:27:42.1043813Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-18T08:27:42.1063721Z /github/runner_temp/git-credentials-1cf5ee08-ac26-46e1-b792-560982370dd6.config
+2026-12-18T08:27:42.1070530Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-1cf5ee08\-ac26\-46e1\-b792\-560982370dd6\.config
+2026-12-18T08:27:42.1099122Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T08:27:42.1119637Z /github/runner_temp/git-credentials-1cf5ee08-ac26-46e1-b792-560982370dd6.config
+2026-12-18T08:27:42.1124957Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1cf5ee08\-ac26\-46e1\-b792\-560982370dd6\.config
+2026-12-18T08:27:42.1152867Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T08:27:42.1388923Z Removing credentials config '/home/runner/work/_temp/git-credentials-1cf5ee08-ac26-46e1-b792-560982370dd6.config'
+2026-12-18T08:27:42.1398357Z ##[endgroup]
+2026-12-18T08:27:42.1502353Z ##[group]Run set -euo pipefail
+2026-12-18T08:27:42.1502634Z [36;1mset -euo pipefail[0m
+2026-12-18T08:27:42.1502874Z [36;1m[[ "$EXPECTED_TARGET" =~ ^[0-9a-f]{40}$ ]][0m
+2026-12-18T08:27:42.1503169Z [36;1m[[ "$(git rev-parse HEAD)" == "$EXPECTED_TARGET" ]][0m
+2026-12-18T08:27:42.1503506Z [36;1mgit log -1 --format='commit=%H parents=%P tree=%T'[0m
+2026-12-18T08:27:42.1542346Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T08:27:42.1542629Z env:
+2026-12-18T08:27:42.1542915Z   EXPECTED_TARGET: 03cd9c0def2bfa14d78148a4f64593bd9d804beb
+2026-12-18T08:27:42.1543453Z ##[endgroup]
+2026-12-18T08:27:42.1633401Z commit=03cd9c0def2bfa14d78148a4f64593bd9d804beb parents=b6eec48002f4f186b0afa840c81d1a737a90c020 6f047fe758eff59b93dc958e898893cb5ba03f54 tree=b611b1c09f33b80aa7d4b49a782a38a40d75c647
+2026-12-18T08:27:42.1687402Z ##[group]Run pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+2026-12-18T08:27:42.1687714Z with:
+2026-12-18T08:27:42.1687885Z   run_install: false
+2026-12-18T08:27:42.1688079Z   dest: ~/setup-pnpm
+2026-12-18T08:27:42.1688257Z   cache: false
+2026-12-18T08:27:42.1688443Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-18T08:27:42.1688678Z   package_json_file: package.json
+2026-12-18T08:27:42.1688889Z   standalone: false
+2026-12-18T08:27:42.1689066Z ##[endgroup]
+2026-12-18T08:27:42.2920082Z ##[group]Running self-installer...
+2026-12-18T08:27:44.5627875Z 
+2026-12-18T08:27:44.5628555Z added 2 packages, and audited 3 packages in 2s
+2026-12-18T08:27:44.5634616Z 
+2026-12-18T08:27:44.5634771Z found 0 vulnerabilities
+2026-12-18T08:27:44.6083580Z Checking for updates...
+2026-12-18T08:27:44.7962352Z Switching pnpm from v12.3.4 to v12.23.0...
+2026-12-18T08:27:45.4246565Z Downloading @pnpm/exe.linux-x64@12.23.0: 0.00 B/27.57 MB
+2026-12-18T08:27:45.5127939Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-18T08:27:45.5128869Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-18T08:27:45.5129727Z   Virtual store is at:             node_modules/.bin/global/v11/90b-18f24bba6f70c42b-0/node_modules/.pnpm
+2026-12-18T08:27:45.7295533Z .../global/v11/90b-18f24bba6f70c42b-0    | Progress: resolved 2, reused 0, downloaded 2, added 2, done
+2026-12-18T08:27:46.1117189Z Successfully updated pnpm to v12.23.0
+2026-12-18T08:27:46.1178554Z ##[endgroup]
+2026-12-18T08:27:46.1179021Z Installation Completed!
+2026-12-18T08:27:46.1611080Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-18T08:27:46.1611402Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-18T08:27:46.1644441Z shell: /usr/bin/bash -e {0}
+2026-12-18T08:27:46.1644675Z env:
+2026-12-18T08:27:46.1644907Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T08:27:46.1645166Z ##[endgroup]
+2026-12-18T08:27:46.2416398Z ? Verifying lockfile against supply-chain policies (0/991 entries)...
+2026-12-18T08:27:46.3798412Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-18T08:27:46.3799325Z   Content-addressable store is at: /home/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-18T08:27:46.3799975Z   Virtual store is at:             node_modules/.pnpm
+2026-12-18T08:27:46.3981210Z Downloading @mermanjs/web@0.11.0: 0.00 B/7.21 MB
+2026-12-18T08:27:46.5886933Z Downloading @cloudflare/workerd-linux-64@1.20261123.1: 0.00 B/50.50 MB
+2026-12-18T08:27:46.9433332Z Downloading simple-icons@16.28.0: 0.00 B/6.49 MB
+2026-12-18T08:27:47.1428195Z Downloading @biomejs/cli-linux-x64@2.6.9: 0.00 B/35.53 MB
+2026-12-18T08:27:47.2359028Z Downloading @pagefind/linux-x64@1.6.0: 0.00 B/7.54 MB
+2026-12-18T08:27:47.2360997Z Downloading @img/sharp-libvips-linux-x64@1.3.5: 0.00 B/8.32 MB
+2026-12-18T08:27:47.2569918Z Downloading @rolldown/binding-linux-x64-gnu@1.2.19: 0.00 B/8.83 MB
+2026-12-18T08:27:47.3698433Z Downloading @mermanjs/node-linux-x64-gnu@0.11.0: 0.00 B/17.24 MB
+2026-12-18T08:27:47.3847000Z Downloading @cloudflare/workerd-linux-64@1.20261129.1: 0.00 B/51.52 MB
+2026-12-18T08:27:47.3995477Z Downloading @fontsource/zen-maru-gothic@5.3.2: 0.00 B/38.77 MB
+2026-12-18T08:27:47.5574346Z Downloading @rolldown/binding-linux-x64-gnu@1.3.4: 0.00 B/9.44 MB
+2026-12-18T08:27:47.6198449Z Downloading @img/sharp-libvips-linux-x64@1.3.4: 0.00 B/8.21 MB
+2026-12-18T08:27:48.6466904Z Progress: resolved 789, reused 0, downloaded 391, added 387
+2026-12-18T08:27:48.7189280Z ✓ Lockfile passes supply-chain policies (991/991 entries in 2.5s)
+2026-12-18T08:27:48.7227130Z Lockfile is up to date, resolution step is skipped
+2026-12-18T08:27:49.7254307Z Progress: resolved 789, reused 0, downloaded 578, added 540
+2026-12-18T08:27:50.7717358Z Progress: resolved 789, reused 0, downloaded 788, added 787
+2026-12-18T08:27:50.7850669Z Packages: +789
+2026-12-18T08:27:50.7851504Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-18T08:27:50.8338152Z Progress: resolved 789, reused 0, downloaded 789, added 789, done
+2026-12-18T08:27:50.8413556Z .../node_modules/workerd postinstall$ node install.js
+2026-12-18T08:27:50.8414012Z .../node_modules/workerd postinstall$ node install.js
+2026-12-18T08:27:50.8414416Z .../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+2026-12-18T08:27:52.4257855Z .../node_modules/workerd postinstall: Done
+2026-12-18T08:27:53.3026642Z .../node_modules/workerd postinstall: Done
+2026-12-18T08:27:53.3803389Z .../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+2026-12-18T08:27:53.8621370Z 
+2026-12-18T08:27:53.8621883Z dependencies:
+2026-12-18T08:27:53.8622315Z + @astrojs/markdown-remark 7.3.10
+2026-12-18T08:27:53.8622774Z + @astrojs/markdown-satteri 0.4.10
+2026-12-18T08:27:53.8623027Z + @astrojs/mdx 8.1.6
+2026-12-18T08:27:53.8623234Z + @astrojs/rss 4.0.20
+2026-12-18T08:27:53.8623442Z + @astrojs/sitemap 3.7.7
+2026-12-18T08:27:53.8623655Z + @astrojs/starlight 0.41.7
+2026-12-18T08:27:53.8623972Z + @expressive-code/plugin-collapsible-sections 0.44.4
+2026-12-18T08:27:53.8624323Z + @expressive-code/plugin-line-numbers 0.44.4
+2026-12-18T08:27:53.8624596Z + @fancyapps/ui 6.1.15
+2026-12-18T08:27:53.8624848Z + @fontsource-variable/noto-sans-sc 5.3.1
+2026-12-18T08:27:53.8625105Z + @fontsource/inter 5.3.2
+2026-12-18T08:27:53.8625342Z + @fontsource/jetbrains-mono 5.3.1
+2026-12-18T08:27:53.8625597Z + @fontsource/zen-maru-gothic 5.3.2
+2026-12-18T08:27:53.8626099Z + @iconify-json/fa7-brands 1.2.4
+2026-12-18T08:27:53.8626346Z + @iconify-json/fa7-regular 1.2.3
+2026-12-18T08:27:53.8626850Z + @iconify-json/fa7-solid 1.2.5
+2026-12-18T08:27:53.8627109Z + @iconify-json/material-symbols 1.2.101
+2026-12-18T08:27:53.8627350Z + @iconify-json/mdi 1.2.3
+2026-12-18T08:27:53.8627574Z + @iconify-json/mingcute 1.2.10
+2026-12-18T08:27:53.8627828Z + @iconify-json/simple-icons 1.2.105
+2026-12-18T08:27:53.8628087Z + @iconify-json/svg-spinners 1.2.4
+2026-12-18T08:27:53.8628313Z + @iconify/svelte 5.2.4
+2026-12-18T08:27:53.8628514Z + @iconify/types 2.0.0
+2026-12-18T08:27:53.8628710Z + @mermanjs/node 0.11.0
+2026-12-18T08:27:53.8628901Z + @mermanjs/web 0.11.0
+2026-12-18T08:27:53.8629154Z + @tailwindcss/typography 0.5.20
+2026-12-18T08:27:53.8629507Z + @tailwindcss/vite 4.3.5
+2026-12-18T08:27:53.8629860Z + astro-expressive-code 0.44.4
+2026-12-18T08:27:53.8630187Z + astro-icon 1.2.0
+2026-12-18T08:27:53.8630452Z + ci-info 4.5.0
+2026-12-18T08:27:53.8630714Z + dayjs 1.11.23
+2026-12-18T08:27:53.8630987Z + ec-lang-logo 1.0.5
+2026-12-18T08:27:53.8631336Z + expressive-code-collapsible 0.1.0
+2026-12-18T08:27:53.8631770Z + expressive-code-language-badge 1.1.0
+2026-12-18T08:27:53.8632072Z + github-slugger 2.0.0
+2026-12-18T08:27:53.8632266Z + gray-matter 4.0.3
+2026-12-18T08:27:53.8632460Z + hast-util-from-html 2.1.0
+2026-12-18T08:27:53.8632681Z + hastscript 9.0.3
+2026-12-18T08:27:53.8632864Z + katex 0.19.1
+2026-12-18T08:27:53.8633060Z + mdast-util-to-string 4.0.0
+2026-12-18T08:27:53.8633274Z + pagefind 1.6.0
+2026-12-18T08:27:53.8633457Z + pako 3.0.3
+2026-12-18T08:27:53.8633638Z + qrcode 1.5.4
+2026-12-18T08:27:53.8633824Z + reading-time 1.5.0
+2026-12-18T08:27:53.8634057Z + rehype-autolink-headings 7.1.0
+2026-12-18T08:27:53.8634285Z + rehype-callouts 2.2.0
+2026-12-18T08:27:53.8634496Z + rehype-code-group 2.0.1
+2026-12-18T08:27:53.8634709Z + rehype-components 0.3.0
+2026-12-18T08:27:53.8634909Z + rehype-katex 7.0.1
+2026-12-18T08:27:53.8635096Z + rehype-slug 6.0.0
+2026-12-18T08:27:53.8635353Z + remark-admonition-to-blockquote-callout 1.0.1
+2026-12-18T08:27:53.8635633Z + remark-directive 4.0.0
+2026-12-18T08:27:53.8636043Z + remark-math 6.0.0
+2026-12-18T08:27:53.8636243Z + remark-sectionize 2.1.0
+2026-12-18T08:27:53.8636444Z + sanitize-html 2.18.2
+2026-12-18T08:27:53.8636627Z + stylus 0.64.0
+2026-12-18T08:27:53.8636803Z + tailwindcss 4.3.5
+2026-12-18T08:27:53.8637166Z + takumi-js 2.22.1
+2026-12-18T08:27:53.8637359Z + unist-util-visit 5.2.0
+2026-12-18T08:27:53.8637544Z + yaml 2.9.1
+2026-12-18T08:27:53.8637637Z 
+2026-12-18T08:27:53.8637726Z devDependencies:
+2026-12-18T08:27:53.8637919Z + @astrojs/check 0.9.12
+2026-12-18T08:27:53.8638129Z + @astrojs/cloudflare 14.4.10
+2026-12-18T08:27:53.8638340Z + @astrojs/svelte 9.1.6
+2026-12-18T08:27:53.8638551Z + @astrojs/ts-plugin 1.11.0
+2026-12-18T08:27:53.8638759Z + @biomejs/biome 2.6.9
+2026-12-18T08:27:53.8638965Z + @napi-rs/wasm-runtime 1.2.7
+2026-12-18T08:27:53.8639177Z + @playwright/test 1.65.2
+2026-12-18T08:27:53.8639374Z + @types/hast 3.0.5
+2026-12-18T08:27:53.8639557Z + @types/mdast 4.0.4
+2026-12-18T08:27:53.8639755Z + @types/qrcode 1.5.6
+2026-12-18T08:27:53.8639956Z + @types/sanitize-html 2.16.2
+2026-12-18T08:27:53.8640159Z + astro 7.4.14
+2026-12-18T08:27:53.8640328Z + esbuild 0.28.2
+2026-12-18T08:27:53.8640495Z + glob 13.0.7
+2026-12-18T08:27:53.8640676Z + pinyin-pro 3.29.5
+2026-12-18T08:27:53.8640875Z + postcss-import 16.2.0
+2026-12-18T08:27:53.8641088Z + postcss-nesting 14.0.3
+2026-12-18T08:27:53.8641274Z + satteri 0.11.7
+2026-12-18T08:27:53.8641442Z + sharp 0.35.6
+2026-12-18T08:27:53.8641620Z + subset-font 2.9.0
+2026-12-18T08:27:53.8641793Z + svelte 5.59.1
+2026-12-18T08:27:53.8641958Z + tsx 4.23.15
+2026-12-18T08:27:53.8642136Z + typescript 6.0.3
+2026-12-18T08:27:53.8642324Z + wrangler 4.170.0
+2026-12-18T08:27:53.8642421Z 
+2026-12-18T08:27:53.8817299Z Done in 7.7s using pnpm v12.23.0
+2026-12-18T08:27:53.9671123Z ##[group]Run node scripts/dep-compat-ci-proof.mjs preflight
+2026-12-18T08:27:53.9671546Z [36;1mnode scripts/dep-compat-ci-proof.mjs preflight[0m
+2026-12-18T08:27:53.9704578Z shell: /usr/bin/bash -e {0}
+2026-12-18T08:27:53.9704808Z env:
+2026-12-18T08:27:53.9705036Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T08:27:53.9705352Z   L5_BASELINE: 4b9519372c18311b7a09ed38feff980aeff5d714
+2026-12-18T08:27:53.9705636Z   P15_SCOPE: qualifying
+2026-12-18T08:27:53.9706084Z   P15_TARGET_SHA: 03cd9c0def2bfa14d78148a4f64593bd9d804beb
+2026-12-18T08:27:53.9706369Z ##[endgroup]
+2026-12-18T08:27:54.0459970Z P15_GUARD_BYPASSED: reviewed run_package_tests guard changed
+2026-12-18T08:27:54.0519495Z ##[error]Process completed with exit code 1.
+2026-12-18T08:27:54.0641164Z ##[group]Run node scripts/verify-playwright-report.mjs results "$SUNTORY_PLAYWRIGHT_MODE" "$RUNNER_TEMP/playwright-results.json"
+2026-12-18T08:27:54.0642359Z [36;1mnode scripts/verify-playwright-report.mjs results "$SUNTORY_PLAYWRIGHT_MODE" "$RUNNER_TEMP/playwright-results.json"[0m
+2026-12-18T08:27:54.0676536Z shell: /usr/bin/bash -e {0}
+2026-12-18T08:27:54.0676771Z env:
+2026-12-18T08:27:54.0676996Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-18T08:27:54.0677282Z   SUNTORY_PLAYWRIGHT_MODE: qualifying
+2026-12-18T08:27:54.0677507Z ##[endgroup]
+2026-12-18T08:27:54.0987256Z ENOENT: no such file or directory, open '/home/runner/work/_temp/playwright-results.json'
+2026-12-18T08:27:54.1030828Z ##[error]Process completed with exit code 1.
+2026-12-18T08:27:54.1099610Z Post job cleanup.
+2026-12-18T08:27:54.2300930Z Pruning is unnecessary.
+2026-12-18T08:27:54.2506959Z Post job cleanup.
+2026-12-18T08:27:54.3286057Z [command]/usr/bin/git version
+2026-12-18T08:27:54.3334180Z git version 2.56.1
+2026-12-18T08:27:54.3381050Z Temporarily overriding HOME='/home/runner/work/_temp/c4ac2e43-7117-4523-9f7c-990b332a491a' before making global git config changes
+2026-12-18T08:27:54.3382413Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T08:27:54.3396265Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Suntory/Suntory
+2026-12-18T08:27:54.3419942Z Removing SSH command configuration
+2026-12-18T08:27:54.3425369Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T08:27:54.3466994Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T08:27:54.3796581Z Removing HTTP extra header
+2026-12-18T08:27:54.3797725Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T08:27:54.3850764Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T08:27:54.4099189Z Removing includeIf entries pointing to credentials config files
+2026-12-18T08:27:54.4104541Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T08:27:54.4140438Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T08:27:54.4516436Z Cleaning up orphan processes

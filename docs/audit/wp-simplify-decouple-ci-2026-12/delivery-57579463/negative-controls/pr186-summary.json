@@ -1,0 +1,16 @@
+{
+  "schema": "suntory.s154.p15-negative-control.v1",
+  "pr": 186,
+  "head": "6f047fe758eff59b93dc958e898893cb5ba03f54",
+  "run": 50254650850,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "failure",
+  "build_job": 155005792579,
+  "expected_diagnostic": "P15_GUARD_BYPASSED",
+  "observed_first_diagnostic": "2026-12-18T08:27:54.0459970Z P15_GUARD_BYPASSED: reviewed run_package_tests guard changed",
+  "build_log_sha256": "fb1109491570d337e20c8bf71353454e7945948a754ac564d83648e3a859527c",
+  "secondary_failure": "Validate Playwright execution results: playwright-results.json absent because the intentionally failed preflight stopped later browser execution",
+  "note": "Mechanical GC capture only; independent QA and Gate must verify the control."
+}

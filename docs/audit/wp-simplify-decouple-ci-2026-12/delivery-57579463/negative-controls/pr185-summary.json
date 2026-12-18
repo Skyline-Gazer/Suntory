@@ -1,0 +1,18 @@
+{
+  "schema": "suntory.s154.p15-negative-control.v1",
+  "pr": 185,
+  "head": "8fe928ee4be0192e75c27857f2d271cd512975cc",
+  "run": 50254641151,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-18T08:12:27Z",
+  "completed_at": "2026-12-18T08:37:25Z",
+  "build_job": 155010566573,
+  "expected_diagnostic": "P15_GUARD_MISSING",
+  "observed_first_diagnostic": "2026-12-18T08:37:21.7864833Z P15_GUARD_MISSING: applicability guard is missing",
+  "build_log_sha256": "d5f3c496669fad75f66b1cd711b09762d008c70a412f674c17daefdb1637fa12",
+  "secondary_failure": "Expected downstream Playwright result validation failure after the intentionally failed preflight.",
+  "note": "Mechanical GC capture only; independent QA and Gate must verify the control."
+}

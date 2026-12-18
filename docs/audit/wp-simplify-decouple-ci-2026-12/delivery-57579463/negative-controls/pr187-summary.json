@@ -1,0 +1,18 @@
+{
+  "schema": "suntory.s154.p15-negative-control.v1",
+  "pr": 187,
+  "head": "e6246be9f8988d5f497d0876eb2968a5d28f9540",
+  "run": 50254660752,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-18T08:12:35Z",
+  "completed_at": "2026-12-18T08:34:35Z",
+  "build_job": 155009186682,
+  "expected_diagnostic": "P15_FROZEN_STEP_BYPASSED",
+  "observed_first_diagnostic": "2026-12-18T08:34:32.9093717Z P15_FROZEN_STEP_BYPASSED: reviewed frozen package step changed outside the pinned blocks",
+  "build_log_sha256": "8a6538ff8ff8fcb24023006e3bcdc771d571cec1413705d8234785d49c1cfb9c",
+  "secondary_failure": "Validate Playwright execution results: expected secondary failure after the intentionally failed preflight stopped later browser execution.",
+  "note": "Mechanical GC capture only; independent QA and Gate must verify the control."
+}

@@ -57,7 +57,16 @@ Singer reported `NO_SAFE_MINIMAL_FIX` under the current contracts and hard stops
 
 ## Negative controls and current boundary
 
-PRs #184–#187 are isolated P-15 controls with expected diagnostics `P15_INVOCATION_MISSING`, `P15_GUARD_MISSING`, `P15_GUARD_BYPASSED` and `P15_FROZEN_STEP_BYPASSED`. Their hosted runs are recorded separately when complete. They are evidence-only and must never merge.
+PRs #184–#187 are isolated P-15 controls. All four runs completed with workflow failure at the intended first preflight diagnostic, followed by the expected secondary failure because browser execution did not run.
+
+| PR | Head | Run | First diagnostic | Build log SHA-256 |
+| ---: | --- | ---: | --- | --- |
+| #184 | `0e9d3237c0c51e195dbaf461301aa6f5f8508efc` | `50254630433` | `P15_INVOCATION_MISSING` | `a88ecae856c828bfecbf829fa273d47bf2afc8f6cead18ead5774bf29c16b1f3` |
+| #185 | `8fe928ee4be0192e75c27857f2d271cd512975cc` | `50254641151` | `P15_GUARD_MISSING` | `d5f3c496669fad75f66b1cd711b09762d008c70a412f674c17daefdb1637fa12` |
+| #186 | `6f047fe758eff59b93dc958e898893cb5ba03f54` | `50254650850` | `P15_GUARD_BYPASSED` | `fb1109491570d337e20c8bf71353454e7945948a754ac564d83648e3a859527c` |
+| #187 | `e6246be9f8988d5f497d0876eb2968a5d28f9540` | `50254660752` | `P15_FROZEN_STEP_BYPASSED` | `8a6538ff8ff8fcb24023006e3bcdc771d571cec1413705d8234785d49c1cfb9c` |
+
+Raw Build logs and run/job metadata are under `negative-controls/`. These PRs are evidence only and must never merge. GC capture does not establish independent acceptance.
 
 Independent QA and the sole Gate verdict remain pending until the assigned agents' quota renews. GC evidence is not substituted for either conclusion. The final unified qualification report must reconcile this package with the independent review and Gate receipt.
 

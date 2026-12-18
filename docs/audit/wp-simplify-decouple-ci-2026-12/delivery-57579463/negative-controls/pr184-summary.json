@@ -1,0 +1,18 @@
+{
+  "schema": "suntory.s154.p15-negative-control.v1",
+  "pr": 184,
+  "head": "0e9d3237c0c51e195dbaf461301aa6f5f8508efc",
+  "run": 50254630433,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "failure",
+  "created_at": "2026-12-18T08:12:22Z",
+  "completed_at": "2026-12-18T08:37:47Z",
+  "build_job": 155010767238,
+  "expected_diagnostic": "P15_INVOCATION_MISSING",
+  "observed_first_diagnostic": "2026-12-18T08:37:43.8327936Z P15_INVOCATION_MISSING: WP-L5-DEP-COMPAT invocation is missing",
+  "build_log_sha256": "a88ecae856c828bfecbf829fa273d47bf2afc8f6cead18ead5774bf29c16b1f3",
+  "secondary_failure": "Expected downstream Playwright result validation failure after the intentionally failed preflight.",
+  "note": "Mechanical GC capture only; independent QA and Gate must verify the control."
+}
