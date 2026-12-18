@@ -47,6 +47,7 @@ export type FontDefinition = {
 	options?: {
 		variants?: Array<{
 			src: string[];
+			unicodeRange?: string[];
 			weight?: string | number;
 			style?: string;
 		}>;
