@@ -13,6 +13,7 @@ import {
 import { tmpdir } from "node:os";
 import { join, join as joinPath } from "node:path";
 import { test } from "node:test";
+import sharp from "sharp";
 import { parseAllDocuments } from "yaml";
 import {
 	assertDeployAdapterAbsent,
@@ -511,7 +512,7 @@ for (const packageManager of ["npm", "pnpm"]) {
 	test(`R9-02: clean ${packageManager} consumer install builds at / and /blog/`, {
 		skip: !consumerE2e,
 		timeout: 900_000,
-	}, (t) => {
+	}, async (t) => {
 		const scratch = mkdtempSync(
 			join(scratchTmp(), `suntory-r9-${packageManager}-`),
 		);
@@ -526,10 +527,23 @@ for (const packageManager of ["npm", "pnpm"]) {
 		mkdirSync(site, { recursive: true });
 		scaffoldConsumerSite(site);
 		installThemeTarball(site, tarball, packageManager);
-		recordBuild(t, site, "/", packageManager, "clean-root");
-		assert.ok(existsSync(joinPath(site, "dist", "index.html")));
-		recordBuild(t, site, "/blog/", packageManager, "clean-blog");
-		assert.ok(existsSync(joinPath(site, "dist", "index.html")));
+		for (const [base, transition] of [
+			["/", "clean-root"],
+			["/blog/", "clean-blog"],
+		]) {
+			recordBuild(t, site, base, packageManager, transition);
+			assert.ok(existsSync(joinPath(site, "dist", "index.html")));
+			const ogPath = joinPath(site, "dist", "og", "hello.png");
+			assert.ok(
+				existsSync(ogPath),
+				`missing starter hello OG image for ${base}`,
+			);
+			const metadata = await sharp(ogPath).metadata();
+			assert.equal(metadata.format, "png");
+			assert.equal(metadata.width, 1200);
+			assert.equal(metadata.height, 630);
+			await sharp(ogPath).stats();
+		}
 		recordConsumerDependencyEvidence(site, packageManager, (line) =>
 			t.diagnostic(line),
 		);
