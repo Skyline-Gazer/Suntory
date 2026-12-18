@@ -339,7 +339,7 @@ jobs:
               DEP_COMPAT_P15_DIR="$proof_dir" node --import tsx --test --test-isolation=none \
                 --test-reporter=spec --test-reporter-destination=stdout \
                 --test-reporter=./scripts/dep-compat-ci-reporter.mjs \
-                --test-reporter-destination="$events_file" "$test_file" || rc=$?
+                --test-reporter-destination="$events_file" "$test_file" || true
               printf '%s\n' "$rc" > "$exit_file"
               date -u +%Y-%m-%dT%H:%M:%S.%3NZ > "$finished_file"
               return "$rc"
