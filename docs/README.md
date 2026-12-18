@@ -17,7 +17,7 @@
 | [`wp-l5-pkg-contract-delta-r2.md`](wp-l5-pkg-contract-delta-r2.md) | 主题包验收范围修订，涵盖文章发布和附件 |
 | [`wp-l5-r9-contract-delta-v1.1.md`](wp-l5-r9-contract-delta-v1.1.md) | R9 契约增量 v1.1（验收范围与证据修正） |
 | [`wp-l5-r9-contract-delta-v1.2.md`](wp-l5-r9-contract-delta-v1.2.md) | R9 契约增量 v1.2（Harness 与证据闭环） |
-| [`wp-l5-r9-contract-delta-v1.3.md`](wp-l5-r9-contract-delta-v1.3.md) | R9 契约增量 v1.3（资格工作流中的受保护调用；待 Owner 授权激活；见 [激活记录](contract-activation-r9-v1.3-2026-12-18.md)） |
+| [`wp-l5-r9-contract-delta-v1.3.md`](wp-l5-r9-contract-delta-v1.3.md) | R9 契约增量 v1.3（Owner 已批；[激活记录](contract-activation-r9-v1.3-2026-12-18.md) 起在裁决意义上前瞻生效；验收/集成/切换仍受记录分层前提约束） |
 | [`wp-l5-dep-compat-contract-v3.md`](wp-l5-dep-compat-contract-v3.md) | DEP-COMPAT 依赖兼容性契约 Revision 3（WP-L5-DEP-COMPAT） |
 | [`contract-activation-dep-compat-2026-12-14.md`](contract-activation-dep-compat-2026-12-14.md) | DEP-COMPAT Revision 3 激活记录 |
 | [`wp-l5-dep-compat-supported-versions.md`](wp-l5-dep-compat-supported-versions.md) | Family A 受支持版本与保留区间说明 |
