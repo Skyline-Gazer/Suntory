@@ -1,0 +1,1057 @@
+{
+  "schemaVersion": 1,
+  "kind": "s154-generation8-peer-analysis-followup",
+  "generatedAt": "2026-12-18T07:42:46.466Z",
+  "status": "COMPLETE_WITH_OPEN_LIMITATIONS",
+  "runtime": {
+    "node": "v24.22.3",
+    "semverVersion": "7.8.6",
+    "semverTreeSha256": "c1175506aa8602714942b8c4250fbb6d2547760bd213843714cb69bcdeb0625f",
+    "semverFileCount": 55,
+    "followupScriptSha256": "b6d2510b70cf0fb8e349be26ec9805ac3fbc11b5e4d5527da64a0f7708399ace"
+  },
+  "preservation": {
+    "firstAnalysisUnchanged": true,
+    "firstResultsSha256": "d6cd269134a59e4d8dfd8a5cc12315db03dd6e324bf3469dc40eae1ebf227ed6",
+    "firstReportSha256": "f1a305219a870e45bf057dabf20b53fad937b623499ea827b5bb90e519a04dcf",
+    "firstSha256SumsSha256": "190c67f883fc63964180737732c0bb394978ad77b163cc9c842dc13b713c04f9",
+    "firstEvidenceIntact": false,
+    "firstSha256SumChecks": [
+      {
+        "file": "raw/pnpm-graph.stdout.json",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "raw/npm-install.stderr.txt",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "raw/npm-install.stdout.txt",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "raw/npm-config.stdout.json",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "raw/pnpm-config.stdout.json",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "results.json",
+        "expectedSha256": "d6cd269134a59e4d8dfd8a5cc12315db03dd6e324bf3469dc40eae1ebf227ed6",
+        "actualSha256": "d6cd269134a59e4d8dfd8a5cc12315db03dd6e324bf3469dc40eae1ebf227ed6",
+        "ok": true
+      },
+      {
+        "file": "raw/npm-config.stderr.txt",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "raw/npm-graph.stderr.txt",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "raw/pnpm-config.stderr.txt",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "raw/pnpm-graph.stderr.txt",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "raw/pnpm-install.stderr.txt",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "raw/pnpm-install.stdout.txt",
+        "ok": false,
+        "reason": "missing"
+      },
+      {
+        "file": "report.md",
+        "expectedSha256": "f1a305219a870e45bf057dabf20b53fad937b623499ea827b5bb90e519a04dcf",
+        "actualSha256": "f1a305219a870e45bf057dabf20b53fad937b623499ea827b5bb90e519a04dcf",
+        "ok": true
+      },
+      {
+        "file": "raw/npm-graph.stdout.json",
+        "ok": false,
+        "reason": "missing"
+      }
+    ],
+    "firstAnalysisSanitizationNote": "The preserved first results.json contains six raw consumer path strings in root graph-node problem fields. The first analysis is preserved unchanged. This follow-up uses sanitized projections only."
+  },
+  "pack": {
+    "sha256": "3c080c30bedfa97b64cfdd25f4eaa0c79a6ae9cc1f6a01760688173722317a43",
+    "bytes": 608151,
+    "expectedSha256": "3c080c30bedfa97b64cfdd25f4eaa0c79a6ae9cc1f6a01760688173722317a43",
+    "matchesExpected": true,
+    "matchesFirstAnalysis": true
+  },
+  "tailwindOrProof": {
+    "perManager": {
+      "npm": {
+        "found": true,
+        "from": "@tailwindcss/typography@0.5.20",
+        "fromRelativePackageJson": "node_modules/@tailwindcss/typography/package.json",
+        "fromPackageJsonSha256": "2e1cd92ec6b1adf367f9d8b7fe2bfe9df0e39bedbf03107291d5a7b24330676b",
+        "peer": "tailwindcss",
+        "rawRange": ">=3.0.0 || >=4.0.0 || insiders",
+        "rangeMatchesFirstAnalysis": true,
+        "resolved": {
+          "name": "tailwindcss",
+          "version": "4.3.5",
+          "relativePackageJson": "node_modules/tailwindcss/package.json",
+          "packageJsonSha256": "0bebd8cd02b53e6b7d24bacdec146bf9461f5491b61cb06dfb5cd69c8cadea90",
+          "firstAnalysisRecordedSatisfies": false
+        },
+        "version": "4.3.5",
+        "arms": [
+          {
+            "raw": ">=3.0.0",
+            "semverValid": true,
+            "satisfies": true,
+            "classification": "stable-arm-satisfied"
+          },
+          {
+            "raw": ">=4.0.0",
+            "semverValid": true,
+            "satisfies": true,
+            "classification": "stable-arm-satisfied"
+          },
+          {
+            "raw": "insiders",
+            "semverValid": false,
+            "satisfies": null,
+            "classification": "non-semver-token"
+          }
+        ],
+        "stableArmsCombined": {
+          "range": ">=3.0.0 || >=4.0.0",
+          "semverValid": true,
+          "satisfies": true
+        },
+        "nonSemverTokens": [
+          "insiders"
+        ],
+        "fullRangeSemverValid": false,
+        "allStableArmsSatisfied": true,
+        "noWaiver": true
+      },
+      "pnpm": {
+        "found": true,
+        "from": "@tailwindcss/typography@0.5.20",
+        "fromRelativePackageJson": "node_modules/.pnpm/@tailwindcss+typography@0.5.20_tailwindcss@4.3.5/node_modules/@tailwindcss/typography/package.json",
+        "fromPackageJsonSha256": "2e1cd92ec6b1adf367f9d8b7fe2bfe9df0e39bedbf03107291d5a7b24330676b",
+        "peer": "tailwindcss",
+        "rawRange": ">=3.0.0 || >=4.0.0 || insiders",
+        "rangeMatchesFirstAnalysis": true,
+        "resolved": {
+          "name": "tailwindcss",
+          "version": "4.3.5",
+          "relativePackageJson": "node_modules/.pnpm/tailwindcss@4.3.5/node_modules/tailwindcss/package.json",
+          "packageJsonSha256": "0bebd8cd02b53e6b7d24bacdec146bf9461f5491b61cb06dfb5cd69c8cadea90",
+          "firstAnalysisRecordedSatisfies": false
+        },
+        "version": "4.3.5",
+        "arms": [
+          {
+            "raw": ">=3.0.0",
+            "semverValid": true,
+            "satisfies": true,
+            "classification": "stable-arm-satisfied"
+          },
+          {
+            "raw": ">=4.0.0",
+            "semverValid": true,
+            "satisfies": true,
+            "classification": "stable-arm-satisfied"
+          },
+          {
+            "raw": "insiders",
+            "semverValid": false,
+            "satisfies": null,
+            "classification": "non-semver-token"
+          }
+        ],
+        "stableArmsCombined": {
+          "range": ">=3.0.0 || >=4.0.0",
+          "semverValid": true,
+          "satisfies": true
+        },
+        "nonSemverTokens": [
+          "insiders"
+        ],
+        "fullRangeSemverValid": false,
+        "allStableArmsSatisfied": true,
+        "noWaiver": true
+      }
+    },
+    "bothManagersAgree": true,
+    "stableArmsSatisfiedInBoth": true,
+    "fullRangeSemverValidInBoth": false,
+    "conclusion": "Node semver verifies the stable arms >=3.0.0 and >=4.0.0 against tailwindcss@4.3.5 in both consumers. The raw range also contains the non-semver dist-tag token insiders, so the full raw range remains an open P-07 evidence limitation with no waiver."
+  },
+  "aliasProof": {
+    "perManager": {
+      "npm": {
+        "from": "@isaacs/cliui@8.0.2",
+        "fromRelativePackageJson": "node_modules/@isaacs/cliui/package.json",
+        "fromPackageJsonSha256": "b4f9cc8d09602a487dea1c227ce24777cda87e2ad8a29ab9f741214ab78dc065",
+        "records": [
+          {
+            "from": "@isaacs/cliui@8.0.2",
+            "fromRelativePackageJson": "node_modules/@isaacs/cliui/package.json",
+            "fromPackageJsonSha256": "b4f9cc8d09602a487dea1c227ce24777cda87e2ad8a29ab9f741214ab78dc065",
+            "aliasKey": "string-width-cjs",
+            "rawSpec": "npm:string-width@^4.2.0",
+            "declaredSpecMatchesFirstAnalysis": true,
+            "aliasPackage": "string-width",
+            "semverRange": "^4.2.0",
+            "resolved": {
+              "name": "string-width",
+              "version": "4.2.3",
+              "relativePackageJson": "node_modules/string-width-cjs/package.json",
+              "packageJsonSha256": "6457a02418f004fe5d3fbbb19c7cbcc1450a8b887ff9a471dc6985ac83a48d36"
+            },
+            "rangeEvaluation": {
+              "range": "^4.2.0",
+              "version": "4.2.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "aliasTargetNameMatches": true,
+            "satisfied": true,
+            "classification": "npm-alias-spec-resolved-and-satisfied"
+          },
+          {
+            "from": "@isaacs/cliui@8.0.2",
+            "fromRelativePackageJson": "node_modules/@isaacs/cliui/package.json",
+            "fromPackageJsonSha256": "b4f9cc8d09602a487dea1c227ce24777cda87e2ad8a29ab9f741214ab78dc065",
+            "aliasKey": "strip-ansi-cjs",
+            "rawSpec": "npm:strip-ansi@^6.0.1",
+            "declaredSpecMatchesFirstAnalysis": true,
+            "aliasPackage": "strip-ansi",
+            "semverRange": "^6.0.1",
+            "resolved": {
+              "name": "strip-ansi",
+              "version": "6.0.1",
+              "relativePackageJson": "node_modules/strip-ansi-cjs/package.json",
+              "packageJsonSha256": "0130850b9da0584f54cc20d3dab6365c807e9436ac78e016d5009efa99bd0530"
+            },
+            "rangeEvaluation": {
+              "range": "^6.0.1",
+              "version": "6.0.1",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "aliasTargetNameMatches": true,
+            "satisfied": true,
+            "classification": "npm-alias-spec-resolved-and-satisfied"
+          },
+          {
+            "from": "@isaacs/cliui@8.0.2",
+            "fromRelativePackageJson": "node_modules/@isaacs/cliui/package.json",
+            "fromPackageJsonSha256": "b4f9cc8d09602a487dea1c227ce24777cda87e2ad8a29ab9f741214ab78dc065",
+            "aliasKey": "wrap-ansi-cjs",
+            "rawSpec": "npm:wrap-ansi@^7.0.0",
+            "declaredSpecMatchesFirstAnalysis": true,
+            "aliasPackage": "wrap-ansi",
+            "semverRange": "^7.0.0",
+            "resolved": {
+              "name": "wrap-ansi",
+              "version": "7.0.0",
+              "relativePackageJson": "node_modules/wrap-ansi-cjs/package.json",
+              "packageJsonSha256": "0b0cf0bf62bd0cc71da2128e3269e63edd566feffdd501aa3692acd6db93c3c9"
+            },
+            "rangeEvaluation": {
+              "range": "^7.0.0",
+              "version": "7.0.0",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "aliasTargetNameMatches": true,
+            "satisfied": true,
+            "classification": "npm-alias-spec-resolved-and-satisfied"
+          }
+        ],
+        "allSatisfied": true
+      },
+      "pnpm": {
+        "from": "@isaacs/cliui@8.0.2",
+        "fromRelativePackageJson": "node_modules/.pnpm/@isaacs+cliui@8.0.2/node_modules/@isaacs/cliui/package.json",
+        "fromPackageJsonSha256": "b4f9cc8d09602a487dea1c227ce24777cda87e2ad8a29ab9f741214ab78dc065",
+        "records": [
+          {
+            "from": "@isaacs/cliui@8.0.2",
+            "fromRelativePackageJson": "node_modules/.pnpm/@isaacs+cliui@8.0.2/node_modules/@isaacs/cliui/package.json",
+            "fromPackageJsonSha256": "b4f9cc8d09602a487dea1c227ce24777cda87e2ad8a29ab9f741214ab78dc065",
+            "aliasKey": "string-width-cjs",
+            "rawSpec": "npm:string-width@^4.2.0",
+            "declaredSpecMatchesFirstAnalysis": true,
+            "aliasPackage": "string-width",
+            "semverRange": "^4.2.0",
+            "resolved": {
+              "name": "string-width",
+              "version": "4.2.3",
+              "relativePackageJson": "node_modules/.pnpm/string-width@4.2.3/node_modules/string-width/package.json",
+              "packageJsonSha256": "6457a02418f004fe5d3fbbb19c7cbcc1450a8b887ff9a471dc6985ac83a48d36"
+            },
+            "rangeEvaluation": {
+              "range": "^4.2.0",
+              "version": "4.2.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "aliasTargetNameMatches": true,
+            "satisfied": true,
+            "classification": "npm-alias-spec-resolved-and-satisfied"
+          },
+          {
+            "from": "@isaacs/cliui@8.0.2",
+            "fromRelativePackageJson": "node_modules/.pnpm/@isaacs+cliui@8.0.2/node_modules/@isaacs/cliui/package.json",
+            "fromPackageJsonSha256": "b4f9cc8d09602a487dea1c227ce24777cda87e2ad8a29ab9f741214ab78dc065",
+            "aliasKey": "strip-ansi-cjs",
+            "rawSpec": "npm:strip-ansi@^6.0.1",
+            "declaredSpecMatchesFirstAnalysis": true,
+            "aliasPackage": "strip-ansi",
+            "semverRange": "^6.0.1",
+            "resolved": {
+              "name": "strip-ansi",
+              "version": "6.0.1",
+              "relativePackageJson": "node_modules/.pnpm/strip-ansi@6.0.1/node_modules/strip-ansi/package.json",
+              "packageJsonSha256": "0130850b9da0584f54cc20d3dab6365c807e9436ac78e016d5009efa99bd0530"
+            },
+            "rangeEvaluation": {
+              "range": "^6.0.1",
+              "version": "6.0.1",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "aliasTargetNameMatches": true,
+            "satisfied": true,
+            "classification": "npm-alias-spec-resolved-and-satisfied"
+          },
+          {
+            "from": "@isaacs/cliui@8.0.2",
+            "fromRelativePackageJson": "node_modules/.pnpm/@isaacs+cliui@8.0.2/node_modules/@isaacs/cliui/package.json",
+            "fromPackageJsonSha256": "b4f9cc8d09602a487dea1c227ce24777cda87e2ad8a29ab9f741214ab78dc065",
+            "aliasKey": "wrap-ansi-cjs",
+            "rawSpec": "npm:wrap-ansi@^7.0.0",
+            "declaredSpecMatchesFirstAnalysis": true,
+            "aliasPackage": "wrap-ansi",
+            "semverRange": "^7.0.0",
+            "resolved": {
+              "name": "wrap-ansi",
+              "version": "7.0.0",
+              "relativePackageJson": "node_modules/.pnpm/wrap-ansi@7.0.0/node_modules/wrap-ansi/package.json",
+              "packageJsonSha256": "0b0cf0bf62bd0cc71da2128e3269e63edd566feffdd501aa3692acd6db93c3c9"
+            },
+            "rangeEvaluation": {
+              "range": "^7.0.0",
+              "version": "7.0.0",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "aliasTargetNameMatches": true,
+            "satisfied": true,
+            "classification": "npm-alias-spec-resolved-and-satisfied"
+          }
+        ],
+        "allSatisfied": true
+      }
+    },
+    "uniqueSpecs": [
+      {
+        "aliasKey": "string-width-cjs",
+        "rawSpec": "npm:string-width@^4.2.0",
+        "aliasPackage": "string-width",
+        "semverRange": "^4.2.0",
+        "resolvedVersionsByManager": {
+          "npm": "4.2.3",
+          "pnpm": "4.2.3"
+        },
+        "satisfiedInAllObservedManagers": true
+      },
+      {
+        "aliasKey": "strip-ansi-cjs",
+        "rawSpec": "npm:strip-ansi@^6.0.1",
+        "aliasPackage": "strip-ansi",
+        "semverRange": "^6.0.1",
+        "resolvedVersionsByManager": {
+          "npm": "6.0.1",
+          "pnpm": "6.0.1"
+        },
+        "satisfiedInAllObservedManagers": true
+      },
+      {
+        "aliasKey": "wrap-ansi-cjs",
+        "rawSpec": "npm:wrap-ansi@^7.0.0",
+        "aliasPackage": "wrap-ansi",
+        "semverRange": "^7.0.0",
+        "resolvedVersionsByManager": {
+          "npm": "7.0.0",
+          "pnpm": "7.0.0"
+        },
+        "satisfiedInAllObservedManagers": true
+      }
+    ],
+    "uniqueSpecCount": 3,
+    "allSatisfied": true,
+    "closureIssuesAfterAliasParse": 0,
+    "firstPassIssueMapping": {
+      "issueCountPerManager": 3,
+      "uniqueSpecCount": 3,
+      "cause": "The first pass evaluated npm alias dependency specs (npm:<package>@<range>) as raw semver ranges. After splitting the alias target from its semver range, all three specs resolve to matching target packages and satisfy their declared ranges in both managers."
+    }
+  },
+  "duplicateClassification": {
+    "packageLock": {
+      "relativePath": "package-lock.json",
+      "sha256": "962c8afda8de42d070b97d790a6d57b05f5f55b00a6b86f7752569a1327337bf",
+      "bytes": 376634
+    },
+    "oxideWasmPackageJson": {
+      "relativePath": "node_modules/@tailwindcss/oxide-wasm32-wasi/package.json",
+      "sha256": "f7fbfd8769992c4b48e75661a19851b5302ca87f679f949c9f69ba395a6275d2",
+      "bundleDeclarations": [
+        "@napi-rs/wasm-runtime",
+        "@emnapi/core",
+        "@emnapi/runtime",
+        "@tybys/wasm-util",
+        "@emnapi/wasi-threads",
+        "tslib"
+      ]
+    },
+    "chainPackages": [
+      {
+        "name": "suntory-theme",
+        "relativePackageJson": "node_modules/suntory-theme/package.json",
+        "packageJsonSha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615"
+      },
+      {
+        "name": "@tailwindcss/vite",
+        "relativePackageJson": "node_modules/@tailwindcss/vite/package.json",
+        "packageJsonSha256": "c26068c39e5ca3d846efa3ab6a1b2bc60f5d52d99cc6b15b10562db235db2315"
+      },
+      {
+        "name": "@tailwindcss/oxide",
+        "relativePackageJson": "node_modules/@tailwindcss/oxide/package.json",
+        "packageJsonSha256": "367d97370c4ce4e4c7ebb2720a2fd17e6da1ef53ab270220cc8a82e4bddcbc13"
+      }
+    ],
+    "entries": [
+      {
+        "name": "@emnapi/core",
+        "expectedRootVersion": "1.11.3",
+        "expectedNestedVersion": "1.11.3",
+        "root": {
+          "relativePackageJson": "node_modules/@emnapi/core/package.json",
+          "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+          "version": "1.11.3",
+          "flags": {
+            "extraneous": true,
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "1.11.3",
+            "optional": true,
+            "inBundle": false
+          },
+          "rawDiagnosticCount": 1
+        },
+        "graphNodeDuplicate": {
+          "present": true,
+          "sanitizedMatchOnly": true,
+          "countedAsDuplicate": true
+        },
+        "nested": {
+          "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core/package.json",
+          "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+          "version": "1.11.3",
+          "flags": {
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "1.11.3",
+            "optional": true,
+            "inBundle": true
+          },
+          "declaredRange": "^1.11.3",
+          "rangeEvaluation": {
+            "range": "^1.11.3",
+            "version": "1.11.3",
+            "validRange": true,
+            "validVersion": true,
+            "satisfies": true
+          },
+          "inBundleDeclaration": true
+        },
+        "declaredByChain": {
+          "suntory-theme": false,
+          "@tailwindcss/vite": false,
+          "@tailwindcss/oxide": false
+        },
+        "declaredByOxideWasm": true,
+        "rootExpected": true,
+        "nestedExpected": true,
+        "classification": "non-theme-optional-bundled-hoisting-residue"
+      },
+      {
+        "name": "@emnapi/runtime",
+        "expectedRootVersion": "1.11.3",
+        "expectedNestedVersion": "1.11.3",
+        "root": {
+          "relativePackageJson": "node_modules/@emnapi/runtime/package.json",
+          "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+          "version": "1.11.3",
+          "flags": {
+            "extraneous": true,
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "1.11.3",
+            "optional": true,
+            "inBundle": false
+          },
+          "rawDiagnosticCount": 1
+        },
+        "graphNodeDuplicate": {
+          "present": true,
+          "sanitizedMatchOnly": true,
+          "countedAsDuplicate": true
+        },
+        "nested": {
+          "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime/package.json",
+          "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+          "version": "1.11.3",
+          "flags": {
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "1.11.3",
+            "optional": true,
+            "inBundle": true
+          },
+          "declaredRange": "^1.11.3",
+          "rangeEvaluation": {
+            "range": "^1.11.3",
+            "version": "1.11.3",
+            "validRange": true,
+            "validVersion": true,
+            "satisfies": true
+          },
+          "inBundleDeclaration": true
+        },
+        "declaredByChain": {
+          "suntory-theme": false,
+          "@tailwindcss/vite": false,
+          "@tailwindcss/oxide": false
+        },
+        "declaredByOxideWasm": true,
+        "rootExpected": true,
+        "nestedExpected": true,
+        "classification": "non-theme-optional-bundled-hoisting-residue"
+      },
+      {
+        "name": "@emnapi/wasi-threads",
+        "expectedRootVersion": "1.2.3",
+        "expectedNestedVersion": "1.2.3",
+        "root": {
+          "relativePackageJson": "node_modules/@emnapi/wasi-threads/package.json",
+          "packageJsonSha256": "0b51d849aac71d228be21cd71ad380182193965e03a477e980869228c178df12",
+          "version": "1.2.3",
+          "flags": {
+            "extraneous": true,
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "1.2.3",
+            "optional": true,
+            "inBundle": false
+          },
+          "rawDiagnosticCount": 1
+        },
+        "graphNodeDuplicate": {
+          "present": true,
+          "sanitizedMatchOnly": true,
+          "countedAsDuplicate": true
+        },
+        "nested": {
+          "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/wasi-threads/package.json",
+          "packageJsonSha256": "0b51d849aac71d228be21cd71ad380182193965e03a477e980869228c178df12",
+          "version": "1.2.3",
+          "flags": {
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "1.2.3",
+            "optional": true,
+            "inBundle": true
+          },
+          "declaredRange": "^1.2.3",
+          "rangeEvaluation": {
+            "range": "^1.2.3",
+            "version": "1.2.3",
+            "validRange": true,
+            "validVersion": true,
+            "satisfies": true
+          },
+          "inBundleDeclaration": true
+        },
+        "declaredByChain": {
+          "suntory-theme": false,
+          "@tailwindcss/vite": false,
+          "@tailwindcss/oxide": false
+        },
+        "declaredByOxideWasm": true,
+        "rootExpected": true,
+        "nestedExpected": true,
+        "classification": "non-theme-optional-bundled-hoisting-residue"
+      },
+      {
+        "name": "@napi-rs/wasm-runtime",
+        "expectedRootVersion": "1.3.0",
+        "expectedNestedVersion": "1.2.2",
+        "root": {
+          "relativePackageJson": "node_modules/@napi-rs/wasm-runtime/package.json",
+          "packageJsonSha256": "dd2f212734ec7062afa1db6151afaf2d85869507de4afab3a1a4f7011aecd749",
+          "version": "1.3.0",
+          "flags": {
+            "extraneous": true,
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "1.3.0",
+            "optional": true,
+            "inBundle": false
+          },
+          "rawDiagnosticCount": 1
+        },
+        "graphNodeDuplicate": {
+          "present": true,
+          "sanitizedMatchOnly": true,
+          "countedAsDuplicate": true
+        },
+        "nested": {
+          "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime/package.json",
+          "packageJsonSha256": "6f4a99993d18e4e00859967ddb6c1dec7e71787e13fb3cc585aeedd94a2594ac",
+          "version": "1.2.2",
+          "flags": {
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "1.2.2",
+            "optional": true,
+            "inBundle": true
+          },
+          "declaredRange": "^1.2.2",
+          "rangeEvaluation": {
+            "range": "^1.2.2",
+            "version": "1.2.2",
+            "validRange": true,
+            "validVersion": true,
+            "satisfies": true
+          },
+          "inBundleDeclaration": true
+        },
+        "declaredByChain": {
+          "suntory-theme": false,
+          "@tailwindcss/vite": false,
+          "@tailwindcss/oxide": false
+        },
+        "declaredByOxideWasm": true,
+        "rootExpected": true,
+        "nestedExpected": true,
+        "classification": "non-theme-optional-bundled-hoisting-residue"
+      },
+      {
+        "name": "@tybys/wasm-util",
+        "expectedRootVersion": "0.10.5",
+        "expectedNestedVersion": "0.10.3",
+        "root": {
+          "relativePackageJson": "node_modules/@tybys/wasm-util/package.json",
+          "packageJsonSha256": "8e03a6c411bf372ecad13e7c6b227486b858b5e98daad62b5f2cf0dc4a196e2e",
+          "version": "0.10.5",
+          "flags": {
+            "extraneous": true,
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "0.10.5",
+            "optional": true,
+            "inBundle": false
+          },
+          "rawDiagnosticCount": 1
+        },
+        "graphNodeDuplicate": {
+          "present": true,
+          "sanitizedMatchOnly": true,
+          "countedAsDuplicate": true
+        },
+        "nested": {
+          "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@tybys/wasm-util/package.json",
+          "packageJsonSha256": "25f12211a053d9b47c9c4604191a8367317898a25445c8455f329a90741c5b61",
+          "version": "0.10.3",
+          "flags": {
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "0.10.3",
+            "optional": true,
+            "inBundle": true
+          },
+          "declaredRange": "^0.10.3",
+          "rangeEvaluation": {
+            "range": "^0.10.3",
+            "version": "0.10.3",
+            "validRange": true,
+            "validVersion": true,
+            "satisfies": true
+          },
+          "inBundleDeclaration": true
+        },
+        "declaredByChain": {
+          "suntory-theme": false,
+          "@tailwindcss/vite": false,
+          "@tailwindcss/oxide": false
+        },
+        "declaredByOxideWasm": true,
+        "rootExpected": true,
+        "nestedExpected": true,
+        "classification": "non-theme-optional-bundled-hoisting-residue"
+      },
+      {
+        "name": "tslib",
+        "expectedRootVersion": "2.9.1",
+        "expectedNestedVersion": "2.8.1",
+        "root": {
+          "relativePackageJson": "node_modules/tslib/package.json",
+          "packageJsonSha256": "7e9ccc6977540dd94f86f98d0ab9ac405cd3507ac5a2c34752498b250718366b",
+          "version": "2.9.1",
+          "flags": {
+            "extraneous": true,
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "2.9.1",
+            "optional": true,
+            "inBundle": false
+          },
+          "rawDiagnosticCount": 1
+        },
+        "graphNodeDuplicate": {
+          "present": true,
+          "sanitizedMatchOnly": true,
+          "countedAsDuplicate": true
+        },
+        "nested": {
+          "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/tslib/package.json",
+          "packageJsonSha256": "f02b4851df316f29bdfcd404aa1eb41e4e216b5859015f81fcd3e91caf8be931",
+          "version": "2.8.1",
+          "flags": {
+            "overridden": false
+          },
+          "lockEntry": {
+            "version": "2.8.1",
+            "optional": true,
+            "inBundle": true
+          },
+          "declaredRange": "^2.8.1",
+          "rangeEvaluation": {
+            "range": "^2.8.1",
+            "version": "2.8.1",
+            "validRange": true,
+            "validVersion": true,
+            "satisfies": true
+          },
+          "inBundleDeclaration": true
+        },
+        "declaredByChain": {
+          "suntory-theme": false,
+          "@tailwindcss/vite": false,
+          "@tailwindcss/oxide": false
+        },
+        "declaredByOxideWasm": true,
+        "rootExpected": true,
+        "nestedExpected": true,
+        "classification": "non-theme-optional-bundled-hoisting-residue"
+      }
+    ],
+    "summary": {
+      "firstPassRootProblemCount": 6,
+      "firstPassThemeAttributableRootProblemCount": 6,
+      "firstPassThemeAttributableGraphNodeDuplicateCount": 6,
+      "firstPassResidueRootUnclassifiedCount": 6,
+      "firstPassThemeAttributableTotal": 12,
+      "firstPassUnclassifiedTotal": 6,
+      "uniqueDiagnosticCount": 6,
+      "correctedClassifiedCount": 6,
+      "correctedThemeAttributableCount": 0,
+      "correctedUnclassifiedCount": 0,
+      "duplicateExplanation": "The first pass emitted each of the six npm extraneous root residue diagnostics twice, once from root.problems and once from the matching root graph node, and also emitted a residue.root unclassified entry. It then treated the two duplicated sets as theme-attributable because the full theme closure contains @tailwindcss/oxide-wasm32-wasi and nested @napi-rs/wasm-runtime peer names. The top chain packages suntory-theme, @tailwindcss/vite and @tailwindcss/oxide do not declare the residue. The corrected classification is six unique non-theme-optional-bundled-hoisting-residue diagnostics with zero theme-attributable and zero unclassified entries."
+    }
+  },
+  "peerSupply": {
+    "perManager": {
+      "npm": {
+        "residueInternalEdges": [
+          {
+            "from": "@napi-rs/wasm-runtime@1.3.0",
+            "fromRelativePackageJson": "node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "dd2f212734ec7062afa1db6151afaf2d85869507de4afab3a1a4f7011aecd749",
+            "inThemeClosure": false,
+            "peer": "@emnapi/core",
+            "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+            "resolved": {
+              "name": "@emnapi/core",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/@emnapi/core/package.json",
+              "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+              "isRootResidue": true,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          },
+          {
+            "from": "@napi-rs/wasm-runtime@1.3.0",
+            "fromRelativePackageJson": "node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "dd2f212734ec7062afa1db6151afaf2d85869507de4afab3a1a4f7011aecd749",
+            "inThemeClosure": false,
+            "peer": "@emnapi/runtime",
+            "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+            "resolved": {
+              "name": "@emnapi/runtime",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/@emnapi/runtime/package.json",
+              "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+              "isRootResidue": true,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          }
+        ],
+        "themeNapiNestedPeerEdges": [
+          {
+            "from": "@napi-rs/wasm-runtime@1.2.2",
+            "fromRelativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "6f4a99993d18e4e00859967ddb6c1dec7e71787e13fb3cc585aeedd94a2594ac",
+            "inThemeClosure": true,
+            "peer": "@emnapi/core",
+            "range": "^1.7.1 || ^2.0.0-alpha.3",
+            "resolved": {
+              "name": "@emnapi/core",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core/package.json",
+              "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+              "isRootResidue": false,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || ^2.0.0-alpha.3",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          },
+          {
+            "from": "@napi-rs/wasm-runtime@1.2.2",
+            "fromRelativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "6f4a99993d18e4e00859967ddb6c1dec7e71787e13fb3cc585aeedd94a2594ac",
+            "inThemeClosure": true,
+            "peer": "@emnapi/runtime",
+            "range": "^1.7.1 || ^2.0.0-alpha.3",
+            "resolved": {
+              "name": "@emnapi/runtime",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime/package.json",
+              "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+              "isRootResidue": false,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || ^2.0.0-alpha.3",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          }
+        ],
+        "themeChainRootResidueSupply": [],
+        "anyRootResiduePeerSupply": [
+          {
+            "from": "@napi-rs/wasm-runtime@1.3.0",
+            "fromRelativePackageJson": "node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "dd2f212734ec7062afa1db6151afaf2d85869507de4afab3a1a4f7011aecd749",
+            "inThemeClosure": false,
+            "peer": "@emnapi/core",
+            "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+            "resolved": {
+              "name": "@emnapi/core",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/@emnapi/core/package.json",
+              "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+              "isRootResidue": true,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          },
+          {
+            "from": "@napi-rs/wasm-runtime@1.3.0",
+            "fromRelativePackageJson": "node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "dd2f212734ec7062afa1db6151afaf2d85869507de4afab3a1a4f7011aecd749",
+            "inThemeClosure": false,
+            "peer": "@emnapi/runtime",
+            "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+            "resolved": {
+              "name": "@emnapi/runtime",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/@emnapi/runtime/package.json",
+              "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+              "isRootResidue": true,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          }
+        ]
+      },
+      "pnpm": {
+        "residueInternalEdges": [],
+        "themeNapiNestedPeerEdges": [
+          {
+            "from": "@napi-rs/wasm-runtime@1.2.2",
+            "fromRelativePackageJson": "node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "6f4a99993d18e4e00859967ddb6c1dec7e71787e13fb3cc585aeedd94a2594ac",
+            "inThemeClosure": true,
+            "peer": "@emnapi/core",
+            "range": "^1.7.1 || ^2.0.0-alpha.3",
+            "resolved": {
+              "name": "@emnapi/core",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/core/package.json",
+              "packageJsonSha256": "5f6c9983ad8df7cb10b75d06c9483ee7f53109d093dc27a2781799388337323b",
+              "isRootResidue": false,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || ^2.0.0-alpha.3",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          },
+          {
+            "from": "@napi-rs/wasm-runtime@1.2.2",
+            "fromRelativePackageJson": "node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@napi-rs/wasm-runtime/package.json",
+            "fromPackageJsonSha256": "6f4a99993d18e4e00859967ddb6c1dec7e71787e13fb3cc585aeedd94a2594ac",
+            "inThemeClosure": true,
+            "peer": "@emnapi/runtime",
+            "range": "^1.7.1 || ^2.0.0-alpha.3",
+            "resolved": {
+              "name": "@emnapi/runtime",
+              "version": "1.11.3",
+              "relativePackageJson": "node_modules/.pnpm/@tailwindcss+oxide-wasm32-wasi@4.3.5/node_modules/@tailwindcss/oxide-wasm32-wasi/node_modules/@emnapi/runtime/package.json",
+              "packageJsonSha256": "751db16171cb4d111905122be8a4c0dc2b5c82e6ba2a590ca24fbc6cca048f93",
+              "isRootResidue": false,
+              "outsideConsumer": false
+            },
+            "rangeEvaluation": {
+              "range": "^1.7.1 || ^2.0.0-alpha.3",
+              "version": "1.11.3",
+              "validRange": true,
+              "validVersion": true,
+              "satisfies": true
+            },
+            "satisfied": true
+          }
+        ],
+        "themeChainRootResidueSupply": [],
+        "anyRootResiduePeerSupply": []
+      }
+    },
+    "summary": {
+      "anyRootResidueSuppliesPeer": true,
+      "anyRootResiduePeerSupplyCount": 2,
+      "residueInternalSatisfiedCount": 2,
+      "themeChainRootResiduePeerSupplyCount": 0,
+      "themeChainRootResidueSuppliesPeer": false,
+      "themeNestedNapiPeerCount": 4,
+      "themeNestedNapiPeersSatisfied": true,
+      "themeNestedNapiTargetsNestedCopies": true,
+      "distinction": "The two satisfied root-residue peer edges are internal to the npm root hoisting-residue cluster: root extraneous @napi-rs/wasm-runtime@1.3.0 resolves @emnapi/core and @emnapi/runtime peers to root extraneous copies. No root residue supplies any peer to the theme dependency closure. The theme closure's @napi-rs/wasm-runtime@1.2.2 resolves its @emnapi peers to nested copies under @tailwindcss/oxide-wasm32-wasi in both managers."
+    }
+  },
+  "verdicts": {
+    "P-06": {
+      "status": "PASS",
+      "summary": "No theme-attributable peer diagnostic remains. All theme-chain peers resolve inside the consumer. The two satisfied root-residue peer edges are residue-internal and do not supply a theme peer."
+    },
+    "P-07": {
+      "status": "OPEN_LIMITATION",
+      "summary": "Manager versions, commands, exits, graphs, configs, and raw artifacts are hash-verified. The insiders token prevents full-range Node-semver proof, and no full install-time environment snapshot is present. No waiver."
+    },
+    "P-08": {
+      "status": "PASS",
+      "summary": "The six npm diagnostics are one unique set of expected non-theme optional bundled hoisting residue entries. The six graph-node entries are duplicates. Corrected unclassified count is zero and corrected theme-attributable diagnostic count is zero."
+    },
+    "P-17": {
+      "status": "PASS",
+      "summary": "The pre-existing katex override remains enumerated and nonparticipating in astro, MDX, and markdown-satteri peer resolution. Consumer configs contain no override, resolution, suppression, or forced-install setting."
+    }
+  },
+  "openGaps": [
+    "P-07 full-range proof remains limited: @tailwindcss/typography declares tailwindcss peer range >=3.0.0 || >=4.0.0 || insiders. Node semver cannot parse the insiders dist-tag token. The stable arms independently satisfy tailwindcss@4.3.5, and no waiver is applied to the raw range.",
+    "P-07 environment evidence remains limited: the matrix ledger records env_overrides=null for install, config, and graph commands and effective config shows strict enforcement, but no full install-time environment snapshot was captured."
+  ]
+}

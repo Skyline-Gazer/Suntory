@@ -1,0 +1,44 @@
+{
+  "schema": "suntory.s154.delivery.qa-summary.v1",
+  "generated_at": "2026-12-18T07:45:21.766Z",
+  "reviewer": "Codex GC (mechanical execution; independent QA pending)",
+  "role": "gc_evidence_capture",
+  "routing": "not_independent",
+  "independence": "GC mechanical capture; not an independent QA or Gate verdict",
+  "candidate": {
+    "commit": "57579463a7b72a82cf66c1a3466f5973d5ea1685",
+    "tree": "b4f60fa73221e7962dcefbb68f558c9a0ef7ed59",
+    "worktree": "<CANDIDATE_ROOT>"
+  },
+  "execution_boundary": {
+    "production_module": "scripts/check-dep-peer-compat.mjs",
+    "node_version": "v24.22.3",
+    "installs": false,
+    "builds": false,
+    "qualification_reruns": false,
+    "product_writes": false,
+    "private_output_root": "<QA_CONTROLS_ROOT>"
+  },
+  "results": {
+    "p13": "PASS",
+    "p14": "PASS",
+    "nc1": "PASS",
+    "nc2": "PASS",
+    "nc3": "PASS",
+    "positive_restorations": "PASS",
+    "originals_unchanged": true
+  },
+  "semantic_notes": [
+    "A machine_result of FAIL means the production export did not meet the expected fail-closed behavior in at least one exercised subcheck.",
+    "Standalone exported helper results are not treated as integrated consumer-tree detection.",
+    "P-13, P-14, NC-1, NC-2 and NC-3 receipts do not create a Gate verdict, activation, qualification credit or acceptance of missing §2.1 evidence."
+  ],
+  "receipt_hashes": {
+    "receipts/p13.json": "e92a9f2a043f953da383e7f5574ef242e97c923910d11c4e94ac4ac50ac20b9c",
+    "receipts/p14.json": "7f5d39b304817500ad15bde48c45f1e78a63e0d323277ad7a9acb91fc69f5917",
+    "receipts/nc1.json": "0041d7817b91befa446f45a96f9894f20d5967bac690a0d8d96cb2b76c97c5ac",
+    "receipts/nc2.json": "6a4cb108398cefb74cd4f7a1854c91d5d4cf2c6b84b9f8e02dee53d94db8d641",
+    "receipts/nc3.json": "77a809b4f59a83872845add1b407aed4d83394a80aba87f903684d30d5570aa3",
+    "receipts/positive-restoration.json": "fc1dd433d4dd7160cd045d271fa035fdc91bda335da2b3c8c5ef3974584bf8d7"
+  }
+}

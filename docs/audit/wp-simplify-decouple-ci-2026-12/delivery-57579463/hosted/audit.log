@@ -1,0 +1,232 @@
+﻿2026-12-18T07:26:17.2868459Z Current runner version: '2.338.2'
+2026-12-18T07:26:17.2888713Z ##[group]Runner Image Provisioner
+2026-12-18T07:26:17.2889498Z Hosted Compute Agent
+2026-12-18T07:26:17.2889982Z Version: 20261207.648
+2026-12-18T07:26:17.2890513Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T07:26:17.2891312Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T07:26:17.2891876Z Worker ID: {c8380e25-6686-40fe-b89c-3f891bf64ece}
+2026-12-18T07:26:17.2892518Z Region: eastus2
+2026-12-18T07:26:17.2892964Z Cloud: Azure
+2026-12-18T07:26:17.2893419Z ##[endgroup]
+2026-12-18T07:26:17.2894794Z ##[group]Operating System
+2026-12-18T07:26:17.2895310Z Ubuntu
+2026-12-18T07:26:17.2895804Z 26.04.1
+2026-12-18T07:26:17.2896247Z LTS
+2026-12-18T07:26:17.2896704Z ##[endgroup]
+2026-12-18T07:26:17.2897197Z ##[group]Runner Image
+2026-12-18T07:26:17.2897690Z Image: ubuntu-26.04
+2026-12-18T07:26:17.2898214Z Version: 20261214.36.1
+2026-12-18T07:26:17.2899244Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T07:26:17.2900454Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T07:26:17.2901404Z ##[endgroup]
+2026-12-18T07:26:17.2902355Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T07:26:17.2904122Z Contents: read
+2026-12-18T07:26:17.2904668Z Metadata: read
+2026-12-18T07:26:17.2905135Z ##[endgroup]
+2026-12-18T07:26:17.2906930Z Secret source: Actions
+2026-12-18T07:26:17.2907744Z Cache mode: write
+2026-12-18T07:26:17.2908323Z Prepare workflow directory
+2026-12-18T07:26:17.3171854Z Prepare all required actions
+2026-12-18T07:26:17.3227626Z Getting action download info
+2026-12-18T07:26:17.5929241Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-18T07:26:17.6921769Z Download action repository 'actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-18T07:26:17.9379497Z Uses: Skyline-Gazer/Suntory/.github/workflows/asset-provenance.yml@refs/pull/175/merge (16242a891e1d13ca00ee516e95dd9f2ec6c96c80)
+2026-12-18T07:26:17.9384509Z ##[group] Inputs
+2026-12-18T07:26:17.9384997Z   target_sha: 16242a891e1d13ca00ee516e95dd9f2ec6c96c80
+2026-12-18T07:26:17.9385518Z ##[endgroup]
+2026-12-18T07:26:17.9385881Z Complete job name: audit / audit
+2026-12-18T07:26:18.0177880Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-18T07:26:18.0179022Z with:
+2026-12-18T07:26:18.0179571Z   persist-credentials: false
+2026-12-18T07:26:18.0180250Z   ref: 16242a891e1d13ca00ee516e95dd9f2ec6c96c80
+2026-12-18T07:26:18.0181231Z   repository: Skyline-Gazer/Suntory
+2026-12-18T07:26:18.0186370Z   token: ***
+2026-12-18T07:26:18.0186949Z   ssh-strict: true
+2026-12-18T07:26:18.0187532Z   ssh-user: git
+2026-12-18T07:26:18.0188047Z   clean: true
+2026-12-18T07:26:18.0188564Z   sparse-checkout-cone-mode: true
+2026-12-18T07:26:18.0189200Z   fetch-depth: 1
+2026-12-18T07:26:18.0189780Z   fetch-tags: false
+2026-12-18T07:26:18.0190371Z   show-progress: true
+2026-12-18T07:26:18.0191098Z   lfs: false
+2026-12-18T07:26:18.0191619Z   submodules: false
+2026-12-18T07:26:18.0192173Z   set-safe-directory: true
+2026-12-18T07:26:18.0192793Z   allow-unsafe-pr-checkout: false
+2026-12-18T07:26:18.0193738Z ##[endgroup]
+2026-12-18T07:26:18.1028128Z Syncing repository: Skyline-Gazer/Suntory
+2026-12-18T07:26:18.1029642Z ##[group]Getting Git version info
+2026-12-18T07:26:18.1030451Z Working directory is '/home/runner/work/Suntory/Suntory'
+2026-12-18T07:26:18.1031831Z [command]/usr/bin/git version
+2026-12-18T07:26:18.1043903Z git version 2.56.1
+2026-12-18T07:26:18.1091892Z ##[endgroup]
+2026-12-18T07:26:18.1101226Z Temporarily overriding HOME='/home/runner/work/_temp/8409a9e4-e28b-457e-903e-05f2c9b01420' before making global git config changes
+2026-12-18T07:26:18.1102917Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T07:26:18.1105286Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Suntory/Suntory
+2026-12-18T07:26:18.1164066Z Deleting the contents of '/home/runner/work/Suntory/Suntory'
+2026-12-18T07:26:18.1166599Z ##[group]Determining repository object format
+2026-12-18T07:26:18.1168043Z ##[endgroup]
+2026-12-18T07:26:18.1168624Z ##[group]Initializing the repository
+2026-12-18T07:26:18.1172492Z [command]/usr/bin/git init /home/runner/work/Suntory/Suntory
+2026-12-18T07:26:18.1264784Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T07:26:18.1266211Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T07:26:18.1266971Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T07:26:18.1267567Z hint: call:
+2026-12-18T07:26:18.1267892Z hint:
+2026-12-18T07:26:18.1268320Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T07:26:18.1268816Z hint:
+2026-12-18T07:26:18.1269282Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T07:26:18.1270060Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T07:26:18.1270885Z hint:
+2026-12-18T07:26:18.1271393Z hint: 	git branch -m <name>
+2026-12-18T07:26:18.1271955Z hint:
+2026-12-18T07:26:18.1272554Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T07:26:18.1279892Z Initialized empty Git repository in /home/runner/work/Suntory/Suntory/.git/
+2026-12-18T07:26:18.1290303Z [command]/usr/bin/git remote add origin https://github.com/Skyline-Gazer/Suntory
+2026-12-18T07:26:18.1348447Z ##[endgroup]
+2026-12-18T07:26:18.1349409Z ##[group]Disabling automatic garbage collection
+2026-12-18T07:26:18.1350862Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T07:26:18.1396203Z ##[endgroup]
+2026-12-18T07:26:18.1397065Z ##[group]Setting up auth
+2026-12-18T07:26:18.1397696Z Removing SSH command configuration
+2026-12-18T07:26:18.1398624Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T07:26:18.1428609Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T07:26:18.2106355Z Removing HTTP extra header
+2026-12-18T07:26:18.2111925Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T07:26:18.2141460Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T07:26:18.2376236Z Removing includeIf entries pointing to credentials config files
+2026-12-18T07:26:18.2380506Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T07:26:18.2408999Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T07:26:18.2648624Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5378ada2-c064-49f6-b21f-dc861fd5fb9c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T07:26:18.2681176Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Suntory/Suntory/.git.path /home/runner/work/_temp/git-credentials-5378ada2-c064-49f6-b21f-dc861fd5fb9c.config
+2026-12-18T07:26:18.2710962Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5378ada2-c064-49f6-b21f-dc861fd5fb9c.config
+2026-12-18T07:26:18.2747103Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5378ada2-c064-49f6-b21f-dc861fd5fb9c.config
+2026-12-18T07:26:18.2774707Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5378ada2-c064-49f6-b21f-dc861fd5fb9c.config
+2026-12-18T07:26:18.2799250Z ##[endgroup]
+2026-12-18T07:26:18.2799860Z ##[group]Fetching the repository
+2026-12-18T07:26:18.2804178Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 16242a891e1d13ca00ee516e95dd9f2ec6c96c80
+2026-12-18T07:26:18.7407185Z From https://github.com/Skyline-Gazer/Suntory
+2026-12-18T07:26:18.7408393Z  * branch            16242a891e1d13ca00ee516e95dd9f2ec6c96c80 -> FETCH_HEAD
+2026-12-18T07:26:18.7415252Z [command]/usr/bin/git rev-parse --verify --quiet 16242a891e1d13ca00ee516e95dd9f2ec6c96c80^{object}
+2026-12-18T07:26:18.7441914Z 16242a891e1d13ca00ee516e95dd9f2ec6c96c80
+2026-12-18T07:26:18.7450093Z ##[endgroup]
+2026-12-18T07:26:18.7451000Z ##[group]Determining the checkout info
+2026-12-18T07:26:18.7451683Z ##[endgroup]
+2026-12-18T07:26:18.7453567Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T07:26:18.7510268Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T07:26:18.7540775Z ##[group]Checking out the ref
+2026-12-18T07:26:18.7544189Z [command]/usr/bin/git checkout --progress --force 16242a891e1d13ca00ee516e95dd9f2ec6c96c80
+2026-12-18T07:26:18.8074338Z Note: switching to '16242a891e1d13ca00ee516e95dd9f2ec6c96c80'.
+2026-12-18T07:26:18.8075241Z 
+2026-12-18T07:26:18.8075905Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-18T07:26:18.8077319Z changes and commit them, and you can discard any commits you make in this
+2026-12-18T07:26:18.8078701Z state without impacting any branches by switching back to a branch.
+2026-12-18T07:26:18.8079498Z 
+2026-12-18T07:26:18.8080025Z If you want to create a new branch to retain commits you create, you may
+2026-12-18T07:26:18.8081638Z do so (now or later) by using -c with the switch command. Example:
+2026-12-18T07:26:18.8082316Z 
+2026-12-18T07:26:18.8082602Z   git switch -c <new-branch-name>
+2026-12-18T07:26:18.8083085Z 
+2026-12-18T07:26:18.8083420Z Or undo this operation with:
+2026-12-18T07:26:18.8083954Z 
+2026-12-18T07:26:18.8084296Z   git switch -
+2026-12-18T07:26:18.8084709Z 
+2026-12-18T07:26:18.8085272Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-18T07:26:18.8086053Z 
+2026-12-18T07:26:18.8086892Z HEAD is now at 16242a8 Merge 57579463a7b72a82cf66c1a3466f5973d5ea1685 into b6eec48002f4f186b0afa840c81d1a737a90c020
+2026-12-18T07:26:18.8090188Z ##[endgroup]
+2026-12-18T07:26:18.8129534Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T07:26:18.8153060Z 16242a891e1d13ca00ee516e95dd9f2ec6c96c80
+2026-12-18T07:26:18.8160843Z ##[group]Removing auth
+2026-12-18T07:26:18.8161592Z Removing SSH command configuration
+2026-12-18T07:26:18.8163822Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T07:26:18.8192401Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T07:26:18.8425157Z Removing HTTP extra header
+2026-12-18T07:26:18.8427444Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T07:26:18.8456989Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T07:26:18.8683387Z Removing includeIf entries pointing to credentials config files
+2026-12-18T07:26:18.8685888Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T07:26:18.8708528Z includeif.gitdir:/home/runner/work/Suntory/Suntory/.git.path
+2026-12-18T07:26:18.8710771Z includeif.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path
+2026-12-18T07:26:18.8713072Z includeif.gitdir:/github/workspace/.git.path
+2026-12-18T07:26:18.8715104Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T07:26:18.8719523Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Suntory/Suntory/.git.path
+2026-12-18T07:26:18.8739889Z /home/runner/work/_temp/git-credentials-5378ada2-c064-49f6-b21f-dc861fd5fb9c.config
+2026-12-18T07:26:18.8749284Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Suntory/Suntory/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5378ada2\-c064\-49f6\-b21f\-dc861fd5fb9c\.config
+2026-12-18T07:26:18.8786197Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path
+2026-12-18T07:26:18.8806856Z /home/runner/work/_temp/git-credentials-5378ada2-c064-49f6-b21f-dc861fd5fb9c.config
+2026-12-18T07:26:18.8814746Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Suntory/Suntory/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5378ada2\-c064\-49f6\-b21f\-dc861fd5fb9c\.config
+2026-12-18T07:26:18.8843912Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-18T07:26:18.8868114Z /github/runner_temp/git-credentials-5378ada2-c064-49f6-b21f-dc861fd5fb9c.config
+2026-12-18T07:26:18.8875309Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5378ada2\-c064\-49f6\-b21f\-dc861fd5fb9c\.config
+2026-12-18T07:26:18.8904955Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T07:26:18.8924891Z /github/runner_temp/git-credentials-5378ada2-c064-49f6-b21f-dc861fd5fb9c.config
+2026-12-18T07:26:18.8931437Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5378ada2\-c064\-49f6\-b21f\-dc861fd5fb9c\.config
+2026-12-18T07:26:18.8960499Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T07:26:18.9190800Z Removing credentials config '/home/runner/work/_temp/git-credentials-5378ada2-c064-49f6-b21f-dc861fd5fb9c.config'
+2026-12-18T07:26:18.9198601Z ##[endgroup]
+2026-12-18T07:26:18.9478036Z ##[group]Run set -euo pipefail
+2026-12-18T07:26:18.9479020Z [36;1mset -euo pipefail[0m
+2026-12-18T07:26:18.9479863Z [36;1mexpected=$GITHUB_SHA[0m
+2026-12-18T07:26:18.9481083Z [36;1mif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then[0m
+2026-12-18T07:26:18.9482263Z [36;1m  expected=$DISPATCH_SHA[0m
+2026-12-18T07:26:18.9483193Z [36;1m  [[ "$REQUESTED" == "$expected" ]][0m
+2026-12-18T07:26:18.9484122Z [36;1melse[0m
+2026-12-18T07:26:18.9484983Z [36;1m  [[ -z "$REQUESTED" || "$REQUESTED" == "$expected" ]][0m
+2026-12-18T07:26:18.9486062Z [36;1mfi[0m
+2026-12-18T07:26:18.9487051Z [36;1m[[ "$expected" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$expected" ]][0m
+2026-12-18T07:26:18.9488515Z [36;1mgit log -1 --format='commit=%H parents=%P tree=%T'[0m
+2026-12-18T07:26:18.9527317Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T07:26:18.9528411Z env:
+2026-12-18T07:26:18.9529165Z   REQUESTED: 16242a891e1d13ca00ee516e95dd9f2ec6c96c80
+2026-12-18T07:26:18.9530204Z   DISPATCH_SHA: 
+2026-12-18T07:26:18.9530990Z ##[endgroup]
+2026-12-18T07:26:18.9717915Z commit=16242a891e1d13ca00ee516e95dd9f2ec6c96c80 parents= tree=b4f60fa73221e7962dcefbb68f558c9a0ef7ed59
+2026-12-18T07:26:18.9877397Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-18T07:26:18.9878578Z with:
+2026-12-18T07:26:18.9879226Z   node-version: 24
+2026-12-18T07:26:18.9879907Z   check-latest: false
+2026-12-18T07:26:18.9886793Z   token: ***
+2026-12-18T07:26:18.9887480Z   package-manager-cache: true
+2026-12-18T07:26:18.9888312Z ##[endgroup]
+2026-12-18T07:26:19.0934905Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2026-12-18T07:26:19.1696923Z ##[group]Environment details
+2026-12-18T07:26:19.5358852Z node: v24.24.0
+2026-12-18T07:26:19.5359306Z npm: 11.21.3
+2026-12-18T07:26:19.5359601Z yarn: 1.22.22
+2026-12-18T07:26:19.5360367Z ##[endgroup]
+2026-12-18T07:26:19.5529300Z ##[group]Run node scripts/check-asset-provenance.mjs
+2026-12-18T07:26:19.5529856Z [36;1mnode scripts/check-asset-provenance.mjs[0m
+2026-12-18T07:26:19.5672976Z shell: /usr/bin/bash -e {0}
+2026-12-18T07:26:19.5673403Z ##[endgroup]
+2026-12-18T07:26:19.6036168Z Candidate asset provenance verified.
+2026-12-18T07:26:19.6114640Z ##[group]Run probe=$(mktemp --suffix=.png public/provenance-negative.XXXXXXXX)
+2026-12-18T07:26:19.6115310Z [36;1mprobe=$(mktemp --suffix=.png public/provenance-negative.XXXXXXXX)[0m
+2026-12-18T07:26:19.6115830Z [36;1mtrap 'rm -f -- "$probe"' EXIT[0m
+2026-12-18T07:26:19.6116246Z [36;1mprintf '\211PNG\r\n\032\n' > "$probe"[0m
+2026-12-18T07:26:19.6116734Z [36;1mif output=$(node scripts/check-asset-provenance.mjs 2>&1); then[0m
+2026-12-18T07:26:19.6117303Z [36;1m  echo "::error::Unrecorded asset passed provenance audit"[0m
+2026-12-18T07:26:19.6117758Z [36;1m  exit 1[0m
+2026-12-18T07:26:19.6118075Z [36;1mfi[0m
+2026-12-18T07:26:19.6118404Z [36;1mecho "$output"[0m
+2026-12-18T07:26:19.6118835Z [36;1mgrep -Fx "Missing provenance entry: $probe" <<< "$output"[0m
+2026-12-18T07:26:19.6153006Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T07:26:19.6153456Z ##[endgroup]
+2026-12-18T07:26:19.6572649Z Missing provenance entry: public/provenance-negative.2OqEgm3x.png
+2026-12-18T07:26:19.6583879Z Missing provenance entry: public/provenance-negative.2OqEgm3x.png
+2026-12-18T07:26:19.6694356Z Post job cleanup.
+2026-12-18T07:26:19.7755830Z Post job cleanup.
+2026-12-18T07:26:19.8503168Z [command]/usr/bin/git version
+2026-12-18T07:26:19.8543350Z git version 2.56.1
+2026-12-18T07:26:19.8575612Z Temporarily overriding HOME='/home/runner/work/_temp/6109f206-5c33-4abf-8611-85efa25d6cbd' before making global git config changes
+2026-12-18T07:26:19.8577025Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T07:26:19.8579869Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Suntory/Suntory
+2026-12-18T07:26:19.8613417Z Removing SSH command configuration
+2026-12-18T07:26:19.8619180Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T07:26:19.8679927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T07:26:19.8966026Z Removing HTTP extra header
+2026-12-18T07:26:19.8972796Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T07:26:19.9010502Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T07:26:19.9288082Z Removing includeIf entries pointing to credentials config files
+2026-12-18T07:26:19.9288898Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T07:26:19.9316389Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T07:26:19.9732801Z Cleaning up orphan processes

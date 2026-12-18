@@ -1,0 +1,100 @@
+{
+  "schema": "suntory.s154.hosted-qualification.v1",
+  "run": 50248032352,
+  "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/50248032352",
+  "event": "pull_request",
+  "attempt": 1,
+  "conclusion": "success",
+  "created_at": "2026-12-18T07:25:48Z",
+  "run_started_at": "2026-12-18T07:25:48Z",
+  "updated_at": "2026-12-18T07:54:44Z",
+  "elapsed_seconds": 1736,
+  "head_sha": "57579463a7b72a82cf66c1a3466f5973d5ea1685",
+  "head_branch": "ci/s154-delivery",
+  "test_merge": "16242a891e1d13ca00ee516e95dd9f2ec6c96c80",
+  "test_merge_tree": "b4f60fa73221e7962dcefbb68f558c9a0ef7ed59",
+  "jobs": [
+    {
+      "id": 154976314292,
+      "name": "scope",
+      "conclusion": "success",
+      "started_at": "2026-12-18T07:25:55Z",
+      "completed_at": "2026-12-18T07:26:10Z",
+      "elapsed_seconds": 15
+    },
+    {
+      "id": 154976472117,
+      "name": "audit / audit",
+      "conclusion": "success",
+      "started_at": "2026-12-18T07:26:16Z",
+      "completed_at": "2026-12-18T07:26:21Z",
+      "elapsed_seconds": 5
+    },
+    {
+      "id": 154976472154,
+      "name": "qualification / qualification",
+      "conclusion": "success",
+      "started_at": "2026-12-18T07:26:17Z",
+      "completed_at": "2026-12-18T07:50:03Z",
+      "elapsed_seconds": 1426
+    },
+    {
+      "id": 154976475010,
+      "name": "quality_release",
+      "conclusion": "skipped",
+      "started_at": "2026-12-18T07:26:10Z",
+      "completed_at": "2026-12-18T07:26:10Z",
+      "elapsed_seconds": 0
+    },
+    {
+      "id": 154976553276,
+      "name": "Astro Check for Node.js 24",
+      "conclusion": "success",
+      "started_at": "2026-12-18T07:26:28Z",
+      "completed_at": "2026-12-18T07:27:18Z",
+      "elapsed_seconds": 50
+    },
+    {
+      "id": 154987361464,
+      "name": "Astro Build for Node.js 24",
+      "conclusion": "success",
+      "started_at": "2026-12-18T07:50:10Z",
+      "completed_at": "2026-12-18T07:54:44Z",
+      "elapsed_seconds": 274
+    }
+  ],
+  "p15": {
+    "outcome": "EXECUTED",
+    "tests": {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 24,
+      "suites": 0
+    },
+    "proof_bundle_sha256": "cece82c2370315219a345d5c09a5386d3f4ac689629d78d817475e2ae3746f78",
+    "proof_bundle_raw_bytes": 2213174,
+    "proof_bundle_gzip_bytes": 370773,
+    "chunks": 25,
+    "proof_json_sha256": "d8d25c221e94fb357fc0e5f7012925d98f741ff3897ca94732b2dfe78bd71056",
+    "bundle_reconstructed": true
+  },
+  "qualification": {
+    "package_boundary": "27/27",
+    "content_publication": "9/9",
+    "i4c_i4d": "22/22",
+    "base_path_llms": "16/16",
+    "log_sha256": "a8f803a587d9643352d99d8994ea23f8279f34bf0e84136923bab0c3bec9630b"
+  },
+  "build": {
+    "playwright_inventory": "71/71",
+    "playwright_results": "71/71",
+    "r8_root": "7/7",
+    "budget_gate": "PASS",
+    "log_sha256": "1e48ad9d216b49f4c16594a06a5293173e2f34359a9196cf04440ad89266c504"
+  },
+  "artifact_count": 0
+}

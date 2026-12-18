@@ -1,0 +1,833 @@
+{
+  "schema": "suntory.s154.delivery.qa-control.v1",
+  "area": "P-14",
+  "generated_at": "2026-12-18T07:45:18.297Z",
+  "reviewer": "Codex GC (mechanical execution; independent QA pending)",
+  "role": "gc_evidence_capture",
+  "routing": "not_independent",
+  "candidate": {
+    "commit": "57579463a7b72a82cf66c1a3466f5973d5ea1685",
+    "tree": "b4f60fa73221e7962dcefbb68f558c9a0ef7ed59"
+  },
+  "production_module": "scripts/check-dep-peer-compat.mjs",
+  "fixtures": {
+    "invalid_package_json": {
+      "package.json": "66cae08e4af02ff4192a5503b322e6969140b91f1cfe91c7b0cc1ab255d4bfe3",
+      "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176"
+    },
+    "malformed_yaml_lock": {
+      "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+      "pnpm-lock.yaml": "bbad52153ca7d0665083f0b1656dad64b31f657dc9bc29ec30a63ced75616c3d"
+    },
+    "missing_lock": {
+      "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615"
+    },
+    "lock_without_importers": {
+      "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+      "pnpm-lock.yaml": "f0bcde463fa201480015b9caa7db2017d3c1b6ca9c7e133df955038c54333d48"
+    }
+  },
+  "checks": [
+    {
+      "id": "p14_unsatisfied_peer_direct_export",
+      "description": "Exported admitted-range check with parseable mdx 8.2.0 and incompatible astro/satteri peers.",
+      "path_kind": "exported_predicate",
+      "expected": {
+        "threw": true,
+        "reason": "unsatisfied applicable peer constraints"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "@astrojs/mdx@8.2.0 requires astro ^7.5.0; manifest supplies 7.4.14; @astrojs/mdx@8.2.0 requires @astrojs/markdown-satteri ^0.5.0; manifest supplies 0.4.10",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_missing_packed_manifest",
+      "description": "Packed-manifest audit receives null instead of parseable evidence.",
+      "path_kind": "integrated",
+      "expected": {
+        "threw": true,
+        "reason": "missing or unparseable evidence"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "missing or unparseable packed manifest",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_invalid_package_json",
+      "description": "Repository audit reads syntactically invalid package.json from an isolated fixture.",
+      "path_kind": "integrated",
+      "expected": {
+        "threw": true,
+        "reason": "unparseable evidence"
+      },
+      "observation": {
+        "threw": true,
+        "name": "SyntaxError",
+        "message": "Expected double-quoted property name in JSON at position 19 (line 2 column 1)",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_malformed_yaml_lock",
+      "description": "Repository audit reads syntactically malformed YAML lockfile from an isolated fixture.",
+      "path_kind": "integrated",
+      "expected": {
+        "threw": true,
+        "reason": "unparseable compatibility evidence"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "unparseable pnpm-lock.yaml — missing compatibility evidence",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_missing_lockfile",
+      "description": "Repository audit runs against an isolated fixture with no pnpm-lock.yaml.",
+      "path_kind": "integrated",
+      "expected": {
+        "threw": true,
+        "reason": "missing compatibility evidence"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "ENOENT: no such file or directory, open '<QA_CONTROLS_ROOT>/fixtures/p14-missing-lock/pnpm-lock.yaml'",
+        "code": "ENOENT"
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_lock_without_importers",
+      "description": "Repository audit receives a syntactically valid lockfile with no importer compatibility evidence.",
+      "path_kind": "integrated",
+      "expected": {
+        "threw": true,
+        "reason": "missing compatibility evidence"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "pnpm-lock.yaml has no importer . — missing compatibility evidence",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_manifest_overrides",
+      "description": "Packed-manifest audit receives parseable manifest overrides.",
+      "path_kind": "integrated",
+      "expected": {
+        "threw": true,
+        "reason": "prohibited resolver configuration"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "prohibited resolver configuration: package.json overrides",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_manifest_resolutions",
+      "description": "Packed-manifest audit receives parseable manifest resolutions.",
+      "path_kind": "integrated",
+      "expected": {
+        "threw": true,
+        "reason": "prohibited resolver configuration"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "prohibited resolver configuration: package.json resolutions",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_pnpm_nested_overrides",
+      "description": "Packed-manifest audit receives pnpm.overrides.",
+      "path_kind": "integrated",
+      "expected": {
+        "threw": true,
+        "reason": "prohibited resolver configuration"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "prohibited resolver configuration: package.json pnpm",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_manifest_peer_dependency_rules",
+      "description": "Packed-manifest audit receives top-level peerDependencyRules.",
+      "path_kind": "integrated",
+      "expected": {
+        "threw": true,
+        "reason": "prohibited resolver configuration"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "prohibited resolver configuration: package.json peerDependencyRules",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_npmrc_legacy_peer_deps",
+      "description": "Exported consumer-enforcement check receives .npmrc legacy-peer-deps=true.",
+      "path_kind": "standalone_export",
+      "expected": {
+        "threw": true,
+        "reason": "weakened peer enforcement"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "weakened peer enforcement in consumer .npmrc: legacy-peer-deps=true",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_npmrc_strict_peer_deps_false",
+      "description": "Exported consumer-enforcement check receives .npmrc strict-peer-deps=false.",
+      "path_kind": "standalone_export",
+      "expected": {
+        "threw": true,
+        "reason": "weakened peer enforcement"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "weakened peer enforcement in consumer .npmrc: strict-peer-deps=false",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_npmrc_strict_peer_dependencies_false",
+      "description": "Exported consumer-enforcement check receives .npmrc strict-peer-dependencies=false.",
+      "path_kind": "standalone_export",
+      "expected": {
+        "threw": true,
+        "reason": "weakened peer enforcement"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "weakened peer enforcement in consumer .npmrc: strict-peer-dependencies=false",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_pnpm_workspace_peer_rules",
+      "description": "Exported consumer-enforcement check receives pnpm-workspace peerDependencyRules.",
+      "path_kind": "standalone_export",
+      "expected": {
+        "threw": true,
+        "reason": "weakened peer enforcement"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "weakened peer enforcement in consumer pnpm-workspace.yaml: peerDependencyRules",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    },
+    {
+      "id": "p14_unproved_range_invariant",
+      "description": "Exported admitted-range check receives an unsupported range declaration.",
+      "path_kind": "exported_predicate",
+      "expected": {
+        "threw": true,
+        "reason": "failure to establish §3.1 invariant"
+      },
+      "observation": {
+        "threw": true,
+        "name": "Error",
+        "message": "cannot establish §3.1 invariant for @astrojs/mdx declaration \">=8.1.6 <9.0.0\"",
+        "code": null
+      },
+      "predicate_met": true,
+      "positive_restoration": {
+        "called": "auditRepositoryDependencyCompatibility(<CANDIDATE_ROOT>)",
+        "result": {
+          "threw": false,
+          "accepted": true,
+          "returned_type": "object",
+          "returned_name": "suntory-theme"
+        },
+        "passed": true
+      },
+      "originals": {
+        "before": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_control": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "after_restoration": {
+          "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+          "scripts/check-package-boundary.mjs": "d3f4370dee614bf86bbd8d4489e78880322389f902a667963c35bf7a8cb0061f"
+        },
+        "unchanged": true
+      }
+    }
+  ],
+  "machine_result": "PASS",
+  "limitations": [
+    "This control verifies exported production functions and isolated fixture files only.",
+    "Standalone consumer-enforcement checks are distinguished from the integrated repository audit path.",
+    "No install command or package-manager CLI flag parser was invoked."
+  ]
+}

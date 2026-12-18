@@ -1,0 +1,494 @@
+{
+  "schema": "suntory.s154.measurement.v1",
+  "pr": 183,
+  "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/50253426841",
+  "run": 50253426841,
+  "event": "pull_request",
+  "head_sha": "af4a6504e9dde59a080c0c4f19091e4d1c2475e1",
+  "created_at": "2026-12-18T08:04:27Z",
+  "updated_at": "2026-12-18T08:07:36Z",
+  "elapsed_seconds": 189.0,
+  "conclusion": "success",
+  "target_seconds": 180,
+  "target_met": false,
+  "jobs": [
+    {
+      "id": 154994076061,
+      "name": "scope",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:04:34Z",
+      "completed_at": "2026-12-18T08:04:47Z",
+      "seconds": 13.0,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 2,
+          "name": "Setup Node.js",
+          "conclusion": "success",
+          "seconds": 4.0
+        },
+        {
+          "number": 3,
+          "name": "Resolve immutable target and trusted base",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 4,
+          "name": "Checkout candidate revision",
+          "conclusion": "success",
+          "seconds": 5.0
+        },
+        {
+          "number": 5,
+          "name": "Checkout trusted policy revision",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 6,
+          "name": "Classify change with trusted policy",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 10,
+          "name": "Post Checkout trusted policy revision",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Post Checkout candidate revision",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Post Setup Node.js",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "id": 154994248122,
+      "name": "audit / audit",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:04:50Z",
+      "completed_at": "2026-12-18T08:04:56Z",
+      "seconds": 6.0,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 2,
+          "name": "Checkout candidate tree",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 3,
+          "name": "Verify checked-out target",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 4,
+          "name": "Set up Node.js",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 5,
+          "name": "Verify checked-out asset provenance",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 6,
+          "name": "Reject an unrecorded, untracked asset",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Post Set up Node.js",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 12,
+          "name": "Post Checkout candidate tree",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "id": 154994250567,
+      "name": "quality_release",
+      "conclusion": "skipped",
+      "started_at": "2026-12-18T08:04:48Z",
+      "completed_at": "2026-12-18T08:04:48Z",
+      "seconds": 0.0,
+      "steps": []
+    },
+    {
+      "id": 154994250605,
+      "name": "qualification",
+      "conclusion": "skipped",
+      "started_at": "2026-12-18T08:04:48Z",
+      "completed_at": "2026-12-18T08:04:48Z",
+      "seconds": 0.0,
+      "steps": []
+    },
+    {
+      "id": 154994315791,
+      "name": "Astro Check for Node.js 24",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:05:01Z",
+      "completed_at": "2026-12-18T08:05:36Z",
+      "seconds": 35.0,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 2,
+          "name": "Verify mandatory prerequisites",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 3,
+          "name": "Setup Node.js",
+          "conclusion": "success",
+          "seconds": 3.0
+        },
+        {
+          "number": 4,
+          "name": "Checkout",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 5,
+          "name": "Verify checked-out target",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 6,
+          "name": "Setup pnpm",
+          "conclusion": "success",
+          "seconds": 4.0
+        },
+        {
+          "number": 7,
+          "name": "Install dependencies",
+          "conclusion": "success",
+          "seconds": 6.0
+        },
+        {
+          "number": 8,
+          "name": "Verify PlantUML source safety and local font inputs",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 9,
+          "name": "Run quarantine, schema and attachment safety suites",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 10,
+          "name": "Check documentation links",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Test documentation-link checker",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Run security regression tests",
+          "conclusion": "success",
+          "seconds": 6.0
+        },
+        {
+          "number": 13,
+          "name": "Verify CI workflow performance guards",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 14,
+          "name": "Run Astro Check",
+          "conclusion": "success",
+          "seconds": 9.0
+        },
+        {
+          "number": 15,
+          "name": "Run standalone type-check",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 16,
+          "name": "Report documentation-only product applicability",
+          "conclusion": "skipped",
+          "seconds": 0.0
+        },
+        {
+          "number": 30,
+          "name": "Post Setup pnpm",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 31,
+          "name": "Post Checkout",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 32,
+          "name": "Post Setup Node.js",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 33,
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "id": 154994315853,
+      "name": "Astro Build for Node.js 24",
+      "conclusion": "success",
+      "started_at": "2026-12-18T08:05:20Z",
+      "completed_at": "2026-12-18T08:07:35Z",
+      "seconds": 135.0,
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 2,
+          "name": "Verify mandatory prerequisites",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 3,
+          "name": "Setup Node.js",
+          "conclusion": "success",
+          "seconds": 6.0
+        },
+        {
+          "number": 4,
+          "name": "Checkout",
+          "conclusion": "success",
+          "seconds": 5.0
+        },
+        {
+          "number": 5,
+          "name": "Record checked-out target and tree",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 6,
+          "name": "Setup pnpm",
+          "conclusion": "success",
+          "seconds": 4.0
+        },
+        {
+          "number": 7,
+          "name": "Install dependencies",
+          "conclusion": "success",
+          "seconds": 5.0
+        },
+        {
+          "number": 8,
+          "name": "Verify DEP-COMPAT CI wiring and P-15 context",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 9,
+          "name": "Capture DEP-COMPAT P-15 execution context",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 10,
+          "name": "Run frozen package checks when applicable",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 11,
+          "name": "Test multilingual feeds and sitemap from the packed theme",
+          "conclusion": "skipped",
+          "seconds": 0.0
+        },
+        {
+          "number": 12,
+          "name": "Restore dual Astro caches (ICR-OD-08=C)",
+          "conclusion": "success",
+          "seconds": 3.0
+        },
+        {
+          "number": 13,
+          "name": "Content-hash pre-check (ICR-OD-08=C, OUT-0425/0426)",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 14,
+          "name": "Run Production Build",
+          "conclusion": "success",
+          "seconds": 16.0
+        },
+        {
+          "number": 15,
+          "name": "Run product behavior suites",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 16,
+          "name": "Check built content identities and private rejection",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 17,
+          "name": "Run scheduled discovery, schema and navigation checks",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 18,
+          "name": "Check R8 publication surfaces from the root output",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 19,
+          "name": "Install Chromium for Playwright E2E tests",
+          "conclusion": "skipped",
+          "seconds": 0.0
+        },
+        {
+          "number": 20,
+          "name": "Install Chromium for Playwright E2E tests (routine product)",
+          "conclusion": "success",
+          "seconds": 8.0
+        },
+        {
+          "number": 21,
+          "name": "Verify Playwright inventory",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "number": 22,
+          "name": "Validate Playwright inventory",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 23,
+          "name": "Run Playwright E2E, a11y, and disabled-burden suite",
+          "conclusion": "success",
+          "seconds": 73.0
+        },
+        {
+          "number": 24,
+          "name": "Validate Playwright execution results",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 25,
+          "name": "Compare consecutive builds and performance budget",
+          "conclusion": "skipped",
+          "seconds": 0.0
+        },
+        {
+          "number": 26,
+          "name": "Report non-applicable product checks",
+          "conclusion": "skipped",
+          "seconds": 0.0
+        },
+        {
+          "number": 49,
+          "name": "Post Restore dual Astro caches (ICR-OD-08=C)",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "number": 50,
+          "name": "Post Setup pnpm",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 51,
+          "name": "Post Checkout",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 52,
+          "name": "Post Setup Node.js",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "number": 53,
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    }
+  ]
+}

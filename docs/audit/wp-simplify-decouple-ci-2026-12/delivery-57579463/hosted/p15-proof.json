@@ -1,0 +1,206 @@
+{
+  "schema": "suntory.dep-compat.p15-proof.v1",
+  "predicate": "P-15",
+  "generated_at": "2026-12-18T07:51:34.138Z",
+  "outcome": "EXECUTED",
+  "applicability": {
+    "classification": "EXECUTION_REQUIRED",
+    "reason": "trusted ci-scope classified qualifying",
+    "independently_verified": true
+  },
+  "identifiers": {
+    "repository": "Skyline-Gazer/Suntory",
+    "event_name": "pull_request",
+    "workflow": "Build and Check",
+    "workflow_ref": "Skyline-Gazer/Suntory/.github/workflows/build.yml@refs/pull/175/merge",
+    "workflow_sha": "16242a891e1d13ca00ee516e95dd9f2ec6c96c80",
+    "workflow_file_sha256": "8ca99bd0916abc0fbc8d20996fcef81ee8d4c876c44af2d5676f503d9ac14eae",
+    "run_id": "50248032352",
+    "run_number": "280",
+    "run_attempt": "1",
+    "job": "build",
+    "ref": "refs/pull/175/merge",
+    "base_ref": "dev",
+    "head_ref": "ci/s154-delivery",
+    "pr_number": 175
+  },
+  "revision": {
+    "checkout_kind": "pull_request_merge",
+    "merge_relation": "head_tree_shadow",
+    "candidate_scope": "pr_head",
+    "candidate_credit": true,
+    "checked_out_commit": "16242a891e1d13ca00ee516e95dd9f2ec6c96c80",
+    "checked_out_tree": "b4f60fa73221e7962dcefbb68f558c9a0ef7ed59",
+    "checked_out_parents": [
+      "b6eec48002f4f186b0afa840c81d1a737a90c020",
+      "57579463a7b72a82cf66c1a3466f5973d5ea1685"
+    ],
+    "checked_out_archive_sha256": "e1beb8ce47dd180f7b8a6a3c705e5be39c67b69443b0c19798d4d5fb5b98efc9",
+    "head_commit": "57579463a7b72a82cf66c1a3466f5973d5ea1685",
+    "head_tree": "b4f60fa73221e7962dcefbb68f558c9a0ef7ed59",
+    "head_archive_sha256": "c36bd61c2e01b25a0916f1f3b1faf01622961f176d059a14ba9c9e73f8786704",
+    "base_commit": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+    "base_ref": "dev",
+    "base_is_ancestor_of_head": true,
+    "merge_commit": "16242a891e1d13ca00ee516e95dd9f2ec6c96c80",
+    "head_tree_equals_checked_out_tree": true,
+    "execution_commit": "57579463a7b72a82cf66c1a3466f5973d5ea1685",
+    "execution_tree": "b4f60fa73221e7962dcefbb68f558c9a0ef7ed59",
+    "execution_archive_sha256": "c36bd61c2e01b25a0916f1f3b1faf01622961f176d059a14ba9c9e73f8786704",
+    "run_at_pr_head": true
+  },
+  "environment": {
+    "node_version": "v24.24.0",
+    "npm_version": "11.21.3",
+    "pnpm_version": "12.23.0",
+    "values": {
+      "CI": "true",
+      "GITHUB_ACTIONS": "true",
+      "GITHUB_EVENT_NAME": "pull_request",
+      "GITHUB_REPOSITORY": "Skyline-Gazer/Suntory",
+      "GITHUB_REPOSITORY_ID": "1476432871",
+      "GITHUB_WORKFLOW": "Build and Check",
+      "GITHUB_WORKFLOW_REF": "Skyline-Gazer/Suntory/.github/workflows/build.yml@refs/pull/175/merge",
+      "GITHUB_WORKFLOW_SHA": "16242a891e1d13ca00ee516e95dd9f2ec6c96c80",
+      "GITHUB_RUN_ID": "50248032352",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_NUMBER": "280",
+      "GITHUB_JOB": "build",
+      "GITHUB_SHA": "16242a891e1d13ca00ee516e95dd9f2ec6c96c80",
+      "GITHUB_REF": "refs/pull/175/merge",
+      "GITHUB_BASE_REF": "dev",
+      "GITHUB_HEAD_REF": "ci/s154-delivery",
+      "RUNNER_OS": "Linux",
+      "RUNNER_ARCH": "X64",
+      "ImageOS": "ubuntu26",
+      "ImageVersion": "20261214.36.1"
+    },
+    "sha256": "e2f7b6dc86202c3118a5bdf2d25f0a493426cfa3391698eaae6ad3e7dd20029c"
+  },
+  "artifacts": {
+    "manifest_sha256": "974ad43d4ff601968f064d181a5f83bee15a3c05f434129f002a67c22e1df37f",
+    "files": {
+      ".github/workflows/asset-provenance.yml": "7ab942be791ac5d2d0734da4f23e5b98de8b3546a8ebe5f36eeaf69d690c3662",
+      ".github/workflows/biome.yml": "39adf3b81f805992482a0295a25a4d48c3ff32e10293391547585a0e19d0dc6b",
+      ".github/workflows/build.yml": "8ca99bd0916abc0fbc8d20996fcef81ee8d4c876c44af2d5676f503d9ac14eae",
+      ".github/workflows/qualification.yml": "b1c1d7792a996d35a747418bea393cb2d8ef27b14e2e333afbb8cfa1873e6c30",
+      "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+      "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+      "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+      "scripts/wp-l5-dep-compat.test.mjs": "c56d6c9480ef66ef6352a3a205de64ef91ae82a2765251a99b1a764fb1234f3f",
+      "scripts/dep-compat-ci-proof.mjs": "7f52c07abfc242b9c06486cf0d2024ddbfdb8ce2b0d562c68e0c63f843d45508",
+      "scripts/dep-compat-ci-reporter.mjs": "6cd7e86c297c30d61f38b74ed5acd188758f44db30b68abbf473547ffba0bc64",
+      "scripts/dep-compat-ci-proof.test.mjs": "3e356320342e312723fb286b742fd2c4815a4d9ee883e1d715278d00ecbeb1d8",
+      "scripts/check-dep-peer-compat.mjs": "7bbc3c952f128038728aac6f20afe98aa4e4e80c92b001f832e8bebca95a4def",
+      "scripts/ci-scope.inventory.json": "3c3272b1b43217035a860a142b988e78ff49897f98b6d65b1896fbbe135fe369",
+      "scripts/ci-scope.mjs": "bec656a024e4e1b6dd14ca2cda36ddb0b2135e614a96b61e50c91fc3400474ee",
+      "scripts/lib/dep-compat-consumer.mjs": "879da19d0ec64c625fbe49ff550007975979995bc5a97fe7789f5d007b78160a",
+      "scripts/lib/consumer-contract.mjs": "de81562284a3c79d338068600a77901350d5c245140bf4c1bd4043f67e3a2e49",
+      "scripts/verify-playwright-report.mjs": "e8eab5c88a6b9d10e196f4da8763429924f68598e27f2023ccaec826ea613de9",
+      "scripts/fixtures/wp-l5-dep-compat/index.mdx": "93585b94c83bbe018badba8c2a3651bc7a598649d1a95687cf00c5cec4b44b44",
+      "scripts/fixtures/wp-l5-dep-compat/ProbePanel.astro": "a3975081380acb2fcf518d7d75e4b255e3cce194fd1be630265d84cc70ddae5d",
+      "starter/README.md": "942be820ed208b2340f10b6c8ade03ad4c6ba4eb626afe53c6affecfe7d7bb7d",
+      "starter/astro.config.mjs": "79a6941317848a874a6909e3e3383fe41b73a9875fd1a6be5433aaae6446bae7",
+      "starter/package.json": "7075dc9ee67d47a7e6b7f14e88b0c1d4ed17dbb46a02f05a7567c8034e6b65d4",
+      "starter/src/content.config.ts": "b7ddee20e5c3de4e1d98a065532caa6bdd733d7f6b356803c65ade03275614fd",
+      "starter/suntory.config.yaml": "dc817b27e97a2a58c2c821f28887bb5be1ab45da447d79cb7dff4ad77078ce54"
+    }
+  },
+  "inputs": {
+    "package_json_sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+    "pnpm_lock_sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+    "pnpm_workspace_sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+    "installed_lock_sha256": "0e8ee2063f0b560c5cbdae8ced7bda103ff13ab415f6ba31635c3496690b518a",
+    "modules_metadata_sha256": "1b170a8d4fbfb556e2246961f470218e7633caeb43b3e203066fec10516dbf93"
+  },
+  "graph": {
+    "manager": "pnpm",
+    "command": "pnpm list --depth Infinity --json",
+    "exit_code": 0,
+    "raw_sha256": "8a68dc84a7b9070ab64b0a0c28ee97c630e9952372df937717385330619939d3",
+    "normalized_sha256": "231e57e0434379a7e5458adb168a1f077235278c661e9ebe4cba1279e13e913a",
+    "node_count": 2057
+  },
+  "execution": {
+    "package": "WP-L5-DEP-COMPAT",
+    "test_file": "scripts/wp-l5-dep-compat.test.mjs",
+    "exit_code": 0,
+    "started_at": "2026-12-18T07:50:29.669Z",
+    "finished_at": "2026-12-18T07:51:33.554Z",
+    "events_sha256": "12341164f8b8dbaac67112ddb317dfd34c776c289ee99bd2ee7cb639af55ce1e",
+    "source_commit": "57579463a7b72a82cf66c1a3466f5973d5ea1685",
+    "source_tree": "b4f60fa73221e7962dcefbb68f558c9a0ef7ed59",
+    "summary": {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "topLevel": 24,
+      "suites": 0
+    },
+    "plan_count": 24,
+    "mandatory": [
+      "M01",
+      "M02",
+      "M03",
+      "M04",
+      "M05",
+      "M06",
+      "M07",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22"
+    ],
+    "strict_consumers": [
+      "SC-NPM",
+      "SC-PNPM"
+    ],
+    "consumers": {
+      "npm": {
+        "manager_version": "11.21.3",
+        "tarball_sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+        "tarball_bytes": 608010,
+        "lockfile": "package-lock.json",
+        "lockfile_sha256": "220a21f25fbe7463e8e85d76e4f625d5ea9ac8a14d3488d73bfbbae7c3a90d1b",
+        "lockfile_raw_sha256": "dc7ce5d328c39d17e173dc2df5807f1e560dc79ce07707af56762f39207a5f31",
+        "graph_raw_sha256": "e31f264bad675005408ad2a209d19b4000aba0fa3333b12bccb5067ff3a07467",
+        "graph_sha256": "3be806db98e12ada36b1aca9bf31c326b0ad44d25624cd8ca7e3c9dd608177d8",
+        "graph_node_count": 1643
+      },
+      "pnpm": {
+        "manager_version": "12.23.0",
+        "tarball_sha256": "c5f5402e8d8173e8a6e604083a717a8fbd3efb58763c85e4afa2db08939736b7",
+        "tarball_bytes": 608010,
+        "lockfile": "pnpm-lock.yaml",
+        "lockfile_sha256": "706aa97acd3a7e1d36f9f9621406c6fb08da8051bb32f02969319bd1c10880d4",
+        "lockfile_raw_sha256": "99b7c1deda9900365817fbf574928f95d07e8fb1646f660a21626b15c2763aa1",
+        "graph_raw_sha256": "f75a878c347696416f3fce01c5416f3ec04c1c89d2eec09d46271b76b953dbf6",
+        "graph_sha256": "675725e24be086d6419b89e03cb4e20a773c5dfe2cf3d2ed43f3ea0cdb880bf6",
+        "graph_node_count": 1550
+      }
+    }
+  },
+  "binding": {
+    "nonce": "bb3d9ddd99b66423b4701a6538242e53",
+    "preflight_sha256": "66e79e97d50313a3cf3822fa9d57bd56fdd61a1d6fe12a75a0e89d7e8c3329e5",
+    "context_sha256": "97131fd5656f3d7e945fd79919e21e64c48f6547c39941adc465aaf639e2ddd0"
+  },
+  "external_evidence": {
+    "packed_matrix": "SEPARATE_REVIEW_REQUIRED",
+    "note": "External packed matrix linkage is reviewed separately from CI proof."
+  }
+}

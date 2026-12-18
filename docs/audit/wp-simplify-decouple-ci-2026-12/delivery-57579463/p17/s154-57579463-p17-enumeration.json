@@ -1,0 +1,243 @@
+{
+  "schema": "suntory.delivery.task5.2.p17-enumeration.v2",
+  "generated_at_utc": "2026-12-18T07:44:12.048Z",
+  "candidate": {
+    "commit": "57579463a7b72a82cf66c1a3466f5973d5ea1685",
+    "tree": "b4f60fa73221e7962dcefbb68f558c9a0ef7ed59"
+  },
+  "baseline": {
+    "commit": "b6eec48002f4f186b0afa840c81d1a737a90c020"
+  },
+  "parent": {
+    "commit": "7444f6c19d6c602d2c70151c35b73d5ad83d6e54"
+  },
+  "scope": {
+    "description": "Tracked manifests, package-manager configuration, lockfile and workflows at exact candidate.",
+    "path_count": 10,
+    "paths": [
+      "package.json",
+      "starter/package.json",
+      "pnpm-workspace.yaml",
+      "pnpm-lock.yaml",
+      ".npmrc",
+      ".github/workflows/asset-provenance.yml",
+      ".github/workflows/biome.yml",
+      ".github/workflows/build.yml",
+      ".github/workflows/deploy.yml",
+      ".github/workflows/qualification.yml"
+    ],
+    "patterns": "overrides|resolutions|peerDependencyRules|legacy-peer-deps|strict-peer-dependencies\\s*[:=]\\s*false|strict-peer-deps\\s*[:=]\\s*false|--force(?:\\b|=)|force[_-]?install|ignore-scripts"
+  },
+  "git_identity": {
+    "candidate_tree": "b4f60fa73221e7962dcefbb68f558c9a0ef7ed59",
+    "sourceFiles": {
+      "package.json": {
+        "candidate": {
+          "sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "bytes": 7143
+        },
+        "baseline": {
+          "sha256": "20e069078edd3d28b6b3f2926a8361c1736176f0b463c7bc25dcf4dd779b856c",
+          "bytes": 7022
+        },
+        "parent": {
+          "sha256": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+          "bytes": 7143
+        }
+      },
+      "starter/package.json": {
+        "candidate": {
+          "sha256": "7075dc9ee67d47a7e6b7f14e88b0c1d4ed17dbb46a02f05a7567c8034e6b65d4",
+          "bytes": 373
+        },
+        "baseline": {
+          "sha256": "7075dc9ee67d47a7e6b7f14e88b0c1d4ed17dbb46a02f05a7567c8034e6b65d4",
+          "bytes": 373
+        },
+        "parent": {
+          "sha256": "7075dc9ee67d47a7e6b7f14e88b0c1d4ed17dbb46a02f05a7567c8034e6b65d4",
+          "bytes": 373
+        }
+      },
+      "pnpm-workspace.yaml": {
+        "candidate": {
+          "sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "bytes": 147
+        },
+        "baseline": {
+          "sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "bytes": 147
+        },
+        "parent": {
+          "sha256": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+          "bytes": 147
+        }
+      },
+      "pnpm-lock.yaml": {
+        "candidate": {
+          "sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          "bytes": 326371
+        },
+        "baseline": {
+          "sha256": "9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06",
+          "bytes": 325525
+        },
+        "parent": {
+          "sha256": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+          "bytes": 326371
+        }
+      },
+      ".npmrc": {
+        "candidate": {
+          "sha256": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "bytes": 38
+        },
+        "baseline": {
+          "sha256": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "bytes": 38
+        },
+        "parent": {
+          "sha256": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0",
+          "bytes": 38
+        }
+      }
+    },
+    "pnpm_workspace_unchanged_from_baseline": true,
+    "pnpm_workspace_unchanged_from_parent": true,
+    "pnpm_lock_unchanged_from_parent": true
+  },
+  "active_override_entries": [
+    {
+      "path": "pnpm-workspace.yaml",
+      "lines": [
+        8,
+        9
+      ],
+      "verbatim": [
+        "overrides:",
+        "  katex: \"^0.19.1\""
+      ],
+      "entry": {
+        "override": "katex",
+        "value": "^0.19.1"
+      },
+      "classification": "pre-existing pnpm workspace override",
+      "baseline_identical": true,
+      "parent_identical": true
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "lines": [
+        184,
+        185
+      ],
+      "verbatim": [
+        "overrides:",
+        "  katex: ^0.19.1"
+      ],
+      "entry": {
+        "override": "katex",
+        "value": "^0.19.1"
+      },
+      "classification": "lockfile mirror of pre-existing pnpm workspace override",
+      "baseline_block_identical": true,
+      "parent_block_identical": true
+    }
+  ],
+  "related_policy_entries": [
+    {
+      "path": ".npmrc",
+      "line": 1,
+      "text": "manage-package-manager-versions = true",
+      "classification": "package-manager version-management switch; no resolver or peer suppression"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "lines": [
+        3,
+        4,
+        5
+      ],
+      "verbatim": [
+        "allowBuilds:",
+        "  esbuild: true",
+        "  workerd: true"
+      ],
+      "classification": "pre-existing build-script allowlist; not peer resolution setting"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "lines": [
+        6,
+        7
+      ],
+      "verbatim": [
+        "minimumReleaseAgeExclude:",
+        "  - rehype-code-group@2.0.1"
+      ],
+      "classification": "pre-existing minimum release-age exception; not used by consumer installs"
+    }
+  ],
+  "all_scan_hits": [
+    {
+      "path": "pnpm-workspace.yaml",
+      "line": 8,
+      "text": "overrides:",
+      "classification": "active_override_declaration",
+      "active_configuration": true
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "line": 184,
+      "text": "overrides:",
+      "classification": "active_override_lock_mirror",
+      "active_configuration": true
+    }
+  ],
+  "untracked_active_entries": [],
+  "introduced_active_override_or_suppression": false,
+  "five_activation_duties": [
+    {
+      "duty": 1,
+      "status": "PASS",
+      "evidence": "complete tracked enumeration in scope.paths and active_override_entries"
+    },
+    {
+      "duty": 2,
+      "status": "PASS",
+      "evidence": "each override entry classified with lockfile mirror provenance"
+    },
+    {
+      "duty": 3,
+      "status": "PASS",
+      "evidence": "candidate strict consumer peer proof in current peer followup; katex has no astro/mdx/satteri peer participation"
+    },
+    {
+      "duty": 4,
+      "status": "PASS",
+      "evidence": "override blocks byte-identical to baseline and parent; no introduction/modification/replacement/relocation/repurpose"
+    },
+    {
+      "duty": 5,
+      "status": "PASS",
+      "evidence": "strict npm and pnpm consumer installs succeeded with clean isolated configs containing no override or suppression"
+    }
+  ],
+  "conclusion": {
+    "status": "NO_NEW_OVERRIDE_RESOLUTION_SUPPRESSION_OR_FORCED_INSTALL",
+    "preexisting_override_count": 1,
+    "preexisting_override_files": [
+      "pnpm-workspace.yaml",
+      "pnpm-lock.yaml"
+    ],
+    "source_hits_outside_active_configuration": 0,
+    "waiver": false
+  },
+  "files_sha256": {
+    "package.json": "287089f68a22c86043e70132efd446e4df7724e723149010d09e785b39ffe615",
+    "starter/package.json": "7075dc9ee67d47a7e6b7f14e88b0c1d4ed17dbb46a02f05a7567c8034e6b65d4",
+    "pnpm-workspace.yaml": "2d7477ea58ecaf265cd3ff36d7d3787de06ee57b52d50579e75a6b1afbc89622",
+    "pnpm-lock.yaml": "2378a83d26d8245a167d0c1f8dc4c2ba72ab2e926d7b2fd68c40474a36d25176",
+    ".npmrc": "4ec1123b83f083f1b10326239b4a7092667170e973f561cbf9e2d2421f0e0dc0"
+  }
+}
