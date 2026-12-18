@@ -1,0 +1,16 @@
+{
+  "schema": "suntory.s154.recovery.negative-test.v1",
+  "pass": true,
+  "reasons": [
+    "zero_bytes:build.exit",
+    "missing:build.stderr",
+    "missing:build.stdout",
+    "zero_bytes:cell.json",
+    "missing:package-lock.json",
+    "missing:suntory.config.yaml"
+  ],
+  "expected_substrings": [
+    "zero_bytes:build.exit",
+    "zero_bytes:cell.json"
+  ]
+}

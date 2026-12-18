@@ -1,0 +1,15 @@
+# Issue 154 · recovery and scoped disposition
+
+Cursor Composer 2.5 (Singer) exclusively implements substantive code, tests, CI and fixes. Stop and report if unavailable. Changing models requires Owner authorization. Codex GC coordinates recovery, dispatch and acceptance. Kierkegaard independently reviews and Euclid owns the existing Gate. These bindings persist across sessions.
+
+#154 execution update · https://github.com/Skyline-Gazer/Suntory/issues/154#issuecomment-7827089491
+
+Kierkegaard verified the scoped historical 9504182b npm binding and 64 observations. Euclid accepted this scope only. For e2b1a4ae QA verified run 50025692453, 24/24 assertions and 25 proof chunks. Proof gzip SHA-256 747867a4ee17ab18dfe4ebb18632e0ec011c648989c22cf6ce6ebea40f158599. Controls #176–179 each failed first at the intended preflight with P15_INVOCATION_MISSING, P15_GUARD_MISSING, P15_GUARD_BYPASSED and P15_FROZEN_STEP_BYPASSED respectively. Secondary missing Playwright output preserved. Euclid accepted P-15 for this head only.
+
+One observation per fixture, attempt 1. Elapsed seconds from workflow creation to last successful CI check, seconds until first start, active span and summed job seconds respectively. #173 docs 55/4/51/63, #180 docs 72/3/69/98. #174 routine 192/3/189/239, #181 routine 201/3/198/252. Targets 60 and 180 missed. Docs #180 skipped production build but installed dependencies, Check ran 38s. Routine #181 Chromium installation 33s, browser suite 73s, production build 15s. Rehearsal jobs differ, cache comparability unconfirmed. No causal performance claim.
+
+Task 5.2 UNVERIFIED, 12/26. Hosted npm a5c0a6c9 and pnpm 933ce854 require separate reconciliation. Independent npm 4c62139d6396637de657e71504051cd2af28f64d71018a6f7369d5f94a40255a with normalized lock c9dec645cb707c0a000c61ba6bb9700d014621cfe47b4b9875f58008c926b2f1 has no Owner binding. Preserve failed v1 aggregate and corrupt v2. Pending §2.1, peer semantics, P-17, NC-1–3, R9 and remaining evidence. Stage-2 LOCKED.
+
+QA and Gate accepted P-06 and P-08 only for the npm diagnostics. The six roots match I4E 04b9cd93 optional Tailwind WASM residue. Removing those roots and eight descendants explains the graph difference without granting interchangeability. Composer recovered four v1 output observations in s154-e2-npm-matrix-20261217. Preserve original UNCLASSIFIED_ERROR (site) and separate recovery GRAPH_CAPTURE_MISMATCH. GC independently reproduced recovery exit 1 and corrupt fixture exit 0. No product edits or builds replayed. Independent QA verified all 22 command log hashes and lengths, unchanged tree, 4 × 8 checks, 224 files per dist digest. Exclude interrupted v2. No substitution for hosted evidence.
+
+Euclid accepts the observations as evidence only. Owner decision pending for these four observations exclusively at e2b1a4ae47684fac51dd3716cba8b425ddfed830 / 4c62139d / c9dec645. No aggregate PASS, retrospective change, graph equivalence, §2.1 substitution, hosted or pnpm credit, prospective reuse, integration or cutover. Preserve both failure records.

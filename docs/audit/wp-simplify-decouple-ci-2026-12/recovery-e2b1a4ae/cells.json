@@ -1,0 +1,846 @@
+[
+  {
+    "id": "npm-en-blog",
+    "manager": "npm",
+    "locale": "en",
+    "base": "/blog/",
+    "build_exit": 0,
+    "dist_present": true,
+    "dist_aggregate_sha256": "fc61138607cd37b8931e0b45648e670e025ecce76682f7c7f2ba4c11f7686af5",
+    "dist_file_count": 224,
+    "checks": [
+      {
+        "name": "build_exit_zero",
+        "pass": true,
+        "details": {
+          "exit": 0
+        }
+      },
+      {
+        "name": "capacity_before_after",
+        "pass": true,
+        "details": {
+          "before": 51023796,
+          "after": 50973524
+        }
+      },
+      {
+        "name": "configured_default_locale",
+        "pass": true,
+        "details": {
+          "default": "en",
+          "supported": [
+            "en",
+            "zh-cn"
+          ]
+        }
+      },
+      {
+        "name": "dist_present",
+        "pass": true,
+        "details": {
+          "file_count": 224,
+          "aggregate_sha256": "fc61138607cd37b8931e0b45648e670e025ecce76682f7c7f2ba4c11f7686af5"
+        }
+      },
+      {
+        "name": "mdx_frontmatter_component_fence",
+        "pass": true,
+        "details": {
+          "missing_assertions": []
+        }
+      },
+      {
+        "name": "valid_og_pngs",
+        "pass": true,
+        "details": {
+          "expected": [
+            "en-bundle.png",
+            "hello.png",
+            "zh-bundle.png"
+          ],
+          "pngs": [
+            {
+              "path": "og/en-bundle.png",
+              "bytes": 8404,
+              "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            },
+            {
+              "path": "og/hello.png",
+              "bytes": 7565,
+              "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            },
+            {
+              "path": "og/zh-bundle.png",
+              "bytes": 8642,
+              "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "actual_base_and_locale_routes",
+        "pass": true,
+        "details": {
+          "base": "/blog/",
+          "default_locale": "en",
+          "pages": [
+            {
+              "locale": "en",
+              "route": "/posts/en-bundle/",
+              "html_path": "posts/en-bundle/index.html",
+              "page_url": "https://example.test/blog/posts/en-bundle/",
+              "canonical": "https://example.test/blog/posts/en-bundle/",
+              "root_relative_attribute_count": 66,
+              "contractual_resource_attribute_count": 31,
+              "bad_base_attributes": [],
+              "attachments": [
+                {
+                  "label": "direct_same_filename",
+                  "html_href": "photo.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/blog/posts/en-bundle/",
+                  "resolved_url": "https://example.test/blog/posts/en-bundle/photo.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                  "expected_sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                  "pass": true
+                },
+                {
+                  "label": "nested_relative_link",
+                  "html_href": "nested/deep.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/blog/posts/en-bundle/",
+                  "resolved_url": "https://example.test/blog/posts/en-bundle/nested/deep.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                  "expected_sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                  "pass": true
+                }
+              ],
+              "pass": true
+            },
+            {
+              "locale": "zh-cn",
+              "route": "/zh-cn/posts/zh-bundle/",
+              "html_path": "zh-cn/posts/zh-bundle/index.html",
+              "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+              "canonical": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+              "root_relative_attribute_count": 65,
+              "contractual_resource_attribute_count": 31,
+              "bad_base_attributes": [],
+              "attachments": [
+                {
+                  "label": "direct_same_filename",
+                  "html_href": "photo.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+                  "resolved_url": "https://example.test/blog/zh-cn/posts/zh-bundle/photo.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                  "expected_sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                  "pass": true
+                },
+                {
+                  "label": "nested_relative_link",
+                  "html_href": "nested/deep.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/blog/zh-cn/posts/zh-bundle/",
+                  "resolved_url": "https://example.test/blog/zh-cn/posts/zh-bundle/nested/deep.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                  "expected_sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                  "pass": true
+                }
+              ],
+              "pass": true
+            }
+          ],
+          "forbidden_routes_present": [],
+          "base_segment_in_dist": false
+        }
+      },
+      {
+        "name": "same_filename_locale_isolation",
+        "pass": true,
+        "details": {
+          "direct_photo_hashes": [
+            "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+            "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa"
+          ]
+        }
+      }
+    ],
+    "failures": [],
+    "pass": true
+  },
+  {
+    "id": "npm-en-root",
+    "manager": "npm",
+    "locale": "en",
+    "base": "/",
+    "build_exit": 0,
+    "dist_present": true,
+    "dist_aggregate_sha256": "72f8584bd39625862fd3f6b63e19031b1eb8d627c40923af007e53199930a896",
+    "dist_file_count": 224,
+    "checks": [
+      {
+        "name": "build_exit_zero",
+        "pass": true,
+        "details": {
+          "exit": 0
+        }
+      },
+      {
+        "name": "capacity_before_after",
+        "pass": true,
+        "details": {
+          "before": 51044688,
+          "after": 51020896
+        }
+      },
+      {
+        "name": "configured_default_locale",
+        "pass": true,
+        "details": {
+          "default": "en",
+          "supported": [
+            "en",
+            "zh-cn"
+          ]
+        }
+      },
+      {
+        "name": "dist_present",
+        "pass": true,
+        "details": {
+          "file_count": 224,
+          "aggregate_sha256": "72f8584bd39625862fd3f6b63e19031b1eb8d627c40923af007e53199930a896"
+        }
+      },
+      {
+        "name": "mdx_frontmatter_component_fence",
+        "pass": true,
+        "details": {
+          "missing_assertions": []
+        }
+      },
+      {
+        "name": "valid_og_pngs",
+        "pass": true,
+        "details": {
+          "expected": [
+            "en-bundle.png",
+            "hello.png",
+            "zh-bundle.png"
+          ],
+          "pngs": [
+            {
+              "path": "og/en-bundle.png",
+              "bytes": 8404,
+              "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            },
+            {
+              "path": "og/hello.png",
+              "bytes": 7565,
+              "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            },
+            {
+              "path": "og/zh-bundle.png",
+              "bytes": 8642,
+              "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "actual_base_and_locale_routes",
+        "pass": true,
+        "details": {
+          "base": "/",
+          "default_locale": "en",
+          "pages": [
+            {
+              "locale": "en",
+              "route": "/posts/en-bundle/",
+              "html_path": "posts/en-bundle/index.html",
+              "page_url": "https://example.test/posts/en-bundle/",
+              "canonical": "https://example.test/posts/en-bundle/",
+              "root_relative_attribute_count": 66,
+              "contractual_resource_attribute_count": 31,
+              "bad_base_attributes": [],
+              "attachments": [
+                {
+                  "label": "direct_same_filename",
+                  "html_href": "photo.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/posts/en-bundle/",
+                  "resolved_url": "https://example.test/posts/en-bundle/photo.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                  "expected_sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                  "pass": true
+                },
+                {
+                  "label": "nested_relative_link",
+                  "html_href": "nested/deep.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/posts/en-bundle/",
+                  "resolved_url": "https://example.test/posts/en-bundle/nested/deep.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                  "expected_sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                  "pass": true
+                }
+              ],
+              "pass": true
+            },
+            {
+              "locale": "zh-cn",
+              "route": "/zh-cn/posts/zh-bundle/",
+              "html_path": "zh-cn/posts/zh-bundle/index.html",
+              "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+              "canonical": "https://example.test/zh-cn/posts/zh-bundle/",
+              "root_relative_attribute_count": 65,
+              "contractual_resource_attribute_count": 31,
+              "bad_base_attributes": [],
+              "attachments": [
+                {
+                  "label": "direct_same_filename",
+                  "html_href": "photo.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+                  "resolved_url": "https://example.test/zh-cn/posts/zh-bundle/photo.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                  "expected_sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                  "pass": true
+                },
+                {
+                  "label": "nested_relative_link",
+                  "html_href": "nested/deep.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/zh-cn/posts/zh-bundle/",
+                  "resolved_url": "https://example.test/zh-cn/posts/zh-bundle/nested/deep.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                  "expected_sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                  "pass": true
+                }
+              ],
+              "pass": true
+            }
+          ],
+          "forbidden_routes_present": [],
+          "base_segment_in_dist": false
+        }
+      },
+      {
+        "name": "same_filename_locale_isolation",
+        "pass": true,
+        "details": {
+          "direct_photo_hashes": [
+            "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+            "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa"
+          ]
+        }
+      }
+    ],
+    "failures": [],
+    "pass": true
+  },
+  {
+    "id": "npm-zh-cn-blog",
+    "manager": "npm",
+    "locale": "zh-cn",
+    "base": "/blog/",
+    "build_exit": 0,
+    "dist_present": true,
+    "dist_aggregate_sha256": "8174715d96edd366eed31bb8bc280422f669c5ec802259492884d58c2add84be",
+    "dist_file_count": 224,
+    "checks": [
+      {
+        "name": "build_exit_zero",
+        "pass": true,
+        "details": {
+          "exit": 0
+        }
+      },
+      {
+        "name": "capacity_before_after",
+        "pass": true,
+        "details": {
+          "before": 50937464,
+          "after": 50895428
+        }
+      },
+      {
+        "name": "configured_default_locale",
+        "pass": true,
+        "details": {
+          "default": "zh-cn",
+          "supported": [
+            "en",
+            "zh-cn"
+          ]
+        }
+      },
+      {
+        "name": "dist_present",
+        "pass": true,
+        "details": {
+          "file_count": 224,
+          "aggregate_sha256": "8174715d96edd366eed31bb8bc280422f669c5ec802259492884d58c2add84be"
+        }
+      },
+      {
+        "name": "mdx_frontmatter_component_fence",
+        "pass": true,
+        "details": {
+          "missing_assertions": []
+        }
+      },
+      {
+        "name": "valid_og_pngs",
+        "pass": true,
+        "details": {
+          "expected": [
+            "en-bundle.png",
+            "hello.png",
+            "zh-bundle.png"
+          ],
+          "pngs": [
+            {
+              "path": "og/en-bundle.png",
+              "bytes": 8404,
+              "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            },
+            {
+              "path": "og/hello.png",
+              "bytes": 7565,
+              "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            },
+            {
+              "path": "og/zh-bundle.png",
+              "bytes": 8642,
+              "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "actual_base_and_locale_routes",
+        "pass": true,
+        "details": {
+          "base": "/blog/",
+          "default_locale": "zh-cn",
+          "pages": [
+            {
+              "locale": "zh-cn",
+              "route": "/posts/zh-bundle/",
+              "html_path": "posts/zh-bundle/index.html",
+              "page_url": "https://example.test/blog/posts/zh-bundle/",
+              "canonical": "https://example.test/blog/posts/zh-bundle/",
+              "root_relative_attribute_count": 66,
+              "contractual_resource_attribute_count": 31,
+              "bad_base_attributes": [],
+              "attachments": [
+                {
+                  "label": "direct_same_filename",
+                  "html_href": "photo.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/blog/posts/zh-bundle/",
+                  "resolved_url": "https://example.test/blog/posts/zh-bundle/photo.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                  "expected_sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                  "pass": true
+                },
+                {
+                  "label": "nested_relative_link",
+                  "html_href": "nested/deep.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/blog/posts/zh-bundle/",
+                  "resolved_url": "https://example.test/blog/posts/zh-bundle/nested/deep.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                  "expected_sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                  "pass": true
+                }
+              ],
+              "pass": true
+            },
+            {
+              "locale": "en",
+              "route": "/en/posts/en-bundle/",
+              "html_path": "en/posts/en-bundle/index.html",
+              "page_url": "https://example.test/blog/en/posts/en-bundle/",
+              "canonical": "https://example.test/blog/en/posts/en-bundle/",
+              "root_relative_attribute_count": 65,
+              "contractual_resource_attribute_count": 31,
+              "bad_base_attributes": [],
+              "attachments": [
+                {
+                  "label": "direct_same_filename",
+                  "html_href": "photo.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/blog/en/posts/en-bundle/",
+                  "resolved_url": "https://example.test/blog/en/posts/en-bundle/photo.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                  "expected_sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                  "pass": true
+                },
+                {
+                  "label": "nested_relative_link",
+                  "html_href": "nested/deep.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/blog/en/posts/en-bundle/",
+                  "resolved_url": "https://example.test/blog/en/posts/en-bundle/nested/deep.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                  "expected_sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                  "pass": true
+                }
+              ],
+              "pass": true
+            }
+          ],
+          "forbidden_routes_present": [],
+          "base_segment_in_dist": false
+        }
+      },
+      {
+        "name": "same_filename_locale_isolation",
+        "pass": true,
+        "details": {
+          "direct_photo_hashes": [
+            "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+            "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa"
+          ]
+        }
+      }
+    ],
+    "failures": [],
+    "pass": true
+  },
+  {
+    "id": "npm-zh-cn-root",
+    "manager": "npm",
+    "locale": "zh-cn",
+    "base": "/",
+    "build_exit": 0,
+    "dist_present": true,
+    "dist_aggregate_sha256": "c4fc728543f1730e4bc0ce6883b0ed72bc49631d2ce90733889b4c940cb4c11e",
+    "dist_file_count": 224,
+    "checks": [
+      {
+        "name": "build_exit_zero",
+        "pass": true,
+        "details": {
+          "exit": 0
+        }
+      },
+      {
+        "name": "capacity_before_after",
+        "pass": true,
+        "details": {
+          "before": 50976424,
+          "after": 50934564
+        }
+      },
+      {
+        "name": "configured_default_locale",
+        "pass": true,
+        "details": {
+          "default": "zh-cn",
+          "supported": [
+            "en",
+            "zh-cn"
+          ]
+        }
+      },
+      {
+        "name": "dist_present",
+        "pass": true,
+        "details": {
+          "file_count": 224,
+          "aggregate_sha256": "c4fc728543f1730e4bc0ce6883b0ed72bc49631d2ce90733889b4c940cb4c11e"
+        }
+      },
+      {
+        "name": "mdx_frontmatter_component_fence",
+        "pass": true,
+        "details": {
+          "missing_assertions": []
+        }
+      },
+      {
+        "name": "valid_og_pngs",
+        "pass": true,
+        "details": {
+          "expected": [
+            "en-bundle.png",
+            "hello.png",
+            "zh-bundle.png"
+          ],
+          "pngs": [
+            {
+              "path": "og/en-bundle.png",
+              "bytes": 8404,
+              "sha256": "70ae6d462ba211589ee7518c1f2d5ec3eefcf5c99c563f2f94b280e71239bae4",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            },
+            {
+              "path": "og/hello.png",
+              "bytes": 7565,
+              "sha256": "0e17b12c5f861da02c679ecee7e0c0584066e8a7a07e950da8ff5973640a6886",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            },
+            {
+              "path": "og/zh-bundle.png",
+              "bytes": 8642,
+              "sha256": "634a90701c89d0cad81c9dc1bb10c5fccbc827d7fd94d3daedbe2adac7ceba41",
+              "valid": true,
+              "inspected": {
+                "valid": true,
+                "width": 1200,
+                "height": 630,
+                "interlace": 0,
+                "errors": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "actual_base_and_locale_routes",
+        "pass": true,
+        "details": {
+          "base": "/",
+          "default_locale": "zh-cn",
+          "pages": [
+            {
+              "locale": "zh-cn",
+              "route": "/posts/zh-bundle/",
+              "html_path": "posts/zh-bundle/index.html",
+              "page_url": "https://example.test/posts/zh-bundle/",
+              "canonical": "https://example.test/posts/zh-bundle/",
+              "root_relative_attribute_count": 66,
+              "contractual_resource_attribute_count": 31,
+              "bad_base_attributes": [],
+              "attachments": [
+                {
+                  "label": "direct_same_filename",
+                  "html_href": "photo.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/posts/zh-bundle/",
+                  "resolved_url": "https://example.test/posts/zh-bundle/photo.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                  "expected_sha256": "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa",
+                  "pass": true
+                },
+                {
+                  "label": "nested_relative_link",
+                  "html_href": "nested/deep.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/posts/zh-bundle/",
+                  "resolved_url": "https://example.test/posts/zh-bundle/nested/deep.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                  "expected_sha256": "745819c874bc13c2b5ebbd01f995dc1304772d5a37bed2f0f30ef06a8d957f86",
+                  "pass": true
+                }
+              ],
+              "pass": true
+            },
+            {
+              "locale": "en",
+              "route": "/en/posts/en-bundle/",
+              "html_path": "en/posts/en-bundle/index.html",
+              "page_url": "https://example.test/en/posts/en-bundle/",
+              "canonical": "https://example.test/en/posts/en-bundle/",
+              "root_relative_attribute_count": 65,
+              "contractual_resource_attribute_count": 31,
+              "bad_base_attributes": [],
+              "attachments": [
+                {
+                  "label": "direct_same_filename",
+                  "html_href": "photo.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/en/posts/en-bundle/",
+                  "resolved_url": "https://example.test/en/posts/en-bundle/photo.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                  "expected_sha256": "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+                  "pass": true
+                },
+                {
+                  "label": "nested_relative_link",
+                  "html_href": "nested/deep.bin",
+                  "match_count": 1,
+                  "page_url": "https://example.test/en/posts/en-bundle/",
+                  "resolved_url": "https://example.test/en/posts/en-bundle/nested/deep.bin",
+                  "resolved_within_base": true,
+                  "physical_within_dist": true,
+                  "placement_ok": true,
+                  "expected_bytes_match": true,
+                  "sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                  "expected_sha256": "f4d594688c40b5b4e6476c11feee1050f2f7fcdb90183a8797196d9af0373bca",
+                  "pass": true
+                }
+              ],
+              "pass": true
+            }
+          ],
+          "forbidden_routes_present": [],
+          "base_segment_in_dist": false
+        }
+      },
+      {
+        "name": "same_filename_locale_isolation",
+        "pass": true,
+        "details": {
+          "direct_photo_hashes": [
+            "8873f9f9e0723d0f1f8dfa7c78fccace24f2c70995af62b4d7a116e4cf4e5f3f",
+            "e6e53dd4bff4b887e90704a68ca2158146169c1e0b3ba6da66c1a37bf2a48baa"
+          ]
+        }
+      }
+    ],
+    "failures": [],
+    "pass": true
+  }
+]
