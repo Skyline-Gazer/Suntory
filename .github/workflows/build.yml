@@ -378,6 +378,7 @@ jobs:
           restore_p15_checkout
           trap - EXIT
           node scripts/dep-compat-ci-proof.mjs finalize
+          echo "unreviewed suffix"
 
       - name: Test multilingual feeds and sitemap from the packed theme
         if: needs.scope.outputs.scope == 'qualifying'
