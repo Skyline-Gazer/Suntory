@@ -1,0 +1,21 @@
+{
+  "schema": "suntory.ci.p15-negative-controls.v1",
+  "revision": 3,
+  "controls": [
+    {
+      "id": "guard-removal",
+      "code": "P15_GUARD_REMOVED",
+      "description": "Removing the qualification applicability guard must fail wiring verification"
+    },
+    {
+      "id": "check-removal",
+      "code": "P15_CHECK_REMOVED",
+      "description": "Removing the guarded dep-compat invocation must fail wiring verification"
+    },
+    {
+      "id": "independent-placement",
+      "code": "P15_INVOCATION_MISSING",
+      "description": "Removing or moving the independent Build verifier must fail wiring verification"
+    }
+  ]
+}

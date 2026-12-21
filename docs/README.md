@@ -13,11 +13,15 @@
 | [`packaging-contract.md`](packaging-contract.md) | npm 包边界、公开入口与运行时文件 |
 | [`consumer-install.md`](consumer-install.md) | 使用 npm 或 pnpm 安装主题包并构建站点 |
 | [`wp-l5-r8-contract-delta-v1.5.md`](wp-l5-r8-contract-delta-v1.5.md) | R8 的 Node.js 24 运行时修订（[激活记录](contract-activation-r8-2026-12-15.md)） |
+| [`wp-l5-r8-contract-delta-v1.6.md`](wp-l5-r8-contract-delta-v1.6.md) | R8 前瞻性路由与比较修订（[激活记录](contract-activation/activation-r8-v1.6.md)） |
 | [`wp-l5-r9-contract.md`](wp-l5-r9-contract.md) | R9 消费者契约冻结条款（WP-L5-R9 / GATE-L5-R9） |
 | [`wp-l5-pkg-contract-delta-r2.md`](wp-l5-pkg-contract-delta-r2.md) | 主题包验收范围修订，涵盖文章发布和附件 |
 | [`wp-l5-r9-contract-delta-v1.1.md`](wp-l5-r9-contract-delta-v1.1.md) | R9 契约增量 v1.1（验收范围与证据修正） |
 | [`wp-l5-r9-contract-delta-v1.2.md`](wp-l5-r9-contract-delta-v1.2.md) | R9 契约增量 v1.2（Harness 与证据闭环） |
+| [`wp-l5-r9-contract-delta-v1.3.md`](wp-l5-r9-contract-delta-v1.3.md) | R9 前瞻性原生资格委派修订（[激活记录](contract-activation/activation-r9-v1.3.md)） |
 | [`wp-l5-dep-compat-contract-v3.md`](wp-l5-dep-compat-contract-v3.md) | DEP-COMPAT 依赖兼容性契约 Revision 3（WP-L5-DEP-COMPAT） |
+| [`wp-l5-dep-compat-contract-delta-v3.1.md`](wp-l5-dep-compat-contract-delta-v3.1.md) | DEP-COMPAT 前瞻性原生资格与 P-15 委派修订（[激活记录](contract-activation/activation-dep-compat-v3.1.md)） |
+| [`wp-l5-dep-compat-contract-delta-p15.md`](wp-l5-dep-compat-contract-delta-p15.md) | DEP-COMPAT P-15 防绕过追加要求（[激活记录](contract-activation/activation-dep-compat-v3.1.md)） |
 | [`contract-activation-dep-compat-2026-12-14.md`](contract-activation-dep-compat-2026-12-14.md) | DEP-COMPAT Revision 3 激活记录 |
 | [`wp-l5-dep-compat-supported-versions.md`](wp-l5-dep-compat-supported-versions.md) | Family A 受支持版本与保留区间说明 |
 | [`upgrade.md`](upgrade.md) | 主题升级、回滚与内容迁移 |

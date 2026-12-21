@@ -45,6 +45,8 @@ export R8_PACKED_DIST="$consumer/dist"
 find "$R8_PACKED_DIST" -name '*.xml' | sort
 grep -o '<url><loc>[^<]*posts/hello/</loc>\(<xhtml:link [^>]*>\)*</url>' "$R8_PACKED_DIST/sitemap-0.xml"
 node --test scripts/r8-publication.test.mjs
+export ML1_PACKED_DIST="$R8_PACKED_DIST"
+pnpm test:wp-l5-ml1-packed
 
 # Optional destructive control confined to the extracted, disposable copy.
 if [[ ${R8_CLOCK_CONTROL:-0} == 1 ]]; then
