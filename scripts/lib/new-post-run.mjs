@@ -47,6 +47,12 @@ Usage: ${usageCommand}
 The name must stay inside ${postsLabel} (no "..", absolute paths or backslashes).`);
 		process.exit(1);
 	}
+	if (rawName === "--") {
+		console.error(`Error: Invalid filename "--"
+Usage: ${usageCommand}
+With pnpm, do not use npm's "--" separator; use "pnpm new-post <name>" or "pnpm run new-post <name>".`);
+		process.exit(1);
+	}
 	if (!isSafeRelativePath(rawName) || hasEncodedTraversal(rawName)) {
 		console.error(`Error: Invalid filename "${rawName}"
 Usage: ${usageCommand}

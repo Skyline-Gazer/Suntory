@@ -9,9 +9,9 @@ After installing dependencies, scaffold a post under `content/posts/`:
 
 ```sh
 npm run new-post -- my-first-post
+pnpm new-post my-first-post
+# or: pnpm run new-post my-first-post  (do not use npm's "--" with pnpm)
 ```
-
-Use `pnpm run new-post -- my-first-post` when your site uses pnpm.
 
 ## Deployment adapter (consumer-owned)
 

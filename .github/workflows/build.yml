@@ -82,6 +82,7 @@ jobs:
         with:
           run_install: false
       - run: pnpm install --frozen-lockfile
+      - run: pnpm test:starter-new-post
       - name: Astro check (product scopes only)
         if: needs.scope.outputs.build_install_required == 'true'
         run: pnpm astro check

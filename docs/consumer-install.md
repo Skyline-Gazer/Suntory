@@ -26,9 +26,9 @@ npm run new-post -- my-first-post
 ## pnpm
 
 ```sh
-pnpm add /path/to/suntory-theme-6.17.0.tgz
+pnpm add suntory-theme@6.17.0
 pnpm run build
-pnpm run new-post -- my-first-post
+pnpm new-post my-first-post
 ```
 
 The starter declares Astro, its Svelte integration and Svelte. Keep

@@ -48,3 +48,36 @@ test("starter npm run new-post creates content/posts scaffold", async () => {
 	assert.match(body, /\nslug: /);
 	unlinkSync(scaffoldPath);
 });
+
+test("starter new-post rejects literal -- (pnpm forwards npm-style separator)", async () => {
+	const dashPath = join(starter, "content/posts", "--.md");
+	if (existsSync(dashPath)) rmSync(dashPath);
+	const prevCwd = process.cwd();
+	const { runNewPostFromArgv } = await import(
+		pathToFileURL(join(starter, "scripts/lib/new-post-run.mjs")).href
+	);
+	process.chdir(starter);
+	const origExit = process.exit;
+	let exitCode;
+	process.exit = (code) => {
+		exitCode = code;
+		throw new Error("process.exit");
+	};
+	try {
+		assert.throws(
+			() =>
+				runNewPostFromArgv({
+					postsRelDir: "./content/posts/",
+					postsLabel: "content/posts",
+					argv: ["--"],
+					usageCommand: "pnpm new-post <name>",
+				}),
+			/err|process\.exit/,
+		);
+		assert.equal(exitCode, 1);
+		assert.equal(existsSync(dashPath), false);
+	} finally {
+		process.exit = origExit;
+		process.chdir(prevCwd);
+	}
+});
