@@ -77,7 +77,7 @@ export function rangesForPush(cwd, { before, after }) {
 export function verifyTarget(cwd, targetSha) {
   const head = git(cwd, ["rev-parse", "HEAD"]);
   if (head !== targetSha) {
-    throw new Error(`target mismatch: checkout ${head} expected ${targetSha}`);
+    throw new Error(`target mismatch: checked-out ${head} expected ${targetSha}`);
   }
   git(cwd, ["cat-file", "-e", `${targetSha}^{commit}`]);
   const tree = git(cwd, ["rev-parse", `${targetSha}^{tree}`]);

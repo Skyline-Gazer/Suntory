@@ -83,13 +83,29 @@ jobs:
     with:
       target_sha: ${{ needs.scope.outputs.target_sha }}
 
+  dispatch_biome:
+    needs: scope
+    if: github.event_name == 'workflow_dispatch' && inputs.release_candidate
+    uses: ./.github/workflows/biome.yml
+    with:
+      target_sha: ${{ needs.scope.outputs.target_sha }}
+
+  dispatch_asset_provenance:
+    needs: scope
+    if: github.event_name == 'workflow_dispatch' && inputs.release_candidate
+    uses: ./.github/workflows/asset-provenance.yml
+    with:
+      target_sha: ${{ needs.scope.outputs.target_sha }}
+
   build:
-    needs: [scope, check, qualification]
+    needs: [scope, check, qualification, dispatch_biome, dispatch_asset_provenance]
     if: |
       always() &&
       needs.scope.result == 'success' &&
       needs.check.result == 'success' &&
-      (needs.qualification.result == 'success' || needs.qualification.result == 'skipped')
+      (needs.qualification.result == 'success' || needs.qualification.result == 'skipped') &&
+      (needs.dispatch_biome.result == 'success' || needs.dispatch_biome.result == 'skipped') &&
+      (needs.dispatch_asset_provenance.result == 'success' || needs.dispatch_asset_provenance.result == 'skipped')
     strategy:
       matrix:
         node: [24]
