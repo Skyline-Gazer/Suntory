@@ -1,5 +1,23 @@
 import { execFileSync } from "node:child_process";
 
+function execGitBuffer(cwd, args, options = {}) {
+  const execOptions = {
+    encoding: "buffer",
+    stdio: ["ignore", "pipe", "pipe"],
+    ...options,
+  };
+  try {
+    return execFileSync("git", ["-C", cwd, ...args], execOptions);
+  } catch (err) {
+    if (err?.code === "EPERM" && err.status === 0 && err.stdout != null) {
+      return Buffer.isBuffer(err.stdout)
+        ? err.stdout
+        : Buffer.from(String(err.stdout));
+    }
+    throw err;
+  }
+}
+
 function git(cwd, args) {
   return execFileSync("git", ["-C", cwd, ...args], {
     encoding: "utf8",
@@ -48,8 +66,7 @@ export function treeEntry(cwd, commit, path) {
 }
 
 export function readBlobUtf8(cwd, sha) {
-  const buf = execFileSync("git", ["-C", cwd, "cat-file", "-p", sha], {
-    encoding: "buffer",
+  const buf = execGitBuffer(cwd, ["cat-file", "-p", sha], {
     maxBuffer: 8 * 1024 * 1024,
   });
   return new TextDecoder("utf-8", { fatal: true }).decode(buf);
