@@ -1,13 +1,8 @@
 import assert from "node:assert/strict";
-import {
-	existsSync,
-	readFileSync,
-	rmSync,
-	unlinkSync,
-} from "node:fs";
+import { existsSync, readFileSync, rmSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
 import test from "node:test";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const starter = join(root, "starter");
@@ -15,7 +10,10 @@ const scaffoldName = "starter-new-post-test-scaffold";
 const scaffoldPath = join(starter, "content/posts", `${scaffoldName}.md`);
 
 test("starter new-post module matches theme run module (safe-path import only)", () => {
-	const themeRun = readFileSync(join(root, "scripts/lib/new-post-run.mjs"), "utf8");
+	const themeRun = readFileSync(
+		join(root, "scripts/lib/new-post-run.mjs"),
+		"utf8",
+	);
 	const starterRun = readFileSync(
 		join(starter, "scripts/lib/new-post-run.mjs"),
 		"utf8",
@@ -30,7 +28,7 @@ test("starter npm run new-post creates content/posts scaffold", async () => {
 	if (existsSync(scaffoldPath)) rmSync(scaffoldPath);
 	const prevCwd = process.cwd();
 	const { runNewPostFromArgv } = await import(
-		pathToFileURL(join(starter, "scripts/lib/new-post-run.mjs")).href,
+		pathToFileURL(join(starter, "scripts/lib/new-post-run.mjs")).href
 	);
 	process.chdir(starter);
 	try {
