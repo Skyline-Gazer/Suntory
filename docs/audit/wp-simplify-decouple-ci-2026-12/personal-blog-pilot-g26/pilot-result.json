@@ -1,0 +1,129 @@
+{
+  "issue": "#165",
+  "pilot_name": "personal-blog-pilot-g26",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "not_lifecycle_acceptance": true,
+  "not_early_alpha_launch": true,
+  "dev_baseline_sha": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+  "dev_baseline_subject": "Merge pull request #164 from Skyline-Gazer/docs/require-remote-openspec-review-evidence",
+  "implementation_branch": null,
+  "implementation_commit": null,
+  "product_code_changed": false,
+  "tarball": "suntory-theme-6.17.0.tgz",
+  "tarball_sha256": "5b44aefda773b91c8e447f38fa298994dee45d0e44292ecbfafa886f34563f6d",
+  "consumer_package_manager": "npm",
+  "registry": "https://registry.npmjs.org/",
+  "node_version": "v24.22.3",
+  "pnpm_version_theme_build": "12.23.0",
+  "npm_version": "11.19.1",
+  "isolated_paths": {
+    "theme_worktree": "/tmp/personal-blog-pilot-g26-theme",
+    "consumer_site": "/tmp/personal-blog-pilot-g26-site",
+    "evidence_root": "/tmp/s154-audit-g23-writable/docs/audit/wp-simplify-decouple-ci-2026-12/personal-blog-pilot-g26"
+  },
+  "routing_verification": {
+    "required_provider": "magpie",
+    "required_model": "cursor/composer-2.5",
+    "session_id": "01a286c4-66ae-7b12-b572-1f205e2e1adc",
+    "rollout_id": "01a2979e-b668-71a1-b3bf-790493ed4aee",
+    "journal": "/home/ian/.codex/sessions/2026/12/21/rollout-2026-12-21T16-01-30-01a2979e-b668-71a1-b3bf-790493ed4aee.jsonl",
+    "journal_sha256": "aea287046455398a15c5819340a91ea17b0244ccec2761f7b1873fa9f7581eeb",
+    "evidence": "raw/singer-routing-and-final.jsonl",
+    "status": "PASS"
+  },
+  "workspace_binding_guard": {
+    "command": "node scripts/verify-workspace-binding.mjs",
+    "result": "CHECK_FAIL:WORKTREE_PATH_NOT_ALLOWED",
+    "disposition": "expected on /tmp isolated clone; not a product blocker for this pilot"
+  },
+  "workflows": {
+    "theme_pack_from_baseline": {
+      "status": "pass",
+      "wall_seconds": 6
+    },
+    "consumer_install_from_tarball": {
+      "status": "pass",
+      "wall_seconds": 40
+    },
+    "config_customization": {
+      "status": "pass",
+      "file": "suntory.config.yaml"
+    },
+    "create_article": {
+      "status": "pass_with_fix_pending_merge",
+      "method": "manual markdown under content/posts/ (documented consumer layout)",
+      "path": "content/posts/pilot-first-post.md",
+      "pnpm_new_post_note": "pnpm new-post in theme repo writes src/content/posts/; consumer starter uses content/posts/ per docs/content-guide.md",
+      "supported_command": "npm run new-post -- <name> (on feat/starter-consumer-new-post)"
+    },
+    "dev_preview_http": {
+      "status": "pass",
+      "home_url": "http://127.0.0.1:4321/",
+      "post_url": "http://127.0.0.1:4321/posts/pilot-first-post/",
+      "ready_seconds": 8
+    },
+    "second_change_while_dev": {
+      "status": "pass",
+      "note": "appended paragraph; dev HMR served updated body"
+    },
+    "production_build": {
+      "status": "pass",
+      "exit": 0,
+      "wall_seconds": 13,
+      "pages_built": 21
+    },
+    "dist_inspection": {
+      "status": "pass",
+      "key_pages": [
+        "dist/index.html",
+        "dist/posts/pilot-first-post/index.html"
+      ]
+    },
+    "user_content_survives_reinstall": {
+      "status": "pass"
+    },
+    "dev_server_stopped": {
+      "status": "pass"
+    }
+  },
+  "warnings_user_facing": [
+    "npm audit reported 19 vulnerabilities (consumer install)",
+    "build: missing content/projects directory warning",
+    "build: OG image/favicon path warnings on minimal starter",
+    "build: Zen Maru Gothic weight 600 warning",
+    "vite lightningcss :global pseudo-class minify warning",
+    "empty routes for booknav/sponsor/vndb on default starter"
+  ],
+  "defects": [],
+  "next_product_blockers": [
+    "Consumer-facing new-post ergonomics: pnpm new-post targets theme-repo src/content/posts unless site copies script or documents content/posts workflow",
+    "Starter/minimal site OG and favicon assets not included; noisy warnings on first build",
+    "Optional projects collection absent in thin starter triggers glob-loader warnings"
+  ],
+  "explicitly_out_of_scope": [
+    "#154 candidate c8f487af",
+    "dev branch merges",
+    "PR #188",
+    "rulesets/lifecycle/release/deployment",
+    "formal qualification or Early Alpha launch"
+  ],
+  "generated_at": "2026-12-21T16:08:56.841048+08:00",
+  "product_fix": {
+    "branch": "feat/starter-consumer-new-post",
+    "worktree": "/tmp/suntory-wt-p165-new-post",
+    "parent_baseline_sha": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+    "commit": "8fca88cdfac8bf3eb7c89481984b06c7743650f4",
+    "commit_short": "8fca88cd",
+    "summary": "starter npm/pnpm run new-post -> content/posts via starter/scripts",
+    "tests_run": [
+      "pnpm test:starter-new-post (pass)",
+      "pnpm test:security (27 pass)",
+      "starter npm run build after pack install (pass)"
+    ],
+    "limitations_remaining": [
+      "empty projects collection still warns until a sample project exists",
+      "OG/favicon warnings on minimal starter unchanged"
+    ],
+    "verdict_after_fix": "PASS_WITH_LIMITATIONS"
+  }
+}
