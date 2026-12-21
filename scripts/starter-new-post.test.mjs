@@ -1,5 +1,11 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, readdirSync, rmSync, unlinkSync } from "node:fs";
+import {
+	existsSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	unlinkSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -14,7 +20,11 @@ function astroFrontmatterHelperUrl() {
 	);
 	if (!dir) throw new Error("missing @astrojs/internal-helpers in pnpm store");
 	return pathToFileURL(
-		join(store, dir, "node_modules/@astrojs/internal-helpers/dist/frontmatter.js"),
+		join(
+			store,
+			dir,
+			"node_modules/@astrojs/internal-helpers/dist/frontmatter.js",
+		),
 	).href;
 }
 
