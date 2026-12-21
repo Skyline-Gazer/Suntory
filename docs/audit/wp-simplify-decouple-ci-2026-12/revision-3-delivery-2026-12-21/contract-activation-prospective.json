@@ -1,0 +1,45 @@
+{
+  "candidate": "c8f487af4bfd2123ed4333b359462fdbff3d3bbd",
+  "tree": "1c0ef00a26d8525ce65da192c4481e6b528a0b8b",
+  "baseline": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+  "commit_subject": "docs(#154): activate revision 3 contracts prospectively",
+  "commit_time_utc": "2026-12-21T06:38:23Z",
+  "prospective_only": true,
+  "retroactive_credit": false,
+  "activation_records": [
+    "docs/contract-activation/activation-r8-v1.6.md",
+    "docs/contract-activation/activation-r9-v1.3.md",
+    "docs/contract-activation/activation-dep-compat-v3.1.md"
+  ],
+  "contracts": [
+    {
+      "version": "R8 v1.6",
+      "path": "docs/wp-l5-r8-contract-delta-v1.6.md",
+      "sha256": "e052da32d5f4353ce708bf5fadf4fb6f05a5cae2956e35d7c1e7d1f41a6bb5e4",
+      "matches_approved_bytes": true
+    },
+    {
+      "version": "R9 v1.3",
+      "path": "docs/wp-l5-r9-contract-delta-v1.3.md",
+      "sha256": "9dec5309660603800c0b36033c7ddff04e93cc4f05e548ddd78718a5ac03cde9",
+      "matches_approved_bytes": true
+    },
+    {
+      "version": "DEP-COMPAT v3.1",
+      "path": "docs/wp-l5-dep-compat-contract-delta-v3.1.md",
+      "sha256": "33c2afee0d6000352faa8b31553e69d0375d6a6a03955a3916d6f5ade9725782",
+      "matches_approved_bytes": true
+    },
+    {
+      "version": "P-15 addendum",
+      "path": "docs/wp-l5-dep-compat-contract-delta-p15.md",
+      "sha256": "372f986617253a4d4990a468e152c3edbbf80dad828950feb36d6d760f3c4eab",
+      "matches_approved_bytes": true
+    }
+  ],
+  "preserved_limitations": {
+    "P-07": "OPEN_LIMITATION",
+    "GATE-L5-DEP-COMPAT": "OPEN",
+    "DEP-COMPAT-P-01..P-26-PASS-claimed": false
+  }
+}
