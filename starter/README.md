@@ -3,6 +3,16 @@
 Copy this directory into a new workspace, install the **packed** `suntory-theme` tarball
 (no workspace links), then run `npm run build` or `pnpm run build`.
 
+## New posts
+
+After installing dependencies, scaffold a post under `content/posts/`:
+
+```sh
+npm run new-post -- my-first-post
+```
+
+Use `pnpm run new-post -- my-first-post` when your site uses pnpm.
+
 ## Deployment adapter (consumer-owned)
 
 The starter uses static output by default. To deploy on Cloudflare Workers or another

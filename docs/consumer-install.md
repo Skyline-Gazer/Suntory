@@ -17,11 +17,18 @@ npm run build
 BASE_URL=/blog/ npm run build
 ```
 
+Create a post in `content/posts/`:
+
+```sh
+npm run new-post -- my-first-post
+```
+
 ## pnpm
 
 ```sh
 pnpm add /path/to/suntory-theme-6.17.0.tgz
 pnpm run build
+pnpm run new-post -- my-first-post
 ```
 
 The starter declares Astro, its Svelte integration and Svelte. Keep
