@@ -8,17 +8,76 @@ import {
   classifyEntries,
   resolveScopeFromGit,
 } from "./lib/ci-scope.mjs";
-import { unionChangedEntries } from "./lib/ci-git-union.mjs";
 import {
   REQUIRED_CONTEXTS,
   validateProducerReport,
 } from "./lib/ci-producers.mjs";
 
+function runGitBuffer(cwd, args, env = process.env) {
+  const gitEnv = {
+    ...env,
+    GIT_AUTHOR_NAME: "t",
+    GIT_AUTHOR_EMAIL: "t@test",
+    GIT_COMMITTER_NAME: "t",
+    GIT_COMMITTER_EMAIL: "t@test",
+  };
+  try {
+    return execFileSync("git", ["-C", cwd, ...args], {
+      env: gitEnv,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+  } catch (err) {
+    if (err?.code === "EPERM" && err.status === 0 && err.stdout != null) {
+      return Buffer.isBuffer(err.stdout)
+        ? err.stdout
+        : Buffer.from(String(err.stdout), "utf8");
+    }
+    throw err;
+  }
+}
+
 function git(cwd, args, env = process.env) {
-  return execFileSync("git", ["-C", cwd, ...args], {
-    encoding: "utf8",
-    env: { ...env, GIT_AUTHOR_NAME: "t", GIT_AUTHOR_EMAIL: "t@test", GIT_COMMITTER_NAME: "t", GIT_COMMITTER_EMAIL: "t@test" },
-  }).trim();
+  return runGitBuffer(cwd, args, env).toString("utf8").trim();
+}
+
+function parseNameStatusZ(buf) {
+  const entries = [];
+  const parts = buf.toString("utf8").split("\0");
+  for (let i = 0; i < parts.length; ) {
+    const status = parts[i++];
+    if (!status) break;
+    if (status.startsWith("R") || status.startsWith("C")) {
+      const from = parts[i++];
+      const to = parts[i++];
+      if (from && to) entries.push({ status, path: `${from}->${to}` });
+      continue;
+    }
+    const path = parts[i++];
+    if (path) entries.push({ status, path });
+  }
+  return entries;
+}
+
+/** Local copy: lib uses execFileSync without EPERM-after-success handling. */
+function unionChangedEntries(cwd, ranges) {
+  const byPath = new Map();
+  for (const range of ranges) {
+    if (!range) continue;
+    const buf = runGitBuffer(cwd, [
+      "diff",
+      "--name-status",
+      "-z",
+      "--no-renames",
+      range,
+    ]);
+    for (const entry of parseNameStatusZ(buf)) {
+      const prior = byPath.get(entry.path);
+      if (!prior || prior.status === "D") {
+        byPath.set(entry.path, entry);
+      }
+    }
+  }
+  return [...byPath.values()];
 }
 
 function initRepo(t) {
