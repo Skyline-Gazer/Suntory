@@ -1237,3 +1237,22 @@ Singer completed a real local Personal Blog Pilot against dev `b6eec480`. Packed
 - [01a990f:docs/audit/wp-simplify-decouple-ci-2026-12/personal-blog-pilot-g26/SHA256SUMS](https://github.com/Skyline-Gazer/Suntory/blob/01a990f/docs/audit/wp-simplify-decouple-ci-2026-12/personal-blog-pilot-g26/SHA256SUMS) — SHA-256 `7a926d34130b53fffdd5ab87c7f156985809b612618a76c5b16dfc947591fefd`
 - [01a990f:docs/audit/wp-simplify-decouple-ci-2026-12/prealpha-earlyalpha-g26/README.md](https://github.com/Skyline-Gazer/Suntory/blob/01a990f/docs/audit/wp-simplify-decouple-ci-2026-12/prealpha-earlyalpha-g26/README.md) — SHA-256 `123e87a69a2af0a8a09220b8af774e4568eb98fff984e2b60bb9522153ce5f69`
 - [01a990f:docs/audit/wp-simplify-decouple-ci-2026-12/prealpha-earlyalpha-g26/SHA256SUMS](https://github.com/Skyline-Gazer/Suntory/blob/01a990f/docs/audit/wp-simplify-decouple-ci-2026-12/prealpha-earlyalpha-g26/SHA256SUMS) — SHA-256 `2b8589ab2f533782624ee5855597c2ec4b8c6e2a4e6ac0e25ab4a8592afef421`
+
+## Pre-Alpha engineering closeout · 2026-12-21
+
+PR #188 and #191 integrated `#154` Revision 3 and its 10/10 OpenSpec closeout on
+`dev`. PR #189 then integrated the reviewed consumer `new-post` fix. A fresh
+packed-theme Personal Blog Pilot from the merged product tree passed install,
+configuration, article creation, preview, production build, and content retention
+across reinstall. The product is ready for controlled local Early Alpha use.
+
+Public Early Alpha remains blocked by npm publication and starter/theme safe-path
+parity maintenance. P-07 remains `OPEN_LIMITATION`, `GATE-L5-DEP-COMPAT` remains
+open, and Docs remains 77s / 60s `PERFORMANCE_MISS` with the target unchanged.
+No lifecycle, `main`, release, publication, deployment or Stage-2 authority is
+implied.
+
+- [pre-alpha-closeout-2026-12-21/README.md](audit/pre-alpha-closeout-2026-12-21/README.md)
+- [pre-alpha-closeout-2026-12-21/pilot-result.json](audit/pre-alpha-closeout-2026-12-21/pilot-result.json)
+- [pre-alpha-closeout-2026-12-21/continuity-handoff.md](audit/pre-alpha-closeout-2026-12-21/continuity-handoff.md)
+- [pre-alpha-closeout-2026-12-21/raw/github-run-50808202758.json](audit/pre-alpha-closeout-2026-12-21/raw/github-run-50808202758.json)

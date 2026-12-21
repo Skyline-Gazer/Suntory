@@ -16,26 +16,26 @@
 
 ## Pre-Alpha closeout and Early Alpha readiness (2026-12-21)
 
-The latest accepted product baseline is `dev` at
-`b6eec48002f4f186b0afa840c81d1a737a90c020`. A real local Personal Blog Pilot
-successfully installed the packed theme, customized configuration, created and
-previewed an article, performed a live edit, built the production site and
-preserved user-owned files across reinstall. Result: `PASS_WITH_LIMITATIONS`.
+`#154` Revision 3 is integrated on `dev` at merge
+`a744a04263ff7cea3004b538f64210554c8eb294`, and its 10/10 OpenSpec closeout
+merged through PR [#191](https://github.com/Skyline-Gazer/Suntory/pull/191). The
+personal-blog consumer follow-up in PR [#189](https://github.com/Skyline-Gazer/Suntory/pull/189)
+merged at `26777b8e8aadc5ffcd4df40924f187435a8ac6a6`. Final `dev` is
+`36cf3a64d47bc18cc317d6a419fae52f784e88e4`.
 
-The pilot exposed a consumer `new-post` path mismatch. The minimal product fix
-is Draft PR [#189](https://github.com/Skyline-Gazer/Suntory/pull/189) on
-`feat/starter-consumer-new-post`. It remains unmerged pending hosted checks and
-separate authority.
+A final local Personal Blog Pilot used the merged product tree and passed packed
+theme install, configuration, `new-post`, HTTP preview, production build, built
+output inspection, and content retention across reinstall. Result:
+`PASS_WITH_LIMITATIONS`.
 
-`#154` has a final `GATE-SIMPLIFY-DECOUPLE-CI` PASS for frozen candidate
-`c8f487af4bfd2123ed4333b359462fdbff3d3bbd`. P-07 remains
-`OPEN_LIMITATION`, `GATE-L5-DEP-COMPAT` remains open, and Docs remains
-`PERFORMANCE_MISS` at 77s / 60s. A separate exact-candidate switch request is
-pending; no merge or cutover is authorized by this report.
+The product is ready for controlled local Early Alpha use. Public Early Alpha
+remains blocked by npm publication and the duplicated starter safe-path
+implementation. P-07 remains `OPEN_LIMITATION`, `GATE-L5-DEP-COMPAT` remains
+open, and Docs remains `PERFORMANCE_MISS` at 77s / 60s with the target unchanged.
 
-Read the [readiness report](https://github.com/Skyline-Gazer/Suntory/blob/01a990f/docs/audit/wp-simplify-decouple-ci-2026-12/prealpha-earlyalpha-g26/README.md)
-for evidence. Formal lifecycle advancement, release, publication, deployment
-and Stage-2 unlock remain LOCKED.
+Read the [closeout and readiness report](README.md). Formal lifecycle
+advancement, `main`, release, publication, deployment and Stage-2 unlock remain
+LOCKED.
 
 ## REA gates (current)
 
@@ -58,7 +58,7 @@ See `03-first-stage-coding-packages.md` @ `393c750da` for Wave 1A/1B/2 topology.
 | REA audit tip (final) | `94cd3b0ceb59607e4787eecb5d749e527c482999` (`archive/rea-2026-12-final`) |
 | REA audit tip (historical) | `1fd95159a843aecc544b3715a3eebe79f57b01ca` (`archive/rea-2026-12/tip-2026-12-10`) |
 | REA reviewed candidate Z | `30f459d9c1901fc34997c60dffa1bdcc34489acd` |
-| Product `dev` (index time) | `c8b3c13495d969da621df49d4135c0ec080cb7b3` |
+| Product `dev` (Pre-Alpha closeout) | `36cf3a64d47bc18cc317d6a419fae52f784e88e4` |
 
 ## Round-2 inventory pointers
 
