@@ -93,4 +93,3 @@ export function verifyP15WorkflowWiring({
   }
   return { ok: true, receipt: P15_NEGATIVE_CONTROL_RECEIPT };
 }
-
