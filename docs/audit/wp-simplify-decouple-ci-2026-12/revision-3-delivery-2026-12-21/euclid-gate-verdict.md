@@ -4,7 +4,9 @@
 signature. Not Implementer. Not Independent Reviewer. No OpenSpec task boxes are
 checked by this record.
 
-**Issued:** 2026-12-21 (UTC session wall)
+**Issued:** 2026-12-21 (UTC session wall)  
+**Final amendment:** 2026-12-21 — supersedes the interim **CONDITIONAL** section below
+after consolidated Owner decision on frozen exact candidate `c8f487af`.
 
 ## Binding
 
@@ -71,6 +73,19 @@ Gate record independently confirms hosted success and prospective activation byt
 alignment, and independently agrees on the Task **2.1** red-first gap and open DEP /
 performance limitations.
 
+## Owner consolidated decision (binding for this final verdict)
+
+The Owner closed Revision 3 authorization for exact candidate `c8f487af` / tree
+`1c0ef00a` with **three limited deviations only**. This Gate applies that decision to
+existing evidence only. No product repair, no test rerun, no scope expansion.
+
+| # | Owner approval | Gate application |
+| --- | --- | --- |
+| 1 | Task **2.1** may use the **combined reporting assertion** without separate historical RED runs for missing receipt, cancellation, skipped dependency, and duplicate producer. Factual history preserved. No fabricated RED. | **2.1** and dependent **2.2** evidence **accepted** per `task-2.1-red-green-receipt.md` and hosted exact-tip runs. |
+| 2 | Docs **77s / 60s** accepted as a scoped `#154` **PERFORMANCE_MISS** limitation. **60s target unchanged.** Routine **179s / 180s** within target. Earlier misses preserved. | **3.1** and **5.1** timing evidence **accepted** with mandatory MISS footnote. |
+| 3 | Apply the previously scoped **#154-only P-07** treatment as documented **upstream raw-declaration `OPEN_LIMITATION`**, using **stable-arm** and **strict-consumer** evidence. **`P-07` remains `OPEN_LIMITATION`.** Do **not** claim DEP-COMPAT v3.1 §11 **P-01..P-26 PASS**. Do **not** close **`GATE-L5-DEP-COMPAT`**. | **4.2** design predicates for this WP **accepted** within that bounded policy. Separate DEP-compat gate jurisdiction **unchanged**. |
+| 4 | Revision 3 **authorization closed** for this exact candidate and the three deviations only. | **1.1** / **1.2** authority sequencing **closed** for Gate purposes on `c8f487af`. |
+
 ## Preserved contracts and limitations (unchanged)
 
 - `P-07`: **OPEN_LIMITATION**
@@ -84,7 +99,7 @@ performance limitations.
 - No merge, CI switch, ruleset change, release, deployment, or Stage-2 unlock performed
   by this Gate session
 
-## Revision 3 task disposition (Gate judgment)
+## Revision 3 task disposition (final Gate judgment)
 
 Disposition codes: **SATISFIED** (Gate would accept task evidence if authority item
 closed), **BLOCKED** (literal OpenSpec/design requirement not met), **PARTIAL** (material
@@ -92,62 +107,71 @@ evidence without full acceptance), **OUT_OF_SCOPE** (another gate or role).
 
 | Task | Disposition | Rationale |
 | --- | --- | --- |
-| **1.1** | **BLOCKED** | Bundle `README.md` remains **OPEN**. Master index lists the bundle, but a consolidated Owner decision closing `#154` revision 3 authority is not evidenced. Manifests verified; index listing alone does not satisfy "complete independently reviewed revision … consolidated Owner decision." |
-| **1.2** | **PARTIAL** | Baseline pin, prospective activations with `matches_approved_bytes: true`, and both exact-tip hosted successes are verified. Sequencing is blocked by **1.1** and by downstream task blockers below. |
-| **2.1** | **BLOCKED** | Design Revision 3 §3.1: "Require red routing and reporting tests before wiring." Task text requires Singer to **first demonstrate failing** tests for each listed area. Archived receipt proves RED→GREEN for Git history, union, unknown, and target (and P-15 reds elsewhere). The combined assertion for missing receipt, cancellation, skipped dependency, and duplicate producer **passed on first observed run** with no separate RED. Evidence is honest, not greenwashed, but **incomplete** vs literal red-first wording. |
-| **2.2** | **PARTIAL** | Exact-tip PR and RC runs succeed with qualification + Build + 71 Playwright tests; RC dispatches independent Biome and asset-provenance workflows; local `ci-routing.test.mjs` passes at tip. Accepted as orchestration/reporting proof **only if** Gate waives or sequences after **2.1** red-first — not full task closure while **2.1** is BLOCKED. |
-| **3.1** | **PARTIAL** | Valid probe `50734668648` (`91249d17`) shows documentation route, zero site builds / browser runs, Build install skipped, required source assertions exercised. **PERFORMANCE_MISS** mandatory (77s / 60s). Functional evidence present; timing target not met. |
+| **1.1** | **SATISFIED** | Independently reviewed revision 3 evidence bundle verified (manifests, Pontus round 1–2, this Gate record). Owner consolidated decision closes Revision 3 authority for `c8f487af` with documented deviations. |
+| **1.2** | **SATISFIED** | Baseline `b6eec480`, prospective activations with `matches_approved_bytes: true`, fresh exact-tip hosted success on isolated branch `ci/s154-rewrite-r3`, rollback pin preserved. `retroactive_credit: false` preserved. |
+| **2.1** | **SATISFIED** | Owner-approved combined reporting path. RED→GREEN for Git history, union, unknown, target, and P-15 controls evidenced. Four reporting scenarios covered by combined assertion with **honest** first-run green history preserved in `task-2.1-red-green-receipt.md`. |
+| **2.2** | **SATISFIED** | PR run `50744678927` and RC run `50744792168` succeed with qualification + Build + 71 Playwright tests. RC independent Biome and asset-provenance workflows succeed. Node 24 pins and routing unit suite green at tip on existing evidence. |
+| **3.1** | **SATISFIED** | Probe `50734668648` / `91249d17` proves docs zero-work counts and source assertions without Build install. **Mandatory scoped `PERFORMANCE_MISS`:** **77s** vs **60s** target unchanged. Historical **87s** miss preserved. |
 | **3.2** | **SATISFIED** | Valid probe `50734782282` shows one routine production build and Playwright path (179s within 180s). Exact-tip Build on `c8f487af` corroborates green CI path on activation candidate. Historical 189s MISS preserved in bundle narrative. |
 | **4.1** | **SATISFIED** | `qualification.yml` exercised on both exact-tip runs; RC `workflow_dispatch` succeeded without publication claim in evidence. |
-| **4.2** | **BLOCKED** | Qualification jobs succeeded on exact tip, but design predicates including full dual-graph/base certification and DEP-compat closure are **not** complete while `GATE-L5-DEP-COMPAT` and `P-07` remain open. Do not claim DEP P-01..P-26 PASS or duplicate-removal closure. |
-| **5.1** | **BLOCKED** | Negative/invalid probes and scoped rollback rehearsal are evidenced. Blocked for acceptance by docs **PERFORMANCE_MISS**, open **4.2**, incomplete **2.1**, and task text requiring separate integration/switch authority and verified push — **none** of which are authorized here. |
-| **5.2** | **OUT_OF_SCOPE** | Independent reviewer reconciled in Pontus round 2. This record is the sole **Euclid** Gate signature for `GATE-SIMPLIFY-DECOUPLE-CI`. |
+| **4.2** | **SATISFIED** | Both npm/pnpm graphs and bases evidenced on exact-tip qualification jobs (`exact-candidate-hosted-receipt.json`, job logs). R8/R9/P-15 prospective activations and removal-control tests on lineage `8ac33475`→`c8f487af`. Owner-approved **#154-only** `P-07` **`OPEN_LIMITATION`** treatment applied. **`GATE-L5-DEP-COMPAT` remains open.** No DEP **P-01..P-26 PASS** claimed. |
+| **5.1** | **SATISFIED** | Invalid probes preserved. Scoped rollback rehearsal matches baseline (`rollback-result.json`) with disclosed detached-worktree limitation. Docs MISS and routine within-target per Owner. **Live integration, CI switch, and verified push are not authorized by this Gate PASS** and remain separate steps per task text. |
+| **5.2** | **SATISFIED (Gate limb)** | Pontus reconciled evidence (round 2). This record issues the required valid Gate **PASS** for `GATE-SIMPLIFY-DECOUPLE-CI`. GC synchronization of #154, PR, Project #19, OpenSpec boxes, and audit continuity remains **GC responsibility**, not performed here. |
 
-## GATE-SIMPLIFY-DECOUPLE-CI verdict
+## GATE-SIMPLIFY-DECOUPLE-CI verdict (final)
 
-### **CONDITIONAL** (not PASS)
+### **PASS**
 
-**PASS is blocked.** OpenSpec task **5.2** requires a valid Gate **PASS** before
-closure. Under design §Non-Goals / gate discipline, missing evidence blocks PASS.
+`GATE-SIMPLIFY-DECOUPLE-CI` **PASS** for frozen exact candidate
+`c8f487af4bfd2123ed4333b359462fdbff3d3bbd` / tree
+`1c0ef00a26d8525ce65da192c4481e6b528a0b8b` on existing archived evidence, under the
+Owner consolidated decision and preserved limitations below.
 
-The exact candidate `c8f487af` materially improves hosted proof versus earlier revisions:
-both PR-shaped and RC-shaped exact-tip workflow runs **succeeded**, prospective contract
-bytes align with approved digests, routine and qualification wiring are demonstrated, and
-audit receipts are internally consistent (including honest Task **2.1** limits).
+**Interim record:** The first issuance in this session was **CONDITIONAL (not PASS)**.
+That interim outcome is **superseded** by this final **PASS** after Owner items 1–4.
 
-### Exact blockers to Gate PASS
+### Preserved limitations (still binding after PASS)
 
-1. **Task 2.1** — no demonstrated failing tests for the four named reporting scenarios
-   before green wiring (design red-first requirement).
-2. **Task 4.2** — `GATE-L5-DEP-COMPAT` and `P-07` remain open; no DEP-compat PASS.
-3. **Task 3.1 / 5.1** — documentation path **PERFORMANCE_MISS** (77s vs 60s) without
-   recorded Owner deviation.
-4. **Task 1.1** — revision 3 authority / consolidated Owner closure not complete.
-5. **Integration scope** — no separate integration or CI switch authority; no verified
-   push; Stage-2 remains locked.
+- `P-07`: **`OPEN_LIMITATION`** (upstream raw-declaration policy per Owner item 3).
+- `GATE-L5-DEP-COMPAT`: **open** — no DEP-COMPAT v3.1 §11 **P-01..P-26 PASS**.
+- Documentation CI timing: scoped **`PERFORMANCE_MISS`** **77s / 60s** (target **unchanged**).
+- Historical performance misses (**87s** docs, **189s** routine) and invalid probe branch
+  preserved in bundle narrative.
+- Task **2.1** factual history (no separate RED for four reporting scenarios) **preserved**.
+- Rollback rehearsal: **no full product build** in detached worktree (`rollback-result.json`).
+- Contract activations: prospective records on tip; **`retroactive_credit: false`** preserved.
 
-### Permitted pre-switch scope (narrow)
+### Switch authorization request scope (PASS enables **request only**)
 
-Until blockers clear and a fresh Gate **PASS** is issued:
+This Gate **PASS** authorizes GC or the Owner to **request** separate integration / CI
+switch authority **only** within the following exact scope. It does **not** execute switch,
+merge, cutover, ruleset change, release, deployment, or Stage-2 unlock.
 
-- Continue evidence-only work on `ci/s154-rewrite-r3` / PR **#188** without treating
-  hosted greens as switch authority.
-- Preserve and extend audit artifacts on `audit-and-analysis` (this verdict included).
-- **Not permitted:** merge to protected integration branches, cut over required checks,
-  change rulesets, claim DEP-compat PASS, check OpenSpec boxes for blocked tasks, or
-  unlock Stage-2.
+| Field | Value |
+| --- | --- |
+| WP / gate | `#154` / `GATE-SIMPLIFY-DECOUPLE-CI` |
+| Exact commit | `c8f487af4bfd2123ed4333b359462fdbff3d3bbd` |
+| Tree | `1c0ef00a26d8525ce65da192c4481e6b528a0b8b` |
+| Baseline rollback pin | `b6eec48002f4f186b0afa840c81d1a737a90c020` |
+| Branch | `ci/s154-rewrite-r3` |
+| Draft PR | [#188](https://github.com/Skyline-Gazer/Suntory/pull/188) |
+| CI implementation lineage | `8ac334754b548bc7e748154c8deda5d21415438b` (CI) + docs-only activation `c8f487af` |
+| Binding hosted runs | `50744678927` (pull_request), `50744792168` (workflow_dispatch RC) |
+| Qualification jobs | `156587765772`, `156588123381` |
+| Performance probes (Revision 3) | Docs `50734668648` / `91249d17` (MISS footnote); routine `50734782282` / `ab3a5766` |
+| Subject matter | `#154` Revision 3 direct orchestration rewrite only |
 
-### Minimum Owner decisions (if accelerating toward PASS)
+### Actions that remain **LOCKED** until separate explicit authority
 
-1. **Task 2.1** — accept combined reporting assertion without per-scenario RED history,
-   **or** require Singer to produce authentic failing cases before re-Gate.
-2. **Task 3.1** — accept documentation **PERFORMANCE_MISS** as a documented limitation
-   for switch, **or** require a within-target docs probe before **5.1** acceptance.
-3. **Task 1.1** — publish consolidated Owner decision and close revision 3 authority
-   bundle status when review is complete.
+- Merge to protected integration branches.
+- Required-check cutover / ruleset changes.
+- Release, deployment, Stage-2 unlock.
+- Claiming **`GATE-L5-DEP-COMPAT`** closure or DEP **P-01..P-26 PASS**.
+- Treating documentation path as meeting the **60s** performance target.
 
-DEP-compat full closure remains under **`GATE-L5-DEP-COMPAT`**, not relaxed by this
-verdict.
+If switch authority is **denied** or not sought, `#154` may continue on existing CI while
+evidence and PR **#188** remain available. This Gate **PASS** does not by itself change
+production enforcement.
 
 ## Prohibited actions taken in this session
 
@@ -158,3 +182,4 @@ verdict.
 ---
 
 **Signed:** Euclid (Gate Owner), session `01a29781-89f3-7c32-8bda-0ce9f2474fed`.
+**Final verdict:** `GATE-SIMPLIFY-DECOUPLE-CI` **PASS** (2026-12-21).
