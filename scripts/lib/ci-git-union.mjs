@@ -1,10 +1,43 @@
 import { execFileSync } from "node:child_process";
 
 function git(cwd, args) {
-	return execFileSync("git", ["-C", cwd, ...args], {
-		encoding: "utf8",
-		stdio: ["ignore", "pipe", "pipe"],
-	}).trim();
+	try {
+		return execFileSync("git", ["-C", cwd, ...args], {
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "pipe"],
+		}).trim();
+	} catch (err) {
+		if (err?.code === "EPERM" && err.status === 0 && err.stdout != null) {
+			return String(err.stdout).trim();
+		}
+		throw err;
+	}
+}
+
+function gitBuffer(cwd, args) {
+	try {
+		return execFileSync("git", ["-C", cwd, ...args], {
+			encoding: "buffer",
+			stdio: ["ignore", "pipe", "pipe"],
+		});
+	} catch (err) {
+		if (err?.code === "EPERM" && err.status === 0 && err.stdout != null) {
+			return Buffer.isBuffer(err.stdout)
+				? err.stdout
+				: Buffer.from(String(err.stdout), "utf8");
+		}
+		throw err;
+	}
+}
+
+function commitExists(cwd, sha) {
+	if (!sha) return false;
+	try {
+		git(cwd, ["rev-parse", "--verify", `${sha}^{commit}`]);
+		return true;
+	} catch {
+		return false;
+	}
 }
 
 function parseNameStatusZ(buf) {
@@ -26,11 +59,13 @@ function parseNameStatusZ(buf) {
 }
 
 export function diffNameStatus(cwd, range) {
-	const buf = execFileSync(
-		"git",
-		["-C", cwd, "diff", "--name-status", "-z", "--no-renames", range],
-		{ encoding: "buffer" },
-	);
+	const buf = gitBuffer(cwd, [
+		"diff",
+		"--name-status",
+		"-z",
+		"--no-renames",
+		range,
+	]);
 	return parseNameStatusZ(buf);
 }
 
@@ -50,18 +85,31 @@ export function unionChangedEntries(cwd, ranges) {
 }
 
 export function parentEdges(cwd, commit) {
-	const parents = git(cwd, ["rev-parse", `${commit}^@`])
-		.split(/\s+/)
-		.filter(Boolean);
-	return parents.map((parent) => `${parent}..${commit}`);
+	if (!commitExists(cwd, commit)) {
+		return [];
+	}
+	const parentCount = Number.parseInt(
+		git(cwd, ["rev-list", "--count", "--parents", "-n", "1", commit]),
+		10,
+	);
+	if (!Number.isFinite(parentCount) || parentCount < 2) {
+		return [];
+	}
+	const edges = [];
+	for (let i = 1; i < parentCount; i += 1) {
+		const parent = git(cwd, ["rev-parse", `${commit}^${i}`]);
+		edges.push(`${parent}..${commit}`);
+	}
+	return edges;
 }
 
 export function rangesForPullRequest(cwd, { base, head, merge }) {
 	const mergeBase = git(cwd, ["merge-base", base, head]);
+	const tested = commitExists(cwd, merge) ? merge : head;
 	const ranges = [
 		`${mergeBase}..${head}`,
-		`${base}..${merge ?? head}`,
-		...parentEdges(cwd, merge ?? head),
+		`${base}..${tested}`,
+		...parentEdges(cwd, tested),
 	];
 	return [...new Set(ranges)];
 }

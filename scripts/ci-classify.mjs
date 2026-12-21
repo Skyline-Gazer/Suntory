@@ -3,6 +3,10 @@
  * Emit CI scope classification JSON for workflow steps (GITHUB_OUTPUT format optional).
  */
 import { readFileSync, writeFileSync } from "node:fs";
+import {
+	formatGitHubOutputBlock,
+	scopeToGitHubOutputLines,
+} from "./lib/ci-classify-output.mjs";
 import { resolveScopeFromGit } from "./lib/ci-scope.mjs";
 
 const cwd = process.cwd();
@@ -35,15 +39,6 @@ process.stdout.write(`${json}\n`);
 
 const outPath = process.env.GITHUB_OUTPUT;
 if (outPath) {
-	const lines = [
-		`scope_class=${scope.scopeClass}`,
-		`qualification_required=${scope.qualification_required}`,
-		`build_install_required=${scope.build_install_required}`,
-		`target_sha=${scope.target.sha}`,
-		`target_tree=${scope.target.tree}`,
-		`site_builds=${scope.workCounts.site_builds}`,
-		`browser_runs=${scope.workCounts.browser_runs}`,
-		`frozen_batches=${scope.workCounts.frozen_batches}`,
-	];
-	writeFileSync(outPath, `${lines.join("\n")}\n`, { flag: "a" });
+	const lines = scopeToGitHubOutputLines(scope);
+	writeFileSync(outPath, formatGitHubOutputBlock(lines), { flag: "a" });
 }

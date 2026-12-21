@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { parentEdges } from "./lib/ci-git-union.mjs";
 import {
 	REQUIRED_CONTEXTS,
 	validateProducerReport,
@@ -125,6 +126,30 @@ test("unknown target blocks classification", (t) => {
 			}),
 		/target mismatch/,
 	);
+});
+
+test("parentEdges skips unreachable merge commit (PR-tested SHA not fetched)", (t) => {
+	const { root } = initRepo(t);
+	const ghost = "9c91b24b8ef0a3249a0c04eb10c732e7ef8761ce";
+	assert.deepEqual(parentEdges(root, ghost), []);
+});
+
+test("resolveScopeFromGit tolerates payload merge SHA when HEAD matches head", (t) => {
+	const { root, base } = initRepo(t);
+	mkdirSync(join(root, "docs"), { recursive: true });
+	writeFileSync(join(root, "docs/pr.md"), "doc\n");
+	git(root, ["add", "docs/pr.md"]);
+	git(root, ["commit", "-m", "docs only"]);
+	const head = git(root, ["rev-parse", "HEAD"]);
+	const ghostMerge = "9c91b24b8ef0a3249a0c04eb10c732e7ef8761ce";
+	const scope = resolveScopeFromGit(root, {
+		eventName: "pull_request",
+		baseSha: base,
+		headSha: head,
+		mergeSha: ghostMerge,
+	});
+	assert.equal(scope.scopeClass, "documentation");
+	assert.equal(scope.target.sha, head);
 });
 
 test("documentation scope reports zero site work", () => {

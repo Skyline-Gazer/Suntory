@@ -54,6 +54,14 @@ test("RC workflow_dispatch binds check to scope target_sha with RC-only identity
 	);
 });
 
+test("build.yml classify step uses pipefail so classifier failures fail the scope job", () => {
+	const build = readFileSync(".github/workflows/build.yml", "utf8");
+	assert.match(
+		build,
+		/Classify change scope[\s\S]*?set -o pipefail[\s\S]*?ci-classify\.mjs \| tee scope\.json/,
+	);
+});
+
 test("biome and asset-provenance workflow_call require target_sha", () => {
 	for (const name of ["biome", "asset-provenance"]) {
 		const workflow = parse(
