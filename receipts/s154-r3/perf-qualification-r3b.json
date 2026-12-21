@@ -1,0 +1,75 @@
+{
+  "schema": "suntory.ci.perf-qualification.v1",
+  "revision": 3,
+  "binding": { "provider": "magpie", "model": "cursor/composer-2.5", "role": "Singer" },
+  "repaired_candidate": "8ac334754b548bc7e748154c8deda5d21415438b",
+  "probe_branch": "ci/s154-perf-r3b",
+  "invalid_branch_preserved": "ci/s154-perf-r3",
+  "docs_probe": {
+    "parent_sha": "8ac334754b548bc7e748154c8deda5d21415438b",
+    "sha": "91249d17c2adb80af7441d6f563572ec7309e85f",
+    "tree": "055721e6e3c4d3c4b910b9b8d013f53e9b808bd8",
+    "static_classifyEntry": "documentation",
+    "isInertNewDocumentation": true,
+    "workflow_run": {
+      "id": 50734668648,
+      "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/50734668648",
+      "event": "workflow_dispatch",
+      "release_candidate": false,
+      "conclusion": "success",
+      "started_at": "2026-12-21T05:22:04Z",
+      "completed_at": "2026-12-21T05:23:21Z",
+      "elapsed_seconds_run_wall": 77
+    },
+    "routing_receipt": {
+      "ci_scope_class": "documentation",
+      "ci_frozen_batches": 0,
+      "ci_site_builds": 0,
+      "build_log": "documentation route: site_builds=0 browser_runs=0 install_skipped=true"
+    },
+    "work_counts_observed": {
+      "check_pnpm_install": 1,
+      "build_pnpm_install": 0,
+      "pnpm_build": 0,
+      "playwright_invocations": 0,
+      "frozen_batches": 0,
+      "qualification": "skipped"
+    },
+    "performance_target_seconds": 60,
+    "performance_result": "PERFORMANCE_MISS"
+  },
+  "routine_probe": {
+    "parent_sha": "91249d17c2adb80af7441d6f563572ec7309e85f",
+    "sha": "ab3a576619ea4997e279bb2d2658e48aa53ebfda",
+    "tree": "547fba64e85c0eadd7468ad9b729a1fedebaab84",
+    "static_classifyEntry": "routine_product",
+    "isEligibleRoutineProductEdit": true,
+    "workflow_run": {
+      "id": 50734782282,
+      "url": "https://github.com/Skyline-Gazer/Suntory/actions/runs/50734782282",
+      "event": "workflow_dispatch",
+      "release_candidate": false,
+      "conclusion": "success",
+      "started_at": "2026-12-21T05:22:58Z",
+      "completed_at": "2026-12-21T05:25:57Z",
+      "elapsed_seconds_run_wall": 179
+    },
+    "routing_receipt": {
+      "ci_scope_class": "routine_product",
+      "ci_frozen_batches": 0,
+      "ci_site_builds": 1
+    },
+    "work_counts_observed": {
+      "check_pnpm_install": 1,
+      "build_pnpm_install": 1,
+      "pnpm_build_root_production": 1,
+      "playwright_install_chromium": 1,
+      "playwright_test_invocation": 1,
+      "frozen_batches": 0,
+      "qualification": "skipped",
+      "determinism_second_build": 0
+    },
+    "performance_target_seconds": 180,
+    "performance_result": "WITHIN_TARGET"
+  }
+}
