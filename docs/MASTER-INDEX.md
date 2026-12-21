@@ -1213,3 +1213,9 @@ Euclid, in a fresh isolated `magpie / cursor/composer-2.5` session, issued `COND
 - [aa96397:docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/raw/SHA256SUMS](https://github.com/Skyline-Gazer/Suntory/blob/aa96397/docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/raw/SHA256SUMS) — SHA-256 `9f8abbfbbabef986d0994c805242c03f7d580daca544233d22ef2fef07ef8c53`
 - [aa96397:docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/raw/euclid-routing-and-final.jsonl](https://github.com/Skyline-Gazer/Suntory/blob/aa96397/docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/raw/euclid-routing-and-final.jsonl) — SHA-256 `3033d0108733a3c28ca9b3f17abb2926f958c3dbbf33ad5fbfcfb9ba93f7c131`
 - [aa96397:docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21.sha256](https://github.com/Skyline-Gazer/Suntory/blob/aa96397/docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21.sha256) — SHA-256 `3150706eaef19eae7cb9e8d4bface4bfe8fee1ea2e4b0b029211bd1d417d566b`
+
+## #154 · Revision 3 qualification report · 2026-12-21
+
+Unified GC report records the exact candidate, hosted success, prospective activations, independent QA, Euclid `CONDITIONAL` Gate verdict, remaining 0/10 task state and one consolidated Owner decision. No task closure, merge, cutover or Stage-2 unlock is claimed.
+
+- [71e2dc7:docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/qualification-report.md](https://github.com/Skyline-Gazer/Suntory/blob/71e2dc7/docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/qualification-report.md) — SHA-256 `5e539efb85d328fea8a0dd59165098e1eb15fc7bb53973c27d6a8ec8c5918b48`
