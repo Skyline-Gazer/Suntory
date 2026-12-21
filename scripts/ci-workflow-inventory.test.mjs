@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { parse } from "yaml";
 
@@ -47,4 +47,8 @@ test("negative: build must not re-run asset provenance scan inside check job", (
 	const build = readFileSync(".github/workflows/build.yml", "utf8");
 	assert.doesNotMatch(build, /check-asset-provenance\.mjs/);
 	assert.doesNotMatch(build, /provenance-negative/);
+});
+
+test("obsolete standalone R8 playwright config stays removed", () => {
+	assert.equal(existsSync("scripts/r8-playwright.config.mjs"), false);
 });

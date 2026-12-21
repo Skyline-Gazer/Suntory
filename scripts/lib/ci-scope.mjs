@@ -1,8 +1,7 @@
-import { resolveComparisonCommits } from "./ci-git-blob.mjs";
 import {
+	changedRecordsForRanges,
 	rangesForPullRequest,
 	rangesForPush,
-	unionChangedEntries,
 	verifyTarget,
 } from "./ci-git-union.mjs";
 import {
@@ -31,7 +30,7 @@ function workCountsForScope(scopeClass) {
 		case "qualifying":
 		case "release_candidate":
 			return {
-				site_builds: 1,
+				site_builds: 2,
 				frozen_batches: 0,
 				browser_runs: 1,
 				package_qualification: 1,
@@ -44,6 +43,46 @@ function workCountsForScope(scopeClass) {
 				package_qualification: 1,
 			};
 	}
+}
+
+export function classifyRecords(records, cwd) {
+	const byPath = new Map();
+	for (let index = 0; index < records.length; index += 1) {
+		const record = records[index];
+		const klass = classifyEntry(record, {
+			cwd,
+			oldCommit: record.oldCommit,
+			newCommit: record.newCommit,
+		});
+		const prev = byPath.get(record.path) ?? {
+			classes: [],
+			status: record.status,
+			lastIndex: index,
+		};
+		prev.classes.push(klass);
+		if (record.status !== "D" || index >= prev.lastIndex) {
+			prev.status = record.status;
+			prev.lastIndex = index;
+		}
+		byPath.set(record.path, prev);
+	}
+	const paths = [];
+	const classes = [];
+	for (const [path, value] of byPath) {
+		const pathClass = aggregateScopeClasses(value.classes);
+		paths.push(path);
+		classes.push(pathClass);
+	}
+	const scopeClass = aggregateScopeClasses(classes);
+	return {
+		scopeClass,
+		classes,
+		paths,
+		workCounts: workCountsForScope(scopeClass),
+		qualification_required:
+			scopeClass === "qualifying" || scopeClass === "release_candidate",
+		build_install_required: scopeClass !== "documentation",
+	};
 }
 
 export function classifyEntries(entries, gitContext = null) {
@@ -94,16 +133,8 @@ export function resolveScopeFromGit(cwd, eventContext) {
 	} else {
 		throw new Error(`unsupported event ${eventName}`);
 	}
-	const entries = unionChangedEntries(cwd, ranges);
-	const { oldCommit, newCommit } = resolveComparisonCommits({
-		cwd,
-		eventName,
-		baseSha,
-		headSha,
-		beforeSha,
-		targetSha: target.sha,
-	});
-	const classified = classifyEntries(entries, { cwd, oldCommit, newCommit });
+	const records = changedRecordsForRanges(cwd, ranges);
+	const classified = classifyRecords(records, cwd);
 	if (releaseCandidate) {
 		classified.scopeClass = "release_candidate";
 		classified.workCounts = workCountsForScope("release_candidate");

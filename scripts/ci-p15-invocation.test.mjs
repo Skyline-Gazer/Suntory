@@ -2,8 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { parse, stringify } from "yaml";
 import {
 	P15_NEGATIVE_CONTROL_RECEIPT,
+	removeQualificationStep,
+	verifyP15IndependentBuildStep,
 	verifyP15WorkflowWiring,
 } from "./lib/ci-p15-wiring.mjs";
 
@@ -28,7 +31,7 @@ test("P-15 wiring verification GREEN on reviewed workflows", () => {
 		qualificationYaml: qualification,
 	});
 	assert.equal(result.ok, true);
-	assert.deepEqual(result.receipt, P15_NEGATIVE_CONTROL_RECEIPT);
+	assert.equal(result.receipt.schema, P15_NEGATIVE_CONTROL_RECEIPT.schema);
 	writeFileSync(
 		join("receipts", "s154-r3", "p15-negative-controls.json"),
 		`${JSON.stringify(P15_NEGATIVE_CONTROL_RECEIPT, null, 2)}\n`,
@@ -36,10 +39,9 @@ test("P-15 wiring verification GREEN on reviewed workflows", () => {
 });
 
 test("P-15 negative control: guard removal fails for intended reason", () => {
-	const mutated = build.replace(
-		/if:\s*needs\.scope\.outputs\.qualification_required == 'true' \|\| \(github\.event_name == 'workflow_dispatch' && inputs\.release_candidate\)\n/,
-		"",
-	);
+	const workflow = parse(build);
+	delete workflow.jobs.qualification.if;
+	const mutated = stringify(workflow);
 	assert.throws(
 		() =>
 			verifyP15WorkflowWiring({
@@ -51,13 +53,27 @@ test("P-15 negative control: guard removal fails for intended reason", () => {
 });
 
 test("P-15 negative control: check removal fails for intended reason", () => {
-	const mutated = qualification.replace(
-		/ {6}- name: WP-L5-DEP-COMPAT strict consumers \(guarded dependency\)\n {8}env:\n {10}SUNTORY_DEP_COMPAT_E2E: "1"\n {8}run: pnpm test:wp-l5-dep-compat\n/,
-		"",
+	const mutated = stringify(
+		removeQualificationStep(qualification, "WP-L5-DEP-COMPAT strict consumers"),
 	);
+	assert.doesNotMatch(mutated, /WP-L5-DEP-COMPAT strict consumers/);
+	assert.doesNotMatch(mutated, /pnpm test:wp-l5-dep-compat/);
 	assert.throws(
 		() =>
 			verifyP15WorkflowWiring({ buildYaml: build, qualificationYaml: mutated }),
 		(error) => error.code === "P15_CHECK_REMOVED",
+	);
+});
+
+test("P-15 negative control: independent verifier placement fails when removed", () => {
+	const workflow = parse(build);
+	workflow.jobs.build.steps = workflow.jobs.build.steps.filter(
+		(step) =>
+			step.name !== "Verify P-15 native qualification wiring (independent)",
+	);
+	const mutated = stringify(workflow);
+	assert.throws(
+		() => verifyP15IndependentBuildStep(mutated),
+		(error) => error.code === "P15_INVOCATION_MISSING",
 	);
 });

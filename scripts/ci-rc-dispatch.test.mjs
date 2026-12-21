@@ -30,7 +30,7 @@ test("RC workflow_dispatch calls biome and asset-provenance with scope target_sh
 	);
 	assert.match(
 		build,
-		/needs:\s*\[scope, check, qualification, dispatch_biome, dispatch_asset_provenance\]/,
+		/needs:\s*\[scope, qualification, dispatch_biome, dispatch_asset_provenance\]/,
 	);
 });
 
@@ -88,4 +88,18 @@ test("negative: routine PR build graph must not require dispatch-only callees", 
 		build,
 		/uses:\s*\.\/\.github\/workflows\/biome\.yml[\s\S]*?pull_request/,
 	);
+});
+
+test("build job does not depend on check for routine/docs paths", () => {
+	const build = readFileSync(".github/workflows/build.yml", "utf8");
+	const workflow = parse(build);
+	const needs = workflow.jobs.build.needs;
+	const list = Array.isArray(needs) ? needs : [needs];
+	assert.deepEqual(list, [
+		"scope",
+		"qualification",
+		"dispatch_biome",
+		"dispatch_asset_provenance",
+	]);
+	assert.doesNotMatch(build, /needs\.check\.result/);
 });

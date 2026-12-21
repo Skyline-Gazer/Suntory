@@ -4,12 +4,20 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { parentEdges } from "./lib/ci-git-union.mjs";
+import {
+	changedRecordsForRanges,
+	parentEdges,
+	rangesForPush,
+} from "./lib/ci-git-union.mjs";
 import {
 	REQUIRED_CONTEXTS,
 	validateProducerReport,
 } from "./lib/ci-producers.mjs";
-import { classifyEntries, resolveScopeFromGit } from "./lib/ci-scope.mjs";
+import {
+	classifyEntries,
+	classifyRecords,
+	resolveScopeFromGit,
+} from "./lib/ci-scope.mjs";
 
 function runGitBuffer(cwd, args, env = process.env) {
 	const gitEnv = {
@@ -93,6 +101,7 @@ function initRepo(t) {
 
 test("Git union retains obligations from parent-edge comparisons", (t) => {
 	const { root, base } = initRepo(t);
+	mkdirSync(join(root, "docs"), { recursive: true });
 	mkdirSync(join(root, "docs"), { recursive: true });
 	writeFileSync(join(root, "docs/a.md"), "a\n");
 	git(root, ["add", "docs/a.md"]);
@@ -215,4 +224,89 @@ test("routine demo post selects routine_product class", () => {
 	assert.equal(scope.scopeClass, "routine_product");
 	assert.equal(scope.workCounts.frozen_batches, 0);
 	assert.equal(scope.workCounts.site_builds, 1);
+});
+
+test("reachable-history union retains reverted package edits as qualifying", (t) => {
+	const { root, base } = initRepo(t);
+	writeFileSync(join(root, "package.json"), '{"name":"base"}\n');
+	git(root, ["add", "package.json"]);
+	git(root, ["commit", "-m", "package"]);
+	mkdirSync(join(root, "docs"), { recursive: true });
+	writeFileSync(join(root, "docs/reverted.md"), "docs only\n");
+	git(root, ["add", "docs/reverted.md"]);
+	git(root, ["commit", "-m", "docs on branch"]);
+	const branchTip = git(root, ["rev-parse", "HEAD"]);
+	git(root, ["checkout", "dev"]);
+	git(root, ["reset", "--hard", base]);
+	writeFileSync(join(root, "package.json"), '{"name":"changed"}\n');
+	git(root, ["add", "package.json"]);
+	git(root, ["commit", "-m", "package edit on dev"]);
+	writeFileSync(join(root, "package.json"), '{"name":"base"}\n');
+	git(root, ["add", "package.json"]);
+	git(root, ["commit", "-m", "revert package on dev"]);
+	git(root, ["merge", "--no-ff", branchTip, "-m", "merge"]);
+	const after = git(root, ["rev-parse", "HEAD"]);
+	const ranges = rangesForPush(root, { before: base, after });
+	assert.ok(
+		ranges.some((range) => range.startsWith(`${base}..`)),
+		"expected base-to-tip push range",
+	);
+	const records = changedRecordsForRanges(root, ranges);
+	assert.ok(
+		records.some((record) => record.path === "package.json"),
+		"reachable-history union must retain package.json",
+	);
+	const scope = classifyRecords(records, root);
+	assert.equal(scope.scopeClass, "qualifying");
+	assert.ok(scope.paths.includes("package.json"));
+	assert.ok(scope.paths.includes("docs/reverted.md"));
+});
+
+test("per-edge prose classification keeps qualifying when merge-base edit is neutral", (t) => {
+	const { root, base } = initRepo(t);
+	mkdirSync(join(root, "docs"), { recursive: true });
+	writeFileSync(join(root, "docs/a.md"), "plain prose\n");
+	git(root, ["add", "docs/a.md"]);
+	git(root, ["commit", "-m", "docs doc"]);
+	const branch = git(root, ["rev-parse", "HEAD"]);
+	git(root, ["checkout", "dev"]);
+	git(root, ["reset", "--hard", base]);
+	writeFileSync(join(root, "package.json"), '{"name":"touch"}\n');
+	git(root, ["add", "package.json"]);
+	git(root, ["commit", "-m", "package"]);
+	const devTip = git(root, ["rev-parse", "HEAD"]);
+	git(root, ["merge", "--no-ff", branch, "-m", "merge"]);
+	const merge = git(root, ["rev-parse", "HEAD"]);
+	const records = changedRecordsForRanges(root, [
+		`${base}..${merge}`,
+		`${devTip}..${merge}`,
+	]);
+	const scope = classifyRecords(records, root);
+	assert.equal(scope.scopeClass, "qualifying");
+	const docRecord = records.find(
+		(record) => record.path === "docs/a.md" && record.oldCommit === base,
+	);
+	assert.ok(docRecord, "expected edge-specific docs/a.md record");
+});
+
+test("classifyRecords keeps later modification after earlier deletion", () => {
+	const root = "/tmp";
+	const records = [
+		{
+			path: "package.json",
+			status: "D",
+			oldCommit: "a",
+			newCommit: "b",
+			range: "a..b",
+		},
+		{
+			path: "package.json",
+			status: "M",
+			oldCommit: "c",
+			newCommit: "d",
+			range: "c..d",
+		},
+	];
+	const scope = classifyRecords(records, root);
+	assert.equal(scope.scopeClass, "qualifying");
 });

@@ -15,6 +15,8 @@ jobs:
   qualify:
     runs-on: ubuntu-latest
     name: Package and release qualification
+    env:
+      TMPDIR: ${{ runner.temp }}
     steps:
       - name: Checkout target revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -54,6 +56,7 @@ jobs:
       - name: WP-L5-R9 consumer boundary and publication (P-15 native invocation)
         env:
           SUNTORY_R9_CONSUMER_E2E: "1"
+          TMPDIR: ${{ runner.temp }}
         run: |
           pnpm test:package-boundary
           pnpm test:content-publication
@@ -61,6 +64,7 @@ jobs:
       - name: WP-L5-DEP-COMPAT strict consumers (guarded dependency)
         env:
           SUNTORY_DEP_COMPAT_E2E: "1"
+          TMPDIR: ${{ runner.temp }}
         run: pnpm test:wp-l5-dep-compat
 
       - name: Subpath production build probe

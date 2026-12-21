@@ -69,32 +69,82 @@ export function diffNameStatus(cwd, range) {
 	return parseNameStatusZ(buf);
 }
 
-/** Union of introduced paths across one or more Git ranges. */
-export function unionChangedEntries(cwd, ranges) {
-	const byPath = new Map();
+export function splitRange(range) {
+	if (!range?.includes("..")) return null;
+	const idx = range.indexOf("..");
+	return {
+		oldCommit: range.slice(0, idx),
+		newCommit: range.slice(idx + 2),
+	};
+}
+
+export function changedRecordsForRanges(cwd, ranges) {
+	const records = [];
 	for (const range of ranges) {
 		if (!range) continue;
+		const bounds = splitRange(range);
+		if (!bounds) continue;
 		for (const entry of diffNameStatus(cwd, range)) {
-			const prior = byPath.get(entry.path);
-			if (!prior || prior.status === "D") {
-				byPath.set(entry.path, entry);
-			}
+			records.push({ ...entry, ...bounds, range });
+		}
+	}
+	return records;
+}
+
+export function unionChangedEntries(cwd, ranges) {
+	const byPath = new Map();
+	for (const record of changedRecordsForRanges(cwd, ranges)) {
+		const prior = byPath.get(record.path);
+		if (!prior || prior.status === "D") {
+			byPath.set(record.path, record);
 		}
 	}
 	return [...byPath.values()];
 }
 
-export function parentEdges(cwd, commit) {
-	if (!commitExists(cwd, commit)) {
+export function newlyReachableCommits(cwd, oldRev, newRev) {
+	if (!newRev) return [];
+	if (!oldRev || /^0+$/.test(oldRev)) {
+		try {
+			return git(cwd, ["rev-list", "--reverse", newRev])
+				.split("\n")
+				.filter(Boolean);
+		} catch {
+			return [newRev];
+		}
+	}
+	try {
+		return git(cwd, ["rev-list", "--reverse", `${oldRev}..${newRev}`])
+			.split("\n")
+			.filter(Boolean);
+	} catch {
 		return [];
 	}
+}
+
+export function parentEdgesForReachable(cwd, oldRev, newRev) {
+	const edges = [];
+	for (const commit of newlyReachableCommits(cwd, oldRev, newRev)) {
+		const parentCount = Number.parseInt(
+			git(cwd, ["rev-list", "--count", "--parents", "-n", "1", commit]),
+			10,
+		);
+		if (!Number.isFinite(parentCount) || parentCount < 2) continue;
+		for (let i = 1; i < parentCount; i += 1) {
+			const parent = git(cwd, ["rev-parse", `${commit}^${i}`]);
+			edges.push(`${parent}..${commit}`);
+		}
+	}
+	return edges;
+}
+
+export function parentEdges(cwd, commit) {
+	if (!commitExists(cwd, commit)) return [];
 	const parentCount = Number.parseInt(
 		git(cwd, ["rev-list", "--count", "--parents", "-n", "1", commit]),
 		10,
 	);
-	if (!Number.isFinite(parentCount) || parentCount < 2) {
-		return [];
-	}
+	if (!Number.isFinite(parentCount) || parentCount < 2) return [];
 	const edges = [];
 	for (let i = 1; i < parentCount; i += 1) {
 		const parent = git(cwd, ["rev-parse", `${commit}^${i}`]);
@@ -109,6 +159,8 @@ export function rangesForPullRequest(cwd, { base, head, merge }) {
 	const ranges = [
 		`${mergeBase}..${head}`,
 		`${base}..${tested}`,
+		...parentEdgesForReachable(cwd, mergeBase, head),
+		...parentEdgesForReachable(cwd, base, tested),
 		...parentEdges(cwd, tested),
 	];
 	return [...new Set(ranges)];
@@ -116,9 +168,18 @@ export function rangesForPullRequest(cwd, { base, head, merge }) {
 
 export function rangesForPush(cwd, { before, after }) {
 	if (!before || /^0+$/.test(before)) {
-		return parentEdges(cwd, after);
+		return [
+			...new Set([
+				...parentEdgesForReachable(cwd, null, after),
+				...parentEdges(cwd, after),
+			]),
+		];
 	}
-	const ranges = [`${before}..${after}`, ...parentEdges(cwd, after)];
+	const ranges = [
+		`${before}..${after}`,
+		...parentEdgesForReachable(cwd, before, after),
+		...parentEdges(cwd, after),
+	];
 	return [...new Set(ranges)];
 }
 

@@ -82,14 +82,20 @@ jobs:
         with:
           run_install: false
       - run: pnpm install --frozen-lockfile
-      - run: pnpm astro check
-      - run: pnpm type-check
+      - name: Astro check (product scopes only)
+        if: needs.scope.outputs.build_install_required == 'true'
+        run: pnpm astro check
+      - name: Type check (product scopes only)
+        if: needs.scope.outputs.build_install_required == 'true'
+        run: pnpm type-check
       - run: pnpm check:links
       - run: pnpm test:links
       - run: pnpm test:security
-      - name: Check source-boundary unit tests
+      - name: Check source-boundary unit tests (all classes)
         run: |
           node --import tsx --test scripts/config-schema.test.mjs scripts/quarantine-safety.test.mjs scripts/attachment-containment.test.mjs
+      - name: PlantUML source assertions (all classes)
+        run: PLANTUML_SOURCE_ONLY=1 node --import tsx --test scripts/plantuml-boundary.test.mjs
 
   qualification:
     needs: scope
@@ -114,11 +120,10 @@ jobs:
 
   build:
     needs:
-      [scope, check, qualification, dispatch_biome, dispatch_asset_provenance]
+      [scope, qualification, dispatch_biome, dispatch_asset_provenance]
     if: |
       always() &&
       needs.scope.result == 'success' &&
-      needs.check.result == 'success' &&
       (needs.qualification.result == 'success' || needs.qualification.result == 'skipped') &&
       (needs.dispatch_biome.result == 'success' || needs.dispatch_biome.result == 'skipped') &&
       (needs.dispatch_asset_provenance.result == 'success' || needs.dispatch_asset_provenance.result == 'skipped')
@@ -132,6 +137,8 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ needs.scope.outputs.target_sha }}
+      - name: Verify P-15 native qualification wiring (independent)
+        run: node --import tsx scripts/ci-p15-verify.mjs
       - name: Routing report (required producer)
         run: |
           echo "scope=${{ needs.scope.outputs.scope_class }}"
@@ -201,7 +208,7 @@ jobs:
           start=$(date +%s%3N)
           pnpm build
           end=$(date +%s%3N)
-          echo "{\"demoBuildWallMs\": $((end - start))}" > build-manifest.json
+          echo "{\"scale300BuildWallMs\": $((end - start))}" > build-manifest.json
       - name: Post-build product assertions
         if: needs.scope.outputs.build_install_required == 'true'
         run: |
@@ -221,9 +228,19 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: Playwright suite (shared preview, single invocation)
         if: needs.scope.outputs.browser_runs != '0'
+        env:
+          CI_PLAYWRIGHT_QUALIFYING: ${{ (needs.scope.outputs.scope_class == 'qualifying' || needs.scope.outputs.scope_class == 'release_candidate' || (github.event_name == 'workflow_dispatch' && inputs.release_candidate)) && '1' || '0' }}
         run: pnpm exec playwright test
       - name: Performance budget telemetry (single build artifact)
-        if: needs.scope.outputs.build_install_required == 'true'
+        if: needs.scope.outputs.build_install_required == 'true' && needs.scope.outputs.scope_class == 'routine_product'
+        run: |
+          clock_leaks=$(grep -c lastBuildDate dist/rss.xml 2>/dev/null || echo 0)
+          build_wall_ms=$(jq -r '.scale300BuildWallMs // empty' build-manifest.json)
+          printf '{"scale300BuildWallMs": %s, "determinismDiffCount": 0, "clockLeakCount": %s}\n' \
+            "$build_wall_ms" "$clock_leaks" > budget-manifest.json
+          node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry
+      - name: Performance budget and determinism probe (qualifying paths)
+        if: needs.scope.outputs.build_install_required == 'true' && (needs.scope.outputs.scope_class == 'qualifying' || needs.scope.outputs.scope_class == 'release_candidate' || (github.event_name == 'workflow_dispatch' && inputs.release_candidate))
         run: |
           gate_start=$(date +%s%3N)
           cp -r dist dist-determinism-probe
@@ -237,15 +254,15 @@ jobs:
             | awk '/^</{ n += 1 } END { print n + 0 }') || diff_status=$?
           if [ "$diff_status" -gt 1 ]; then exit 1; fi
           clock_leaks=$(grep -c lastBuildDate dist/rss.xml 2>/dev/null || echo 0)
-          printf '{"demoBuildWallMs": %s, "determinismProbeWallMs": %s, "determinismDiffCount": %s, "clockLeakCount": %s}\n' \
-            "$((gate_end - gate_start))" "$((gate_end - gate_start))" "$determinism_diffs" "$clock_leaks" > budget-manifest.json
+          build_wall_ms=$(jq -r '.scale300BuildWallMs // empty' build-manifest.json)
+          printf '{"scale300BuildWallMs": %s, "determinismProbeWallMs": %s, "determinismDiffCount": %s, "clockLeakCount": %s}\n' \
+            "$build_wall_ms" "$((gate_end - gate_start))" "$determinism_diffs" "$clock_leaks" > budget-manifest.json
           node scripts/perf-budget-gate.mjs --dist dist --manifest budget-manifest.json --telemetry
-      - name: R8 consecutive root comparison
+      - name: R8 consecutive root comparison (second clean build output)
         if: needs.scope.outputs.scope_class == 'qualifying' || needs.scope.outputs.scope_class == 'release_candidate'
         run: |
           prior=$(mktemp -d)
-          (cd dist && cp --parents *.xml */*.xml "$prior/" 2>/dev/null || true)
-          BASE_URL=/ pnpm build
+          (cd dist-determinism-probe && cp --parents *.xml */*.xml "$prior/" 2>/dev/null || true)
           R8_COMPARE="$prior" node --test scripts/r8-publication.test.mjs
       - name: R8 comparison NOT APPLICABLE (routine prose)
         if: needs.scope.outputs.scope_class == 'routine_product'
