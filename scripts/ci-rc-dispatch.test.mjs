@@ -24,6 +24,25 @@ test("RC workflow_dispatch calls biome and asset-provenance with scope target_sh
   );
 });
 
+test("RC workflow_dispatch binds check to scope target_sha with RC-only identity verification", () => {
+  const build = readFileSync(".github/workflows/build.yml", "utf8");
+  const workflow = parse(build);
+  const needs = workflow.jobs.check.needs;
+  assert.ok(
+    needs === "scope" || (Array.isArray(needs) && needs.length === 1 && needs[0] === "scope"),
+  );
+  assert.equal(workflow.jobs.check.if, undefined);
+  assert.match(workflow.jobs.check.name, /^Astro Check for Node\.js/);
+  assert.match(
+    build,
+    /check:[\s\S]*?ref:\s*\$\{\{\s*needs\.scope\.outputs\.target_sha\s*\}\}/,
+  );
+  assert.match(
+    build,
+    /check:[\s\S]*?if:\s*github\.event_name == 'workflow_dispatch' && inputs\.release_candidate[\s\S]*?check target mismatch/,
+  );
+});
+
 test("biome and asset-provenance workflow_call require target_sha", () => {
   for (const name of ["biome", "asset-provenance"]) {
     const workflow = parse(readFileSync(`.github/workflows/${name}.yml`, "utf8"));
