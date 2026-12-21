@@ -1,7 +1,9 @@
 import {
   aggregateScopeClasses,
+  classifyEntry,
   classifyPath,
 } from "./ci-path-class.mjs";
+import { resolveComparisonCommits } from "./ci-git-blob.mjs";
 import {
   rangesForPullRequest,
   rangesForPush,
@@ -44,10 +46,13 @@ function workCountsForScope(scopeClass) {
   }
 }
 
-export function classifyEntries(entries) {
-  const classes = entries.map((entry) =>
-    classifyPath(entry.path, entry.status === "D" ? "deleted" : "regular"),
-  );
+export function classifyEntries(entries, gitContext = null) {
+  const classes = entries.map((entry) => {
+    if (gitContext?.cwd && gitContext?.newCommit) {
+      return classifyEntry(entry, gitContext);
+    }
+    return classifyPath(entry.path, entry.status === "D" ? "deleted" : "regular");
+  });
   const scopeClass = aggregateScopeClasses(classes);
   return {
     scopeClass,
@@ -87,7 +92,15 @@ export function resolveScopeFromGit(cwd, eventContext) {
     throw new Error(`unsupported event ${eventName}`);
   }
   const entries = unionChangedEntries(cwd, ranges);
-  const classified = classifyEntries(entries);
+  const { oldCommit, newCommit } = resolveComparisonCommits({
+    cwd,
+    eventName,
+    baseSha,
+    headSha,
+    beforeSha,
+    targetSha: target.sha,
+  });
+  const classified = classifyEntries(entries, { cwd, oldCommit, newCommit });
   if (releaseCandidate) {
     classified.scopeClass = "release_candidate";
     classified.workCounts = workCountsForScope("release_candidate");
