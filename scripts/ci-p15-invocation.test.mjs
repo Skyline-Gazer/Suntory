@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { parse, stringify } from "yaml";
 import {
 	P15_NEGATIVE_CONTROL_RECEIPT,
+	P15_VERIFY_COMMAND,
 	removeQualificationStep,
 	verifyP15IndependentBuildStep,
 	verifyP15WorkflowWiring,
@@ -35,6 +37,20 @@ test("P-15 wiring verification GREEN on reviewed workflows", () => {
 	writeFileSync(
 		join("receipts", "s154-r3", "p15-negative-controls.json"),
 		`${JSON.stringify(P15_NEGATIVE_CONTROL_RECEIPT, null, 2)}\n`,
+	);
+});
+
+test("P-15 verifier runs under plain node without dependency install", () => {
+	const escaped = P15_VERIFY_COMMAND.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+	assert.match(build, new RegExp(`run: ${escaped}`));
+	const result = spawnSync(process.execPath, ["scripts/ci-p15-verify.mjs"], {
+		cwd: process.cwd(),
+		env: { ...process.env, NODE_OPTIONS: "" },
+	});
+	assert.equal(
+		result.status,
+		0,
+		`${result.stderr?.toString() || result.stdout?.toString()}`,
 	);
 });
 

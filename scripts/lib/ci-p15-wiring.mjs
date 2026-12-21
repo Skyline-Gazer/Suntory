@@ -1,8 +1,9 @@
 /**
  * Static P-15 wiring verifier for DEP-COMPAT v3.1 native qualification dependency.
+ * Plain Node only (no tsx / yaml at runtime) so documentation Build paths can verify without install.
  */
 
-import { parse } from "yaml";
+export const P15_VERIFY_COMMAND = "node scripts/ci-p15-verify.mjs";
 
 export const P15_NEGATIVE_CONTROL_RECEIPT = {
 	schema: "suntory.ci.p15-negative-controls.v1",
@@ -41,33 +42,69 @@ function fail(code, message) {
 	throw new P15WiringError(code, message);
 }
 
-function parseWorkflow(yaml, label) {
-	try {
-		return parse(yaml);
-	} catch (error) {
-		fail(
-			"P15_INVOCATION_MISSING",
-			`${label} YAML parse failed: ${error.message}`,
-		);
+function jobStepsFromYaml(workflowYaml, jobKey) {
+	const jobStart = workflowYaml.search(new RegExp(`^  ${jobKey}:\\n`, "m"));
+	if (jobStart < 0) {
+		fail("P15_INVOCATION_MISSING", `${jobKey} job is missing`);
 	}
-}
-
-function buildJobSteps(buildYaml) {
-	const workflow = parseWorkflow(buildYaml, "build.yml");
-	const steps = workflow.jobs?.build?.steps;
-	if (!Array.isArray(steps) || steps.length === 0) {
-		fail("P15_INVOCATION_MISSING", "build job steps are missing");
+	const tail = workflowYaml.slice(jobStart);
+	const stepsMarker = tail.search(/^ {4}steps:\n/m);
+	if (stepsMarker < 0) {
+		fail("P15_INVOCATION_MISSING", `${jobKey} job steps are missing`);
+	}
+	const afterSteps = tail.slice(stepsMarker + "    steps:\n".length);
+	const nextJob = afterSteps.search(/^ {2}[a-z0-9_]+:\n/m);
+	const stepsSection = nextJob < 0 ? afterSteps : afterSteps.slice(0, nextJob);
+	const blocks = stepsSection.split(/^ {6}- /m).slice(1);
+	const steps = blocks.map((block) => {
+		const nameLine = block.match(/^name: (.+)$/m);
+		let run = "";
+		if (/^\s*run: \|/m.test(block)) {
+			const multiline = block.match(/^\s*run: \|\n((?: {10}.+\n?)+)/m);
+			run = multiline ? multiline[1].replace(/^ {10}/gm, "").trimEnd() : "";
+		} else {
+			const single = block.match(/^\s*run: (.+)$/m);
+			run = single?.[1]?.trim() ?? "";
+		}
+		return { name: nameLine?.[1]?.trim() ?? "", run };
+	});
+	if (steps.length === 0) {
+		fail("P15_INVOCATION_MISSING", `${jobKey} job steps are missing`);
 	}
 	return steps;
 }
 
-function qualifyJobSteps(qualificationYaml) {
-	const workflow = parseWorkflow(qualificationYaml, "qualification.yml");
-	const steps = workflow.jobs?.qualify?.steps;
-	if (!Array.isArray(steps) || steps.length === 0) {
-		fail("P15_INVOCATION_MISSING", "qualification job steps are missing");
+function buildJobSteps(buildYaml) {
+	return jobStepsFromYaml(buildYaml, "build");
+}
+
+function qualificationStepBlock(qualificationYaml, nameIncludes) {
+	const anchor = qualificationYaml.indexOf(nameIncludes);
+	if (anchor < 0) {
+		return null;
 	}
-	return { workflow, steps };
+	const stepStart = qualificationYaml.lastIndexOf("- name:", anchor);
+	if (stepStart < 0) {
+		return null;
+	}
+	const next = qualificationYaml.indexOf("\n      - name:", stepStart + 8);
+	return qualificationYaml.slice(
+		stepStart,
+		next > stepStart ? next : qualificationYaml.length,
+	);
+}
+
+function qualifyJobHeaderBlock(qualificationYaml) {
+	const start = qualificationYaml.search(/^ {2}qualify:\n/m);
+	if (start < 0) {
+		fail("P15_INVOCATION_MISSING", "qualify job is missing");
+	}
+	const tail = qualificationYaml.slice(start);
+	const stepsAt = tail.search(/^ {4}steps:\n/m);
+	if (stepsAt < 0) {
+		fail("P15_INVOCATION_MISSING", "qualify job steps are missing");
+	}
+	return tail.slice(0, stepsAt);
 }
 
 function stepIndex(steps, expectedName) {
@@ -75,16 +112,14 @@ function stepIndex(steps, expectedName) {
 }
 
 export function removeQualificationStep(qualificationYaml, nameIncludes) {
-	const { workflow, steps } = qualifyJobSteps(qualificationYaml);
-	const next = steps.filter((step) => !step.name?.includes(nameIncludes));
-	if (next.length === steps.length) {
+	const block = qualificationStepBlock(qualificationYaml, nameIncludes);
+	if (!block) {
 		fail(
 			"P15_INVOCATION_MISSING",
 			`qualification step ${nameIncludes} not found`,
 		);
 	}
-	workflow.jobs.qualify.steps = next;
-	return workflow;
+	return qualificationYaml.replace(block, "");
 }
 
 export function verifyP15IndependentBuildStep(buildYaml) {
@@ -98,7 +133,7 @@ export function verifyP15IndependentBuildStep(buildYaml) {
 		);
 	}
 	const command = steps[verifyIdx]?.run;
-	if (command !== "node --import tsx scripts/ci-p15-verify.mjs") {
+	if (command !== P15_VERIFY_COMMAND) {
 		fail(
 			"P15_INVOCATION_MISSING",
 			"build independent P-15 verifier command is missing or wrong",
@@ -123,48 +158,63 @@ export function verifyP15IndependentBuildStep(buildYaml) {
 
 function qualificationSection(buildYaml) {
 	const start = buildYaml.indexOf("\n  qualification:");
-	if (start < 0) fail("P15_INVOCATION_MISSING", "qualification job is missing");
+	if (start < 0) {
+		fail("P15_INVOCATION_MISSING", "qualification job is missing");
+	}
 	const end = buildYaml.indexOf("\n  dispatch_biome:", start);
 	return buildYaml.slice(start, end > start ? end : undefined);
 }
 
+function qualificationJobIf(buildYaml) {
+	const block = qualificationSection(buildYaml);
+	const ifMatch = block.match(/^ {4}if: (.+)$/m);
+	if (!ifMatch) {
+		fail(
+			"P15_GUARD_REMOVED",
+			"qualification applicability guard (if) is missing",
+		);
+	}
+	return ifMatch[1];
+}
+
 function verifyDepCompatQualificationStep(qualificationYaml) {
-	const { steps, workflow } = qualifyJobSteps(qualificationYaml);
-	if (workflow.jobs?.qualify?.env?.TMPDIR != null) {
+	const header = qualifyJobHeaderBlock(qualificationYaml);
+	if (/^ {4}env:\n/m.test(header) && /TMPDIR:/m.test(header)) {
 		fail(
 			"P15_GUARD_REMOVED",
 			"qualification job must not set job-level TMPDIR (runner context unsupported here)",
 		);
 	}
-	const depStep = steps.find((step) =>
-		step.name?.includes("WP-L5-DEP-COMPAT strict consumers"),
+	const depBlock = qualificationStepBlock(
+		qualificationYaml,
+		"WP-L5-DEP-COMPAT strict consumers",
 	);
-	if (!depStep) {
+	if (!depBlock) {
 		fail("P15_CHECK_REMOVED", "DEP-COMPAT qualification step is missing");
 	}
-	const r9Step = steps.find((step) =>
-		step.name?.includes("WP-L5-R9 consumer boundary"),
+	const r9Block = qualificationStepBlock(
+		qualificationYaml,
+		"WP-L5-R9 consumer boundary",
 	);
-	if (!r9Step) {
+	if (!r9Block) {
 		fail("P15_CHECK_REMOVED", "R9 qualification step is missing");
 	}
-	const env = depStep.env ?? {};
-	if (env.SUNTORY_DEP_COMPAT_E2E !== "1") {
+	if (!/SUNTORY_DEP_COMPAT_E2E:\s*"?1"?/m.test(depBlock)) {
 		fail(
 			"P15_GUARD_REMOVED",
 			"SUNTORY_DEP_COMPAT_E2E guard is missing from dep-compat step",
 		);
 	}
-	if (!String(env.TMPDIR ?? "").includes("runner.temp")) {
+	if (!/TMPDIR:\s*\$\{\{\s*runner\.temp\s*\}\}/m.test(depBlock)) {
 		fail(
 			"P15_GUARD_REMOVED",
 			"dep-compat step TMPDIR must point at runner.temp",
 		);
 	}
-	if (!String(r9Step.env?.TMPDIR ?? "").includes("runner.temp")) {
+	if (!/TMPDIR:\s*\$\{\{\s*runner\.temp\s*\}\}/m.test(r9Block)) {
 		fail("P15_GUARD_REMOVED", "R9 step TMPDIR must point at runner.temp");
 	}
-	if (!String(depStep.run ?? "").includes("pnpm test:wp-l5-dep-compat")) {
+	if (!/pnpm test:wp-l5-dep-compat/m.test(depBlock)) {
 		fail(
 			"P15_CHECK_REMOVED",
 			"pnpm test:wp-l5-dep-compat invocation is missing",
@@ -177,15 +227,14 @@ export function verifyP15WorkflowWiring({ buildYaml, qualificationYaml }) {
 	if (!buildYaml.includes("uses: ./.github/workflows/qualification.yml")) {
 		fail("P15_INVOCATION_MISSING", "build.yml must call qualification.yml");
 	}
-	const buildWorkflow = parseWorkflow(buildYaml, "build.yml");
-	const qualificationIf = String(buildWorkflow.jobs?.qualification?.if ?? "");
-	if (!qualificationIf.includes("qualification_required")) {
+	const ifText = qualificationJobIf(buildYaml);
+	if (!ifText.includes("qualification_required")) {
 		fail(
 			"P15_GUARD_REMOVED",
 			"qualification applicability guard (qualification_required) is missing",
 		);
 	}
-	if (!qualificationIf.includes("release_candidate")) {
+	if (!ifText.includes("release_candidate")) {
 		fail(
 			"P15_GUARD_REMOVED",
 			"qualification release_candidate guard is missing",

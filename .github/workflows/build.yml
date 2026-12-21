@@ -138,7 +138,7 @@ jobs:
           fetch-depth: 0
           ref: ${{ needs.scope.outputs.target_sha }}
       - name: Verify P-15 native qualification wiring (independent)
-        run: node --import tsx scripts/ci-p15-verify.mjs
+        run: node scripts/ci-p15-verify.mjs
       - name: Routing report (required producer)
         run: |
           echo "scope=${{ needs.scope.outputs.scope_class }}"
