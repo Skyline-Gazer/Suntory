@@ -5,12 +5,13 @@ import path from "node:path";
 import { pinyin } from "pinyin-pro";
 import { isSafeRelativePath, resolveWorkspacePath } from "./safe-path.ts";
 
-function getDate() {
+/** UTC midnight ISO for the local calendar day (Astro YAML core → z.date()). */
+function formatPublishedForFrontmatter() {
 	const today = new Date();
 	const year = today.getFullYear();
 	const month = String(today.getMonth() + 1).padStart(2, "0");
 	const day = String(today.getDate()).padStart(2, "0");
-	return `${year}-${month}-${day}`;
+	return `${year}-${month}-${day}T00:00:00.000Z`;
 }
 
 function hasEncodedTraversal(input) {
@@ -123,7 +124,7 @@ The name must be a non-empty path inside ${postsLabel}.`);
 			.replace(/^-|-$/g, "") || "post";
 	const content = `---
 title: ${JSON.stringify(rawName)}
-published: ${getDate()}
+published: ${formatPublishedForFrontmatter()}
 description: ''
 image: ''
 tags: []

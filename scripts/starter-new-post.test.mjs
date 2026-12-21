@@ -1,10 +1,25 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, rmSync, unlinkSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { parsePostsFrontmatter } from "../src/collections.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+function astroFrontmatterHelperUrl() {
+	const store = join(root, "node_modules/.pnpm");
+	const dir = readdirSync(store).find((name) =>
+		name.startsWith("@astrojs+internal-helpers@"),
+	);
+	if (!dir) throw new Error("missing @astrojs/internal-helpers in pnpm store");
+	return pathToFileURL(
+		join(store, dir, "node_modules/@astrojs/internal-helpers/dist/frontmatter.js"),
+	).href;
+}
+
+const { parseFrontmatter } = await import(astroFrontmatterHelperUrl());
+
 const starter = join(root, "starter");
 const scaffoldName = "starter-new-post-test-scaffold";
 const scaffoldPath = join(starter, "content/posts", `${scaffoldName}.md`);
@@ -46,6 +61,14 @@ test("starter npm run new-post creates content/posts scaffold", async () => {
 	assert.match(body, /^---\ntitle: "starter-new-post-test-scaffold"/);
 	assert.match(body, /\nid: /);
 	assert.match(body, /\nslug: /);
+	assert.match(
+		body,
+		/^published: \d{4}-\d{2}-\d{2}T00:00:00\.000Z$/m,
+		"published must be an unquoted UTC ISO timestamp for Astro content collections",
+	);
+	const { frontmatter } = parseFrontmatter(body);
+	const parsed = parsePostsFrontmatter(frontmatter);
+	assert.ok(parsed.published instanceof Date);
 	unlinkSync(scaffoldPath);
 });
 
