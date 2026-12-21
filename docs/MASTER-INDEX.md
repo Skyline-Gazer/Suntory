@@ -1219,3 +1219,11 @@ Euclid, in a fresh isolated `magpie / cursor/composer-2.5` session, issued `COND
 Unified GC report records the exact candidate, hosted success, prospective activations, independent QA, Euclid `CONDITIONAL` Gate verdict, remaining 0/10 task state and one consolidated Owner decision. No task closure, merge, cutover or Stage-2 unlock is claimed.
 
 - [71e2dc7:docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/qualification-report.md](https://github.com/Skyline-Gazer/Suntory/blob/71e2dc7/docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/qualification-report.md) — SHA-256 `5e539efb85d328fea8a0dd59165098e1eb15fc7bb53973c27d6a8ec8c5918b48`
+
+## #154 · Final Euclid Gate PASS · 2026-12-21
+
+Owner closed the three scoped deviations and Revision 3 authorization for frozen candidate `c8f487af`. Euclid issued final `GATE-SIMPLIFY-DECOUPLE-CI` PASS on existing evidence. P-07 remains `OPEN_LIMITATION`, `GATE-L5-DEP-COMPAT` remains open, Docs remains 77s/60s `PERFORMANCE_MISS`, and all prior history is preserved. Merge, CI cutover, Ruleset changes, release, deployment and Stage-2 remain locked pending separate switch authority.
+
+- [8df5d06:docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/euclid-gate-verdict.md](https://github.com/Skyline-Gazer/Suntory/blob/8df5d06/docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/euclid-gate-verdict.md) — SHA-256 `b422d0148a85e084c3b6f8ea764388244a9736b015c29095864f427349cd69ee`
+- [8df5d06:docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/SHA256SUMS](https://github.com/Skyline-Gazer/Suntory/blob/8df5d06/docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21/SHA256SUMS) — SHA-256 `59c544f759f5b738e307aee2d44c36adbfc48372aca248ab771a90c9331b4db2`
+- [8df5d06:docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21.sha256](https://github.com/Skyline-Gazer/Suntory/blob/8df5d06/docs/audit/wp-simplify-decouple-ci-2026-12/revision-3-delivery-2026-12-21.sha256) — SHA-256 `457a47e8a9bb3c66955ca10bd0d6aac79fa3092a82a0473d0f0cbf84e863422d`
