@@ -72,7 +72,7 @@
 
 ## 文章附件与旧字段迁移
 
-使用主题包时，将文章放在 `content/posts/`。只有 `index.md` 和 `index.mdx` 定义文章目录，Markdown 文件不作为附件复制。例如，`group/chapter/index.md` 中的 `[笔记](note.bin)` 对应 `/posts/group/chapter/note.bin`。指定 `slug` 后附件跟随文章路径，`lang` 不增加路径前缀。
+使用主题包时，将文章放在 `content/posts/`。薄启动站点（`starter/`）在站点根目录运行 `npm run new-post -- <name>` 或 `pnpm run new-post -- <name>` 生成脚手架（与主题仓库 `pnpm new-post` 等效，目标目录为 `content/posts/`）。只有 `index.md` 和 `index.mdx` 定义文章目录，Markdown 文件不作为附件复制。例如，`group/chapter/index.md` 中的 `[笔记](note.bin)` 对应 `/posts/group/chapter/note.bin`。指定 `slug` 后附件跟随文章路径，`lang` 不增加路径前缀。
 
 任何顶层 `private` 字段都会阻止构建。若值为布尔值 `false`，请手动删除该字段。其他情况请手动改为 `draft: true`，避免意外发布。
 
