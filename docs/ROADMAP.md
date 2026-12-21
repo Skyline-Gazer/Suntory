@@ -14,6 +14,29 @@
 | Gates | `GATE-R2-*`, `GATE-L5-*` | 12 | Authorization / external gates |
 | REA retrospective | `REA-WP-01` … `10` | 10 | G01–G10 `ACCEPTED` (`PASS_WITH_LIMITATIONS` at `94cd3b0ce`); campaign **CLOSED** |
 
+## Pre-Alpha closeout and Early Alpha readiness (2026-12-21)
+
+The latest accepted product baseline is `dev` at
+`b6eec48002f4f186b0afa840c81d1a737a90c020`. A real local Personal Blog Pilot
+successfully installed the packed theme, customized configuration, created and
+previewed an article, performed a live edit, built the production site and
+preserved user-owned files across reinstall. Result: `PASS_WITH_LIMITATIONS`.
+
+The pilot exposed a consumer `new-post` path mismatch. The minimal product fix
+is Draft PR [#189](https://github.com/Skyline-Gazer/Suntory/pull/189) on
+`feat/starter-consumer-new-post`. It remains unmerged pending hosted checks and
+separate authority.
+
+`#154` has a final `GATE-SIMPLIFY-DECOUPLE-CI` PASS for frozen candidate
+`c8f487af4bfd2123ed4333b359462fdbff3d3bbd`. P-07 remains
+`OPEN_LIMITATION`, `GATE-L5-DEP-COMPAT` remains open, and Docs remains
+`PERFORMANCE_MISS` at 77s / 60s. A separate exact-candidate switch request is
+pending; no merge or cutover is authorized by this report.
+
+Read the [readiness report](https://github.com/Skyline-Gazer/Suntory/blob/01a990f/docs/audit/wp-simplify-decouple-ci-2026-12/prealpha-earlyalpha-g26/README.md)
+for evidence. Formal lifecycle advancement, release, publication, deployment
+and Stage-2 unlock remain LOCKED.
+
 ## REA gates (current)
 
 | WP | Gate | Status | Index id |
