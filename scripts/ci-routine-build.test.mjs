@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { parse, stringify } from "yaml";
 import {
 	verifyQualificationTmpdir,
 	verifyRoutineSingleBuildWiring,
@@ -32,4 +33,13 @@ test("negative: routine budget rebuild is rejected", () => {
 	const result = verifyRoutineSingleBuildWiring(mutated);
 	assert.equal(result.ok, false);
 	assert.match(result.errors.join("\n"), /must not rerun pnpm build/);
+});
+
+test("negative: qualification job-level TMPDIR is rejected", () => {
+	const workflow = parse(qualification);
+	workflow.jobs.qualify.env = { TMPDIR: "${{ runner.temp }}" };
+	const mutated = stringify(workflow);
+	const result = verifyQualificationTmpdir(mutated);
+	assert.equal(result.ok, false);
+	assert.match(result.errors.join("\n"), /job-level TMPDIR/);
 });

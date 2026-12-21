@@ -1,17 +1,40 @@
+import { parse } from "yaml";
+
+const REQUIRED_TMPDIR_STEP_NAMES = [
+	"WP-L5 qualification sources",
+	"WP-L5-R9 consumer boundary",
+	"WP-L5-DEP-COMPAT strict consumers",
+	"Subpath production build probe",
+];
+
+function stepHasRunnerTemp(step) {
+	return String(step?.env?.TMPDIR ?? "").includes("runner.temp");
+}
+
 export function verifyQualificationTmpdir(qualificationYaml) {
 	const errors = [];
-	if (
-		!/env:\s*\n\s*TMPDIR:\s*\$\{\{\s*runner\.temp\s*\}\}/m.test(
-			qualificationYaml,
-		)
-	) {
-		errors.push("qualification job must export TMPDIR from runner.temp");
+	const workflow = parse(qualificationYaml);
+	const job = workflow?.jobs?.qualify;
+	if (!job) {
+		errors.push("qualification qualify job is missing");
+		return { ok: false, errors };
 	}
-	const r9Block = qualificationYaml.match(
-		/- name: WP-L5-R9 consumer boundary[\s\S]*?(?=\n {6}- name:|\n {4}[a-z]|$)/,
-	);
-	if (!r9Block || !/TMPDIR:\s*\$\{\{\s*runner\.temp\s*\}\}/.test(r9Block[0])) {
-		errors.push("R9 consumer step must set TMPDIR from runner.temp");
+	if (job.env?.TMPDIR != null) {
+		errors.push(
+			"qualification job must not set job-level TMPDIR (runner context unsupported here)",
+		);
+	}
+	for (const needle of REQUIRED_TMPDIR_STEP_NAMES) {
+		const step = (job.steps ?? []).find((entry) =>
+			entry?.name?.includes(needle),
+		);
+		if (!step) {
+			errors.push(`qualification step missing: ${needle}`);
+			continue;
+		}
+		if (!stepHasRunnerTemp(step)) {
+			errors.push(`${needle} must set step-level TMPDIR from runner.temp`);
+		}
 	}
 	return { ok: errors.length === 0, errors };
 }

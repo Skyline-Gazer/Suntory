@@ -130,11 +130,23 @@ function qualificationSection(buildYaml) {
 
 function verifyDepCompatQualificationStep(qualificationYaml) {
 	const { steps, workflow } = qualifyJobSteps(qualificationYaml);
+	if (workflow.jobs?.qualify?.env?.TMPDIR != null) {
+		fail(
+			"P15_GUARD_REMOVED",
+			"qualification job must not set job-level TMPDIR (runner context unsupported here)",
+		);
+	}
 	const depStep = steps.find((step) =>
 		step.name?.includes("WP-L5-DEP-COMPAT strict consumers"),
 	);
 	if (!depStep) {
 		fail("P15_CHECK_REMOVED", "DEP-COMPAT qualification step is missing");
+	}
+	const r9Step = steps.find((step) =>
+		step.name?.includes("WP-L5-R9 consumer boundary"),
+	);
+	if (!r9Step) {
+		fail("P15_CHECK_REMOVED", "R9 qualification step is missing");
 	}
 	const env = depStep.env ?? {};
 	if (env.SUNTORY_DEP_COMPAT_E2E !== "1") {
@@ -149,17 +161,13 @@ function verifyDepCompatQualificationStep(qualificationYaml) {
 			"dep-compat step TMPDIR must point at runner.temp",
 		);
 	}
+	if (!String(r9Step.env?.TMPDIR ?? "").includes("runner.temp")) {
+		fail("P15_GUARD_REMOVED", "R9 step TMPDIR must point at runner.temp");
+	}
 	if (!String(depStep.run ?? "").includes("pnpm test:wp-l5-dep-compat")) {
 		fail(
 			"P15_CHECK_REMOVED",
 			"pnpm test:wp-l5-dep-compat invocation is missing",
-		);
-	}
-	const jobEnv = workflow.jobs?.qualify?.env ?? {};
-	if (!String(jobEnv.TMPDIR ?? "").includes("runner.temp")) {
-		fail(
-			"P15_GUARD_REMOVED",
-			"qualification job TMPDIR must point at runner.temp",
 		);
 	}
 }

@@ -15,8 +15,6 @@ jobs:
   qualify:
     runs-on: ubuntu-latest
     name: Package and release qualification
-    env:
-      TMPDIR: ${{ runner.temp }}
     steps:
       - name: Checkout target revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -47,6 +45,8 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: WP-L5 qualification sources (I4C, I4D, base-path, llms)
+        env:
+          TMPDIR: ${{ runner.temp }}
         run: |
           node --import tsx --test scripts/wp-l5-i4c-fetch-dedup.test.mjs \
             scripts/wp-l5-i4c-pagefind-loader.test.mjs scripts/wp-l5-i4c-panzoom-listeners.test.mjs \
@@ -68,6 +68,8 @@ jobs:
         run: pnpm test:wp-l5-dep-compat
 
       - name: Subpath production build probe
+        env:
+          TMPDIR: ${{ runner.temp }}
         run: |
           rm -rf -- dist
           BASE_URL=/blog/ pnpm build
