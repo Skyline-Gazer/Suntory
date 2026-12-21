@@ -27,6 +27,11 @@ export default defineConfig({
 			testDir: "tests",
 			testMatch: "wp-l5-i4b-nav-a11y.spec.ts",
 		},
+		{
+			name: "r8",
+			testDir: "tests",
+			testMatch: "R8.spec.ts",
+		},
 	],
 	timeout: 60000,
 	expect: { timeout: 10000 },

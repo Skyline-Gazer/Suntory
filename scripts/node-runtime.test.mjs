@@ -40,6 +40,7 @@ const inputs = {
 		"build.yml": workflow("build"),
 		"deploy.yml": { build: workflow("deploy").build },
 		"asset-provenance.yml": workflow("asset-provenance"),
+		"qualification.yml": workflow("qualification"),
 	},
 };
 
@@ -64,9 +65,23 @@ function assertRuntimePolicy({ runtime, engines, guides, targets, jobs }) {
 	}
 	for (const [path, workflowJobs] of Object.entries(jobs)) {
 		for (const job of Object.values(workflowJobs)) {
+			if (job.uses?.startsWith("./.github/workflows/")) {
+				const callee = job.uses.replace("./.github/workflows/", "").replace(/\.yml$/, "");
+				const calleeJobs = workflow(callee);
+				for (const calleeJob of Object.values(calleeJobs)) {
+					const versions = (calleeJob.steps ?? [])
+						.filter((step) => step.uses?.startsWith("actions/setup-node@"))
+						.map((step) => step.with?.["node-version"]);
+					if (versions.length !== 1 || String(versions[0]) !== "24") {
+						failures.push(`${path}:${callee}`);
+					}
+				}
+				continue;
+			}
 			const versions = job.steps
-				.filter((step) => step.uses?.startsWith("actions/setup-node@"))
+				?.filter((step) => step.uses?.startsWith("actions/setup-node@"))
 				.map((step) => step.with?.["node-version"]);
+			if (!versions?.length) continue;
 			const matrix = job.strategy?.matrix;
 			const valid =
 				path === "build.yml"
