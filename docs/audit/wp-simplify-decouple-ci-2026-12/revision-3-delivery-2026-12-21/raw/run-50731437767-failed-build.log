@@ -1,0 +1,24 @@
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	﻿2026-12-21T05:10:53.1311724Z ##[group]Run node --import tsx scripts/ci-p15-verify.mjs
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:53.1312165Z [36;1mnode --import tsx scripts/ci-p15-verify.mjs[0m
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:53.1352360Z shell: /usr/bin/bash -e {0}
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:53.1352629Z ##[endgroup]
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0067592Z node:internal/modules/package_json_reader:331
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0068206Z   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0068730Z         ^
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0068976Z 
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0069321Z Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'tsx' imported from /home/runner/work/Suntory/Suntory/
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0070268Z     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0070844Z     at packageResolve (node:internal/modules/esm/resolve:784:25)
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0071178Z     at moduleResolve (node:internal/modules/esm/resolve:873:18)
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0071509Z     at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0071938Z     at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0072345Z     at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0072760Z     at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0073090Z     at #resolve (node:internal/modules/esm/loader:687:17)
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0073448Z     at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0073798Z     at node:internal/modules/esm/loader:636:32 {
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0074046Z   code: 'ERR_MODULE_NOT_FOUND'
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0074262Z }
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0074353Z 
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0074434Z Node.js v24.24.0
+Astro Build for Node.js 24	Verify P-15 native qualification wiring (independent)	2026-12-21T05:10:55.0199383Z ##[error]Process completed with exit code 1.

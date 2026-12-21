@@ -1,0 +1,11 @@
+{
+  "candidate": "8ac334754b548bc7e748154c8deda5d21415438b",
+  "baseline": "b6eec48002f4f186b0afa840c81d1a737a90c020",
+  "scope": [".github/workflows", "playwright.config.ts", "scripts"],
+  "tree_matches_baseline": true,
+  "qualification_workflow_absent_in_baseline": true,
+  "node_runtime_test": "2/2 pass using main worktree dependencies",
+  "plantuml_source_control": "1/1 pass after using candidate's source-only test entry on baseline code; this test entry is not part of restored CI",
+  "limitation": "Rollback worktree was detached and did not install dependencies. Main worktree node_modules was symlinked for the source control. No product build was executed in rollback worktree.",
+  "file_sha256": "/tmp/s154-rollback-rehearsal.sha256"
+}
