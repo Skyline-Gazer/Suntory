@@ -50,7 +50,6 @@ jobs:
         run: |
           pnpm test:safe-path-distribution
           pnpm test:starter-distribution
-          pnpm test:release-compatibility-matrix
           pnpm check:release-readiness
 
       - name: WP-L5 qualification sources (I4C, I4D, base-path, llms)
@@ -82,4 +81,6 @@ jobs:
         run: |
           rm -rf -- dist
           BASE_URL=/blog/ pnpm build
+          pnpm build:package
+          pnpm test:release-compatibility-matrix
           BASE_URL=/blog/ node --test scripts/r8-publication.test.mjs
