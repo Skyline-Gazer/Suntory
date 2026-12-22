@@ -113,11 +113,34 @@ function assertReleaseWorkflowP15Integrity(releaseYamlText) {
 
 	const gate = doc?.jobs?.["release-qualification-gate"];
 	assert.ok(gate, "release.yml missing release-qualification-gate job");
+	assert.equal(
+		gate.if,
+		"always()",
+		"release-qualification-gate must set if: always() to fail closed on cancelled/skipped upstream jobs",
+	);
 	const needs = Array.isArray(gate.needs) ? gate.needs : [gate.needs];
 	for (const required of ["release-boundaries", "r9-consumer", "dep-compat"]) {
 		assert.ok(
 			needs.includes(required),
 			`release-qualification-gate must depend on ${required}`,
+		);
+	}
+	const gateStep = (gate.steps ?? []).find(
+		(step) => typeof step.run === "string" && step.run.includes('!= "success"'),
+	);
+	assert.ok(
+		gateStep,
+		"release-qualification-gate must explicitly verify all upstream results equal success",
+	);
+	for (const expr of [
+		"needs.release-boundaries.result",
+		"needs.r9-consumer.result",
+		"needs.dep-compat.result",
+	]) {
+		const envValues = Object.values(gateStep.env ?? {}).map(String);
+		assert.ok(
+			envValues.some((val) => val.includes(expr)),
+			`release-qualification-gate must inspect ${expr}`,
 		);
 	}
 }
@@ -283,6 +306,13 @@ test("P-15: release.yml natively enforces DEP-COMPAT and R9 without bypass", () 
 				),
 			),
 		/must depend on/,
+	);
+	assert.throws(
+		() =>
+			assertReleaseWorkflowP15Integrity(
+				releaseYaml.replace("    if: always()\n", ""),
+			),
+		/must set if: always\(\)/,
 	);
 });
 
