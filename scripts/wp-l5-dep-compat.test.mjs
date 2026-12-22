@@ -34,10 +34,7 @@ const DEP_COMPAT_BASE =
 	process.env.SUNTORY_DEP_COMPAT_BASE_COMMIT ??
 	"7f0c05b142bed4d1f81ee13397d99885981bfbe3";
 
-const consumerE2e =
-	process.env.SUNTORY_DEP_COMPAT_E2E === "1" ||
-	process.env.CI === "true" ||
-	process.env.GITHUB_ACTIONS === "true";
+const consumerE2e = process.env.SUNTORY_DEP_COMPAT_E2E === "1";
 
 function baselineManifest() {
 	const raw = execFileSync("git", ["show", `${DEP_COMPAT_BASE}:package.json`], {

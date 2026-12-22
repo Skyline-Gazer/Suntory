@@ -30,7 +30,7 @@ scripts/generate-github-card-data.ts   # GitHub 卡片数据缓存
 
 ### GitHub Pages
 
-`.github/workflows/deploy.yml`：push 到 `master` 或手动触发；**仓库守卫 `if: github.repository == 'CuteLeaf/Firefly'`**——只在上游仓库生效，本仓库 fork 不会部署（基线提交 `968208c` 加入的保护）。Node 24 + pnpm（`packageManager` 版本），`pnpm install --no-frozen-lockfile`。Actions 全部 SHA 锁定。
+静态产物位于 `dist/`，按标准 Astro GitHub Pages 工作流部署即可。仓库不再保留上游 `CuteLeaf/Firefly` 专用部署工作流。
 
 ## 环境变量汇总
 

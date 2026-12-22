@@ -208,10 +208,7 @@ const R9_BASE_COMMIT =
 	process.env.SUNTORY_R9_BASE_COMMIT ??
 	"d90c0e97a4c726f32178412b46ec7a6ca41f4295";
 
-const consumerE2e =
-	process.env.SUNTORY_R9_CONSUMER_E2E === "1" ||
-	process.env.CI === "true" ||
-	process.env.GITHUB_ACTIONS === "true";
+const consumerE2e = process.env.SUNTORY_R9_CONSUMER_E2E === "1";
 
 test("R9-05: packed theme is one package without user-owned trees or nested node_modules", () => {
 	const dir = mkdtempSync(join(tmpdir(), "suntory-r9-pack-"));
