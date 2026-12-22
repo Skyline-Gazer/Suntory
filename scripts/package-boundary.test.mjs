@@ -89,6 +89,10 @@ test("P-01: npm pack inventory excludes starter and dev-only trees", () => {
 	assert.ok(
 		!paths.some((p) => p === "docs/README.md" || p.startsWith("docs/")),
 	);
+	assert.ok(
+		!paths.some((p) => p === "AGENTS.md" || p.startsWith("openspec/")),
+		"governance paths must not ship in tarball",
+	);
 });
 
 test("P-02 negative: legacy ./integration export is rejected", () => {

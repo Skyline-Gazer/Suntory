@@ -4,6 +4,10 @@
 
 核对基线：上游 Firefly `master` @ `5de25c40`，叠加 `1f57a0d`（模型/音频清理）与本轮 G1 清理。核对方式：`git ls-tree -r --long HEAD public src/assets`、文件内版权头、上游提交历史。
 
+### Starter distribution
+
+Curated `starter/`（Issue #8 Option A）只含 Markdown、配置与脚本；不含 `public/` 或 `src/assets/` 二进制素材。`.gitkeep` 占位符不是分发资产。`scripts/check-starter-asset-provenance.mjs` 在出现图片/字体等二进制扩展名时要求在本节登记摘要行；当前树内无此类文件。
+
 ## 结论
 
 | 类别 | 结论 | 处置 |
