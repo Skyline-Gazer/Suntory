@@ -15,9 +15,13 @@ function loadMatrix() {
 	const starter = JSON.parse(
 		readFileSync(join(repoRoot, "starter/package.json"), "utf8"),
 	);
+	const nodeMajor = readFileSync(
+		join(repoRoot, ".node-version"),
+		"utf8",
+	).trim();
 	const peers = theme.peerDependencies ?? {};
 	return {
-		nodeFloor: ">=24.0.0",
+		nodeFloor: `>=${nodeMajor}.0.0`,
 		themeVersion: theme.version,
 		astro: peers.astro,
 		astroSvelte: peers["@astrojs/svelte"],

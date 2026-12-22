@@ -1,11 +1,14 @@
 // WP-L5-DEP-COMPAT — packed-manifest dependency peer compatibility (contract Outcome 5).
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseAllDocuments } from "yaml";
 import { readPackageManifest } from "./check-package-boundary.mjs";
 
-/** Registry observation frozen at 2026-12-14 (contract §1); used for admitted-range checks only. */
+/**
+ * Historical registry fixture frozen at 2026-12-14 (contract §1);
+ * retained strictly for historical baseline regression and negative-control unit tests.
+ */
 export const MDX_ADMITTED_BY_CARET_8_1_6 = [
 	{
 		version: "8.1.6",
@@ -24,12 +27,6 @@ export const MDX_ADMITTED_BY_CARET_8_1_6 = [
 		},
 	},
 ];
-
-export const FAMILY_A_PINS = {
-	"@astrojs/mdx": "8.1.6",
-	"@astrojs/markdown-satteri": "0.4.10",
-	astro: "7.4.14",
-};
 
 const PROHIBITED_MANIFEST_KEYS = [
 	"overrides",
@@ -55,25 +52,70 @@ function parseVersion(version) {
 	return parts;
 }
 
-/** Minimal checker for exact pins and caret ranges used in this WP. */
+function compareVersions(a, b) {
+	for (let i = 0; i < 3; i += 1) {
+		if (a[i] !== b[i]) return a[i] - b[i];
+	}
+	return 0;
+}
+
+function satisfiesComparator(comparator, actual) {
+	const token = comparator.trim();
+	if (/^\d+\.\d+\.\d+$/.test(token)) {
+		return compareVersions(actual, parseVersion(token)) === 0;
+	}
+	if (token.startsWith("^")) {
+		const base = parseVersion(token.slice(1));
+		if (compareVersions(actual, base) < 0) return false;
+		if (base[0] > 0) return actual[0] === base[0];
+		if (base[1] > 0) return actual[0] === 0 && actual[1] === base[1];
+		return actual[0] === 0 && actual[1] === 0 && actual[2] === base[2];
+	}
+	if (token.startsWith("~")) {
+		const base = parseVersion(token.slice(1));
+		return (
+			actual[0] === base[0] && actual[1] === base[1] && actual[2] >= base[2]
+		);
+	}
+	if (token.startsWith(">=")) {
+		return compareVersions(actual, parseVersion(token.slice(2))) >= 0;
+	}
+	if (token.startsWith("<=")) {
+		return compareVersions(actual, parseVersion(token.slice(2))) <= 0;
+	}
+	if (token.startsWith(">")) {
+		return compareVersions(actual, parseVersion(token.slice(1))) > 0;
+	}
+	if (token.startsWith("<")) {
+		return compareVersions(actual, parseVersion(token.slice(1))) < 0;
+	}
+	throw new Error(
+		`unsupported range invariant for automatic proof: ${comparator}`,
+	);
+}
+
+/** Semver range matcher for exact, caret, tilde, comparator intersections, and || unions. */
 export function satisfiesVersion(range, version) {
 	if (!range || !version) {
 		throw new Error("missing compatibility evidence for range or version");
 	}
-	const r = String(range).trim();
-	const v = String(version).trim();
-	if (r === v) return true;
-	if (r.startsWith("^")) {
-		const base = parseVersion(r.slice(1));
-		const actual = parseVersion(v);
-		if (actual[0] !== base[0]) return false;
-		if (actual[0] > base[0]) return true;
-		if (actual[0] < base[0]) return false;
-		if (actual[1] > base[1]) return true;
-		if (actual[1] < base[1]) return false;
-		return actual[2] >= base[2];
+	const actual = parseVersion(version);
+	const branches = String(range)
+		.trim()
+		.split("||")
+		.map((part) => part.trim())
+		.filter(Boolean);
+	if (branches.length === 0) {
+		throw new Error(
+			`unsupported range invariant for automatic proof: ${range}`,
+		);
 	}
-	throw new Error(`unsupported range invariant for automatic proof: ${range}`);
+	return branches.some((branch) =>
+		branch
+			.split(/\s+/)
+			.filter(Boolean)
+			.every((comparator) => satisfiesComparator(comparator, actual)),
+	);
 }
 
 function lockfileVersionString(versionField) {
@@ -81,7 +123,7 @@ function lockfileVersionString(versionField) {
 	return String(versionField).split("(")[0];
 }
 
-export function readImporterResolvedVersions(repoRoot) {
+function parseLockDocument(repoRoot) {
 	const raw = readFileSync(join(repoRoot, "pnpm-lock.yaml"), "utf8");
 	const lock = parseAllDocuments(raw).at(-1);
 	if (!lock) {
@@ -89,16 +131,49 @@ export function readImporterResolvedVersions(repoRoot) {
 			"unparseable pnpm-lock.yaml — missing compatibility evidence",
 		);
 	}
+	return lock;
+}
+
+export function readImporterResolvedVersions(repoRoot) {
+	const lock = parseLockDocument(repoRoot);
 	const out = {};
 	for (const section of ["dependencies", "devDependencies"]) {
 		const block = lock.getIn(["importers", ".", section]);
 		if (!block || typeof block !== "object") continue;
-		for (const [name, entry] of Object.entries(block)) {
+		const plain = typeof block.toJSON === "function" ? block.toJSON() : block;
+		for (const [name, entry] of Object.entries(plain)) {
 			const ver = lockfileVersionString(entry?.version);
 			if (ver) out[name] = ver;
 		}
 	}
 	return out;
+}
+
+/** Read a package's declared peerDependencies dynamically from pnpm-lock.yaml or node_modules. */
+export function readLockedPeerDependencies(repoRoot, packageName, version) {
+	if (!version) return null;
+	const lock = parseLockDocument(repoRoot);
+	const pkgNode = lock.getIn(["packages", `${packageName}@${version}`]);
+	const pkgObj =
+		pkgNode && typeof pkgNode.toJSON === "function"
+			? pkgNode.toJSON()
+			: pkgNode;
+	if (pkgObj?.peerDependencies && typeof pkgObj.peerDependencies === "object") {
+		return pkgObj.peerDependencies;
+	}
+	const installedManifestPath = join(
+		repoRoot,
+		"node_modules",
+		...packageName.split("/"),
+		"package.json",
+	);
+	if (existsSync(installedManifestPath)) {
+		const installed = JSON.parse(readFileSync(installedManifestPath, "utf8"));
+		if (installed.version === version && installed.peerDependencies) {
+			return installed.peerDependencies;
+		}
+	}
+	return null;
 }
 
 function concreteVersion(name, declared, lockResolved) {
@@ -111,7 +186,7 @@ function concreteVersion(name, declared, lockResolved) {
 export function resolveThemeVersions(manifest, lockResolved = null) {
 	const peers = manifest.peerDependencies ?? {};
 	const deps = manifest.dependencies ?? {};
-	const astro = peers.astro;
+	const astro = concreteVersion("astro", peers.astro, lockResolved);
 	if (!astro) {
 		throw new Error(
 			"missing peerDependency astro — unparseable compatibility evidence",
@@ -145,34 +220,39 @@ export function assertExactPin(specifier, label) {
 	}
 }
 
-export function assertFamilyAManifestPins(manifest) {
-	assertExactPin(manifest.dependencies?.["@astrojs/mdx"], "@astrojs/mdx");
-	assertExactPin(
-		manifest.dependencies?.["@astrojs/markdown-satteri"],
-		"@astrojs/markdown-satteri",
-	);
-	if (
-		manifest.dependencies?.["@astrojs/mdx"] !== FAMILY_A_PINS["@astrojs/mdx"]
-	) {
-		throw new Error(
-			`@astrojs/mdx must be ${FAMILY_A_PINS["@astrojs/mdx"]} under Family A`,
-		);
-	}
-	if (
-		manifest.dependencies?.["@astrojs/markdown-satteri"] !==
-		FAMILY_A_PINS["@astrojs/markdown-satteri"]
-	) {
-		throw new Error(
-			`@astrojs/markdown-satteri must be a runtime dependency at ${FAMILY_A_PINS["@astrojs/markdown-satteri"]}`,
-		);
-	}
+export function assertFamilyAManifestPins(manifest, lockResolved = null) {
+	const mdx = manifest.dependencies?.["@astrojs/mdx"];
+	const satteri = manifest.dependencies?.["@astrojs/markdown-satteri"];
+	const astroPeer = manifest.peerDependencies?.astro;
+
+	assertExactPin(mdx, "@astrojs/mdx");
+	assertExactPin(satteri, "@astrojs/markdown-satteri");
+	assertExactPin(astroPeer, "peerDependencies.astro");
+
 	if (manifest.devDependencies?.["@astrojs/markdown-satteri"]) {
 		throw new Error(
 			"@astrojs/markdown-satteri must not remain in devDependencies",
 		);
 	}
-	if (manifest.peerDependencies?.astro !== FAMILY_A_PINS.astro) {
-		throw new Error(`shipped astro peer must remain ${FAMILY_A_PINS.astro}`);
+	if (lockResolved) {
+		if (lockResolved["@astrojs/mdx"] && lockResolved["@astrojs/mdx"] !== mdx) {
+			throw new Error(
+				`@astrojs/mdx pin (${mdx}) does not match pnpm-lock.yaml (${lockResolved["@astrojs/mdx"]})`,
+			);
+		}
+		if (
+			lockResolved["@astrojs/markdown-satteri"] &&
+			lockResolved["@astrojs/markdown-satteri"] !== satteri
+		) {
+			throw new Error(
+				`@astrojs/markdown-satteri pin (${satteri}) does not match pnpm-lock.yaml (${lockResolved["@astrojs/markdown-satteri"]})`,
+			);
+		}
+		if (lockResolved.astro && lockResolved.astro !== astroPeer) {
+			throw new Error(
+				`peerDependencies.astro (${astroPeer}) does not match pnpm-lock.yaml (${lockResolved.astro})`,
+			);
+		}
 	}
 }
 
@@ -188,17 +268,14 @@ export function assertNoProhibitedManifestResolver(manifest) {
 }
 
 export function assertLockfileOverridesPeerSafe(repoRoot) {
-	const raw = readFileSync(join(repoRoot, "pnpm-lock.yaml"), "utf8");
-	const docs = parseAllDocuments(raw);
-	const lock = docs.at(-1);
-	if (!lock) {
-		throw new Error(
-			"unparseable pnpm-lock.yaml — missing compatibility evidence",
-		);
-	}
+	const lock = parseLockDocument(repoRoot);
 	const overrides = lock.get("overrides");
-	if (overrides && typeof overrides === "object") {
-		for (const name of Object.keys(overrides)) {
+	const plain =
+		overrides && typeof overrides.toJSON === "function"
+			? overrides.toJSON()
+			: overrides;
+	if (plain && typeof plain === "object") {
+		for (const name of Object.keys(plain)) {
 			if (
 				name === "astro" ||
 				name === "@astrojs/mdx" ||
@@ -232,15 +309,20 @@ export function assertConsumerEnforcementNotWeakened({
 	}
 }
 
-export function evaluateMdxPeerSet(mdxVersion, resolved) {
-	const entry = MDX_ADMITTED_BY_CARET_8_1_6.find(
-		(e) => e.version === mdxVersion,
-	);
-	if (!entry) {
+export function evaluateMdxPeerSet(
+	mdxVersion,
+	resolved,
+	peerDependencies = null,
+) {
+	const peers =
+		peerDependencies ??
+		MDX_ADMITTED_BY_CARET_8_1_6.find((e) => e.version === mdxVersion)
+			?.peerDependencies;
+	if (!peers) {
 		throw new Error(`no peer evidence for @astrojs/mdx@${mdxVersion}`);
 	}
 	const failures = [];
-	for (const [peerName, range] of Object.entries(entry.peerDependencies)) {
+	for (const [peerName, range] of Object.entries(peers)) {
 		const actual = resolved[peerName];
 		if (!actual) {
 			failures.push(`missing resolved ${peerName} for mdx@${mdxVersion}`);
@@ -255,28 +337,20 @@ export function evaluateMdxPeerSet(mdxVersion, resolved) {
 	return failures;
 }
 
-export function assertAdmittedRangePeerClean(manifest, lockResolved = null) {
+export function assertAdmittedRangePeerClean(
+	manifest,
+	lockResolved = null,
+	mdxPeerDependencies = null,
+) {
 	const mdxDecl = manifest.dependencies?.["@astrojs/mdx"];
 	if (!mdxDecl) {
 		throw new Error("missing @astrojs/mdx dependency");
 	}
 	if (/^\d+\.\d+\.\d+$/.test(mdxDecl)) {
 		const resolved = resolveThemeVersions(manifest, lockResolved);
-		const failures = evaluateMdxPeerSet(mdxDecl, resolved);
+		const failures = evaluateMdxPeerSet(mdxDecl, resolved, mdxPeerDependencies);
 		if (failures.length > 0) {
 			throw new Error(failures.join("; "));
-		}
-		return;
-	}
-	if (mdxDecl === "^8.1.6") {
-		const resolved = resolveThemeVersions(manifest, lockResolved);
-		for (const { version } of MDX_ADMITTED_BY_CARET_8_1_6) {
-			const failures = evaluateMdxPeerSet(version, resolved);
-			if (failures.length > 0) {
-				throw new Error(
-					`admitted @astrojs/mdx range permits ${version}: ${failures.join("; ")}`,
-				);
-			}
 		}
 		return;
 	}
@@ -288,19 +362,26 @@ export function assertAdmittedRangePeerClean(manifest, lockResolved = null) {
 export function auditPackedManifestCompatibility(
 	manifest,
 	lockResolved = null,
+	mdxPeerDependencies = null,
 ) {
 	if (!manifest || typeof manifest !== "object") {
 		throw new Error("missing or unparseable packed manifest");
 	}
 	assertNoProhibitedManifestResolver(manifest);
-	assertFamilyAManifestPins(manifest);
-	assertAdmittedRangePeerClean(manifest, lockResolved);
+	assertFamilyAManifestPins(manifest, lockResolved);
+	assertAdmittedRangePeerClean(manifest, lockResolved, mdxPeerDependencies);
 }
 
 export function auditRepositoryDependencyCompatibility(repoRoot) {
 	const manifest = readPackageManifest(repoRoot);
 	const lockResolved = readImporterResolvedVersions(repoRoot);
-	auditPackedManifestCompatibility(manifest, lockResolved);
+	const mdxVersion = manifest.dependencies?.["@astrojs/mdx"];
+	const mdxPeers = readLockedPeerDependencies(
+		repoRoot,
+		"@astrojs/mdx",
+		mdxVersion,
+	);
+	auditPackedManifestCompatibility(manifest, lockResolved, mdxPeers);
 	assertLockfileOverridesPeerSafe(repoRoot);
 	return manifest;
 }

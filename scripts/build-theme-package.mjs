@@ -9,6 +9,7 @@ import ts from "typescript";
 
 const root = resolve(import.meta.dirname, "..");
 const dist = join(root, "dist");
+const nodeTarget = `node${readFileSync(join(root, ".node-version"), "utf8").trim()}`;
 
 const external = [
 	"astro",
@@ -36,7 +37,7 @@ function bundle(entry, outfile) {
 		bundle: true,
 		format: "esm",
 		platform: "node",
-		target: "node24",
+		target: nodeTarget,
 		logLevel: "silent",
 		external,
 	});
@@ -92,11 +93,11 @@ const { suntoryConfigSchema } = await import(
 );
 writeFileSync(
 	join(schemaDir, "suntory-config.schema.json"),
-	JSON.stringify(
+	`${JSON.stringify(
 		z.toJSONSchema(suntoryConfigSchema, { io: "input" }),
 		null,
 		2,
-	) + "\n",
+	)}\n`,
 );
 
 for (const [source, output] of [

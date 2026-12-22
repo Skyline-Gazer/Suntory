@@ -23,7 +23,7 @@ test("negative: governance paths are rejected from starter inventory audit", () 
 			assertStarterForbiddenAbsent([
 				"README.md",
 				"AGENTS.md",
-				".github/workflows/build.yml",
+				".github/workflows/ci.yml",
 			]),
 		/AGENTS\.md/,
 	);

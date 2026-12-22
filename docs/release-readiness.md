@@ -43,7 +43,7 @@ Release-readiness automation does **not** substitute for independent gate verdic
 
 - **P-07** (`WP-L5-DEP-COMPAT` §2.4): remains **`OPEN_LIMITATION`** — full per-package-manager evidence sets are not claimed complete by repository scripts alone.
 - **`GATE-L5-DEP-COMPAT`:** remains **open**. No DEP-COMPAT P-01 through P-26 PASS is claimed, and `check:release-readiness` does not assert compatibility gate closure.
-- **P-15** (native qualification delegation per activation `docs/contract-activation/activation-dep-compat-v3.1.md`) is **preserved**; release-readiness does not bypass qualification workflows.
+- **P-15** (native qualification enforcement): `.github/workflows/release.yml` (`workflow_dispatch`, read-only) natively invokes `pnpm test:wp-l5-dep-compat` (`SUNTORY_DEP_COMPAT_E2E=1`) and `pnpm test:package-boundary` (`SUNTORY_R9_CONSUMER_E2E=1`) behind `release-qualification-gate`, verified by `scripts/wp-l5-dep-compat.test.mjs`; release-readiness does not bypass qualification workflows.
 
 See also `docs/audit/s154-revision3-closeout.md` and `docs/contract-activation/activation-dep-compat-v3.1.md`.
 
