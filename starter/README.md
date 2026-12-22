@@ -13,6 +13,15 @@ pnpm new-post my-first-post
 # or: pnpm run new-post my-first-post  (do not use npm's "--" with pnpm)
 ```
 
+## Typecheck
+
+After installing dependencies (including devDependencies), run Astro diagnostics:
+
+```sh
+npm run check
+pnpm check
+```
+
 ## Deployment adapter (consumer-owned)
 
 The starter uses static output by default. To deploy on Cloudflare Workers or another

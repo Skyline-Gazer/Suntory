@@ -6,6 +6,19 @@ import type { AstroConfig } from "astro";
 import { siteConfig } from "../config";
 import type { PublicProjection } from "./public-projection";
 
+/** injectRoute entry URL relative to the integration bundle (pnpm-safe). */
+export function themePageEntryUrl(moduleUrl: string, pageFile: string): URL {
+	if (!pageFile || pageFile.includes("\\") || path.isAbsolute(pageFile)) {
+		throw new Error(`invalid theme page entry: ${pageFile}`);
+	}
+	for (const segment of pageFile.split("/")) {
+		if (segment === ".." || segment === ".") {
+			throw new Error(`invalid theme page entry: ${pageFile}`);
+		}
+	}
+	return new URL(`../../src/pages/${pageFile}`, moduleUrl);
+}
+
 /** Package root (works from source in the monorepo and from dist/ in the tarball). */
 export function themePackageRoot(moduleUrl: string): string {
 	const here = path.dirname(fileURLToPath(moduleUrl));
@@ -62,7 +75,8 @@ export function themeVitePlugins(
 			name: "suntory-consumer-site-config",
 			enforce: "pre",
 			transform(code, id) {
-				if (id !== siteModule) return;
+				const moduleId = id.split("?", 1)[0];
+				if (moduleId !== siteModule) return;
 				return {
 					code: `${code}\nObject.assign(siteConfig, ${JSON.stringify(defaults)});`,
 					map: null,

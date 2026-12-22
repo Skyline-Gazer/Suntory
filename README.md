@@ -83,7 +83,7 @@ pnpm preview          # 预览生产构建
 
 - **Vercel**（默认，`vercel.json`）
 - **Cloudflare Workers**（`wrangler.jsonc`，设 `CF_WORKERS` 环境变量）
-- **GitHub Pages**（`deploy.yml`，仅上游仓库触发，见 `docs/deployment.md`）
+- **GitHub Pages**（静态输出 `dist/`，见 `docs/deployment.md`）
 
 ## 许可与致谢
 

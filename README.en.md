@@ -81,7 +81,7 @@ Upstream user documentation (theme setup, tutorials) lives in the Firefly docs r
 
 - **Vercel** (default, `vercel.json`)
 - **Cloudflare Workers** (`wrangler.jsonc`, set the `CF_WORKERS` env var)
-- **GitHub Pages** (`deploy.yml`, upstream-repository gated — see `docs/deployment.md`)
+- **GitHub Pages** (static output in `dist/` — see `docs/deployment.md`)
 
 ## License & credits
 

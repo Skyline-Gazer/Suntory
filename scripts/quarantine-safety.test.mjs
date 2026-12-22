@@ -15,8 +15,9 @@
 // <root>/src/content/_quarantine.
 
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import {
+	copyFileSync,
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
@@ -49,11 +50,23 @@ function makeScenario(label) {
 	// script tree into the synthetic root.
 	const scriptsDir = path.join(root, "scripts");
 	mkdirSync(scriptsDir, { recursive: true });
-	execFileSync("cp", ["-a", path.join(repoRoot, "scripts", "lib"), scriptsDir]);
-	execFileSync("cp", [
+	const scriptsLibDir = path.join(scriptsDir, "lib");
+	mkdirSync(scriptsLibDir, { recursive: true });
+	copyFileSync(
+		path.join(repoRoot, "scripts", "lib", "safe-path.ts"),
+		path.join(scriptsLibDir, "safe-path.ts"),
+	);
+	copyFileSync(
 		path.join(repoRoot, "scripts", "quarantine-bad-posts.mjs"),
-		scriptsDir,
-	]);
+		path.join(scriptsDir, "quarantine-bad-posts.mjs"),
+	);
+	// safe-path.ts re-exports the canonical module from src/lib.
+	const srcLibDir = path.join(root, "src", "lib");
+	mkdirSync(srcLibDir, { recursive: true });
+	copyFileSync(
+		path.join(repoRoot, "src", "lib", "safe-path.canonical.mjs"),
+		path.join(srcLibDir, "safe-path.canonical.mjs"),
+	);
 	// ESM resolution walks up from the importing file, so a node_modules
 	// symlink inside the synthetic root is what makes gray-matter resolvable
 	// (NODE_PATH only affects CJS).

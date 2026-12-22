@@ -23,11 +23,47 @@ const FORBIDDEN_TARBALL_PREFIXES = [
 	"case-studies/",
 	"research/",
 	".github/",
+	".agents/",
+	"openspec/",
+	"rules/",
+	"receipts/",
 	".env",
 	"public/",
 	"public/gallery/",
 	"node_modules/",
 ];
+
+/** Governance and internal paths that must never ship in the npm tarball (Issue #8 Option A). */
+export const FORBIDDEN_PUBLISH_PREFIXES = [
+	...FORBIDDEN_TARBALL_PREFIXES,
+	"AGENTS.md",
+	"CLAUDE.md",
+	"CONTRIBUTING.md",
+	"pnpm-lock.yaml",
+];
+
+export function assertNoForbiddenPublishPaths(filePaths) {
+	const violations = [];
+	for (const filePath of filePaths) {
+		const normalized = filePath.replace(/\\/g, "/");
+		for (const prefix of FORBIDDEN_PUBLISH_PREFIXES) {
+			if (prefix.endsWith(".md") || prefix.endsWith(".yaml")) {
+				if (normalized === prefix)
+					violations.push(`forbidden publish path: ${normalized}`);
+				continue;
+			}
+			if (
+				normalized.startsWith(prefix) ||
+				(prefix !== "public/" && normalized.includes(`/${prefix}`))
+			) {
+				violations.push(`forbidden publish path: ${normalized}`);
+			}
+		}
+	}
+	if (violations.length > 0) {
+		throw new Error(violations.join("\n"));
+	}
+}
 
 const DEPLOY_ADAPTER = "@astrojs/cloudflare";
 
@@ -144,6 +180,7 @@ export function auditTarballInventory(filePaths) {
 		"dist/integration/index.js",
 		"bin/cli.mjs",
 	]);
+	assertNoForbiddenPublishPaths(filePaths);
 	for (const filePath of filePaths) {
 		const normalized = filePath.replace(/\\/g, "/");
 		required.delete(normalized);

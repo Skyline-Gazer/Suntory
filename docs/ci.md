@@ -1,26 +1,41 @@
 # CI
 
-`.github/workflows/` 三个工作流（上游继承；本仓库仅调整 `build.yml` / `biome.yml` 的触发分支）：
+本仓库维护两个职责分离的 GitHub Actions 工作流：
 
-## 工作流矩阵
+## 1. 日常 CI（[`.github/workflows/ci.yml`](../.github/workflows/ci.yml)）
 
-| 工作流 | 触发 | 内容 |
-| --- | --- | --- |
-| `build.yml` | push / PR → `main` 或 `dev` | 仅使用 Node.js 24.x（最低 24.0.0）；`pnpm astro check`；Node 24 任务跑 类型检查、文档链接检查、安全回归、生产构建后的 Playwright 全套件，以及适用的 L5 包测试与子路径构建 |
-| `biome.yml` | push / PR → `main` 或 `dev` | `biome ci ./src` 与 `biome ci ./scripts` 分两步只读检查（biomejs action，SHA 锁定 v2.7.1） |
-| `deploy.yml` | push → `master` + 手动 | GitHub Pages 部署；仓库守卫 `github.repository == 'CuteLeaf/Firefly'` 使其在本仓库恒为跳过 |
+触发：`push` / `pull_request` → `main` 或 `dev`，3 个任务并行执行：
 
-## 触发状态
+| 任务 | 内容 |
+| --- | --- |
+| `quality` | `biome ci ./src ./scripts`（代码格式与 lint 检查） |
+| `check`（`Astro Check for Node.js 24`） | `pnpm check`（`astro check`）、`pnpm type-check`、`pnpm check:links`、`pnpm build:package`、`pnpm test:security` |
+| `build`（`Astro Build for Node.js 24`） | 单次 `pnpm build`（含 `.astro` 缓存）+ Playwright E2E（`pnpm test:e2e`，含浏览器缓存与并行 worker） |
 
-`build.yml` / `biome.yml` 的触发分支由上游的 `master` 改为本仓库默认分支 `main`（issue #7），push 与 PR 都会实际运行。`deploy.yml` 保持上游原样：仓库守卫使它只在上游仓库执行，本仓库不会真实部署，也不产生每次推送的跳过记录。
+## 2. 发行资格验证（[`.github/workflows/release.yml`](../.github/workflows/release.yml)）
 
-本地验证矩阵见 [`../rules/quality.md`](../rules/quality.md)：`pnpm check`、`pnpm type-check`、`pnpm exec biome ci ./src ./scripts`、`pnpm check:links`、`pnpm build`，按改动类型选跑。
+触发：仅 `workflow_dispatch` 手动触发，只读权限（`contents: read`），不包含任何自动发布、打 tag 或部署步骤。
 
-## 测试
+| 任务 | 内容 |
+| --- | --- |
+| `release-boundaries` | npm/starter 制品边界、safe-path 一致性、兼容矩阵（#21）、release-readiness JSON、资产 provenance（含未记录资产负向用例）、R8/R9 产物与 `/blog/` 子路径及打包多语断言 |
+| `r9-consumer`（`npm` / `pnpm` 并行矩阵） | 真实官方 npm registry 洁净安装、`/` 与 `/blog/` 构建、基于历史基线的升级/回滚用户数据保护与 peer 负向用例 |
+| `dep-compat`（`npm` / `pnpm` 并行矩阵） | 动态 peer 依赖兼容证明、P-13/P-14/P-15 负向用例、严格 peer 模式下的 `npm`/`pnpm` 消费者安装与 MDX 渲染验证 |
+| `release-qualification-gate` | 汇聚上述全部任务结果的只读门禁（任一任务失败或跳过即阻断，防止 P-15 绕过） |
 
-- 测试套件：`pnpm test:code-groups`（Playwright，服务生产构建于端口 4336，需先 `pnpm exec playwright install chromium`）；`pnpm test:links`（Node 内置 test runner，覆盖链接检查器的回归用例）。
-- `src/components/features/CodeGroupManager.spec.ts` 由 Playwright 套件消费。
-- Node 24 的 Playwright 套件复用根路径生产构建，覆盖代码块、文章发布范围与旧加密示例的 404 响应、阅读流程、可访问性和禁用状态。阅读流程通过页面实际链接导航，负向测试移除归档链接后必须检测到缺失。
-- L5 包对应的 Node 测试在根路径 Playwright 完成后依次执行，避免子路径测试覆盖预览所用的 `dist/`。单包候选缺少尚未集成的实现时记录不适用，检测到包实现变更但缺少测试文件时 CI 失败。WP-04 存在时，另行清空输出并运行 `BASE_URL=/blog/ pnpm build`。
-- WP-L5-R9（`docs/wp-l5-r9-contract.md`）在 Node 24 矩阵上追加 `scripts/package-boundary.test.mjs`、`scripts/content-publication-consistency.test.mjs` 与 `scripts/content-identity.test.mjs`（含适用性守卫）。本地复现消费者契约：`pnpm test:package-boundary`、`pnpm test:content-publication`、`pnpm test:consumer-contract`（后者在官方 npm registry 上对干净目录执行真实 npm/pnpm 安装与升级/回滚）。
-- WP-L5-DEP-COMPAT（`docs/wp-l5-dep-compat-contract-v3.md`）在同一 `run_package_tests` 形状下追加 `scripts/wp-l5-dep-compat.test.mjs`（含适用性守卫）。静态审计与 NC-1..NC-3 单元断言本地可跑；严格消费者、双 base path 与 MDX 渲染断言在 CI 或 `SUNTORY_DEP_COMPAT_E2E=1` 下执行。
+## 设计原则
+
+- **单一版本源**：Node.js 版本统一由仓库根目录的 [`.node-version`](../.node-version) 声明（CI 通过 `node-version-file` 读取，打包目标与兼容矩阵同样动态读取）；pnpm 版本由 [`package.json`](../package.json) 的 `packageManager` 字段自动提供。
+- **供应链固定与业务去硬编码分离**：第三方 GitHub Actions 均按不可变完整 commit SHA 固定，并由 [`.github/dependabot.yml`](../.github/dependabot.yml) 每周自动维护升级；业务测试不硬编码当前候选的 lockfile digest 或当前依赖版本号，常规依赖升级无需手动修改 CI 或测试脚本。
+- **缓存与并行**：任务并行启动，缓存 pnpm store、npm 缓存、Astro 元数据与 Playwright Chromium（按已安装的 `@playwright/test` 版本自动滚动 key）；日常 CI 在非受保护分支 PR 推送新提交时自动取消旧运行。
+
+本地常用命令：
+
+```bash
+pnpm lint:ci
+pnpm check
+pnpm type-check
+pnpm check:links
+pnpm build
+pnpm test:e2e
+```

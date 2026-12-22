@@ -12,6 +12,7 @@
 | [`deployment.md`](deployment.md) | 部署：构建管线、Vercel / Cloudflare Workers / GitHub Pages |
 | [`packaging-contract.md`](packaging-contract.md) | npm 包边界、公开入口与运行时文件 |
 | [`consumer-install.md`](consumer-install.md) | 使用 npm 或 pnpm 安装主题包并构建站点 |
+| [`release-readiness.md`](release-readiness.md) | Issue #8：Option A 分发边界、机器证据与未关闭门禁说明 |
 | [`wp-l5-r8-contract-delta-v1.5.md`](wp-l5-r8-contract-delta-v1.5.md) | R8 的 Node.js 24 运行时修订（[激活记录](contract-activation-r8-2026-12-15.md)） |
 | [`wp-l5-r8-contract-delta-v1.6.md`](wp-l5-r8-contract-delta-v1.6.md) | R8 前瞻性路由与比较修订（[激活记录](contract-activation/activation-r8-v1.6.md)） |
 | [`wp-l5-r9-contract.md`](wp-l5-r9-contract.md) | R9 消费者契约冻结条款（WP-L5-R9 / GATE-L5-R9） |

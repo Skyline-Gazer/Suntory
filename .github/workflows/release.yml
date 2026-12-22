@@ -1,0 +1,157 @@
+name: Release Qualification
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-boundaries:
+    name: Boundaries, Provenance, Matrix & R8
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Artifact boundaries, compatibility matrix & readiness
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          pnpm build:package
+          pnpm test:safe-path-distribution
+          pnpm test:starter-distribution
+          pnpm test:consumer-pnpm-linker
+          pnpm test:theme-consumer-entrypoints
+          pnpm test:release-compatibility-matrix
+          pnpm test:content-diagnostics
+          pnpm test:release-readiness
+          pnpm check:release-readiness
+      - name: Asset provenance (theme & starter)
+        shell: bash
+        run: |
+          node scripts/check-asset-provenance.mjs
+          node scripts/check-starter-asset-provenance.mjs
+          probe=$(mktemp --suffix=.png public/provenance-negative.XXXXXXXX)
+          trap 'rm -f -- "$probe"' EXIT
+          printf '\211PNG\r\n\032\n' > "$probe"
+          if output=$(node scripts/check-asset-provenance.mjs 2>&1); then
+            echo "::error::Unrecorded asset passed provenance audit"
+            exit 1
+          fi
+          grep -Fx "Missing provenance entry: $probe" <<< "$output"
+      - name: Publication, identity, subpath & R8 packed assertions
+        env:
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          pnpm test:content-publication
+          rm -rf -- dist
+          BASE_URL=/ pnpm build
+          node --import tsx --test \
+            scripts/content-identity.test.mjs \
+            scripts/r8-publication.test.mjs \
+            scripts/r8-private.test.mjs \
+            scripts/base-path.test.mjs \
+            scripts/llms-exports.test.mjs \
+            scripts/config-schema.test.mjs \
+            scripts/config-defaults.test.mjs \
+            scripts/quarantine-safety.test.mjs \
+            scripts/attachment-containment.test.mjs \
+            scripts/wp-l5-i4e-attachment-locale.test.mjs
+          rm -rf -- dist
+          BASE_URL=/blog/ pnpm build
+          BASE_URL=/blog/ node --test scripts/r8-publication.test.mjs
+          bash scripts/r8-packed-test.sh
+
+  r9-consumer:
+    name: R9 Consumer (${{ matrix.package_manager }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        package_manager: [npm, pnpm]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Cache npm registry downloads
+        if: matrix.package_manager == 'npm'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: release-npm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: release-npm-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - name: R9 consumer install, upgrade & rollback
+        env:
+          SUNTORY_R9_CONSUMER_E2E: "1"
+          SUNTORY_R9_PACKAGE_MANAGERS: ${{ matrix.package_manager }}
+          TMPDIR: ${{ runner.temp }}
+        run: pnpm test:package-boundary
+
+  dep-compat:
+    name: DEP-COMPAT (${{ matrix.package_manager }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        package_manager: [npm, pnpm]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Cache npm registry downloads
+        if: matrix.package_manager == 'npm'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: release-npm-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: release-npm-${{ runner.os }}-
+      - run: pnpm install --frozen-lockfile
+      - name: Strict consumer install, builds & MDX render
+        env:
+          SUNTORY_DEP_COMPAT_E2E: "1"
+          SUNTORY_DEP_COMPAT_PACKAGE_MANAGERS: ${{ matrix.package_manager }}
+          TMPDIR: ${{ runner.temp }}
+        run: pnpm test:wp-l5-dep-compat
+
+  release-qualification-gate:
+    name: Release Qualification Gate
+    needs: [release-boundaries, r9-consumer, dep-compat]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify all qualification jobs succeeded
+        env:
+          BOUNDARIES_RESULT: ${{ needs.release-boundaries.result }}
+          R9_RESULT: ${{ needs.r9-consumer.result }}
+          DEP_COMPAT_RESULT: ${{ needs.dep-compat.result }}
+        run: |
+          echo "release-boundaries=${BOUNDARIES_RESULT}"
+          echo "r9-consumer=${R9_RESULT}"
+          echo "dep-compat=${DEP_COMPAT_RESULT}"
+          for status in "$BOUNDARIES_RESULT" "$R9_RESULT" "$DEP_COMPAT_RESULT"; do
+            if [ "$status" != "success" ]; then
+              echo "::error::Release qualification gate failed: upstream job result is '$status'"
+              exit 1
+            fi
+          done
+          echo "Release qualification passed for ${GITHUB_SHA} (read-only qualification; no publish or deploy executed)."

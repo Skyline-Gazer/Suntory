@@ -13,7 +13,7 @@
 //   - client imports of the config modules fail closed (RH-33 guard).
 import { existsSync, globSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
 import { close, createIndex } from "pagefind";
 import { parse as parseConfigYaml } from "yaml";
@@ -36,6 +36,7 @@ import {
 } from "./public-projection";
 import {
 	themePackageRoot,
+	themePageEntryUrl,
 	themeViteAliases,
 	themeVitePlugins,
 } from "./theme-consumer";
@@ -326,7 +327,7 @@ export default function suntoryTheme(
 							.replace(/(^|\/)index$/, "");
 						injectRoute({
 							pattern: `/${pattern}`,
-							entrypoint: pathToFileURL(path.join(pages, entry)),
+							entrypoint: themePageEntryUrl(import.meta.url, entry),
 						});
 					}
 				}

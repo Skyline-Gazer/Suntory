@@ -45,12 +45,6 @@ export function defaultRepoRoot() {
 }
 
 const USER_ENV_FILES = [".env", ".env.local", ".env.production"];
-const MUTATION_FILES = [
-	"package.json",
-	"package-lock.json",
-	"pnpm-lock.yaml",
-	"npm-shrinkwrap.json",
-];
 
 function walkFiles(
 	root,
@@ -147,9 +141,7 @@ export function hashUserTree(siteRoot, { complete = false } = {}) {
 			includeDirectories: true,
 		});
 	const files = [];
-	const manifests = Object.fromEntries(
-		MUTATION_FILES.map((path) => [path, null]),
-	);
+	let packageJsonText = null;
 	const hasher = createHash("sha256");
 	for (const path of paths.sort()) {
 		const {
@@ -158,8 +150,8 @@ export function hashUserTree(siteRoot, { complete = false } = {}) {
 			...file
 		} = fingerprint(siteRoot, path, { userOwned: !complete });
 		files.push(file);
-		if (complete && MUTATION_FILES.includes(path)) {
-			manifests[path] = { ...file, base64: bytes.toString("base64") };
+		if (complete && path === "package.json" && file.type === "file") {
+			packageJsonText = bytes.toString("utf8");
 		}
 		hasher.update(JSON.stringify(file));
 		hasher.update("\n");
@@ -168,17 +160,18 @@ export function hashUserTree(siteRoot, { complete = false } = {}) {
 		root: siteRoot,
 		files,
 		aggregate: hasher.digest("hex"),
-		...(complete && { manifests }),
+		...(complete && { packageJsonText }),
 	};
 }
 
-function manifestOnlyUpdatesTheme(before, after) {
-	if (!before || !after) return false;
+function manifestOnlyUpdatesTheme(beforeText, afterText) {
+	if (typeof beforeText !== "string" || typeof afterText !== "string")
+		return false;
 	let previous;
 	let updated;
 	try {
-		previous = JSON.parse(Buffer.from(before.base64, "base64"));
-		updated = JSON.parse(Buffer.from(after.base64, "base64"));
+		previous = JSON.parse(beforeText);
+		updated = JSON.parse(afterText);
 	} catch (error) {
 		if (error instanceof SyntaxError) return false;
 		throw error;
@@ -223,20 +216,25 @@ export function assertConsumerMutation(
 					newFile?.type === "file" &&
 					(path !== "package.json" ||
 						manifestOnlyUpdatesTheme(
-							before.manifests[path],
-							after.manifests[path],
+							before.packageJsonText,
+							after.packageJsonText,
 						))
 				? "expected package-manager manifest or lockfile change"
 				: "unexpected path or file type";
 		mutations.push({
 			path,
 			change: oldFile ? (newFile ? "changed" : "removed") : "added",
-			before: oldFile ?? null,
-			after: newFile ?? null,
+			beforeSha256: oldFile?.sha256 ?? null,
+			afterSha256: newFile?.sha256 ?? null,
 			classification,
 		});
 	}
-	emit({ before, after, mutations });
+	emit({
+		beforeAggregate: before.aggregate,
+		afterAggregate: after.aggregate,
+		fileCount: after.files.length,
+		mutations,
+	});
 	assert.deepEqual(
 		mutations.filter(
 			(row) =>
@@ -276,38 +274,31 @@ export function gitExec(repoRoot, args) {
 	}).trim();
 }
 
-export const R9_LOCK_SHA256 =
-	"9e4cc5c6ad92a09f8e2a97099fa47724e38ec0dd79fc7e44e0d2a8c64f3d7d06";
-export const R9_HISTORICAL_LOCK_SHA256 =
-	"764a5a8f871c58a66078cdc87b004b4edb5980f9f52cf46cd0f2138161e24617";
+export function gitShowBuffer(repoRoot, spec) {
+	return execFileSync("git", ["-C", repoRoot, "show", spec], {
+		maxBuffer: 64 * 1024 * 1024,
+	});
+}
 
-const R9_PACK_BASE_COMMIT = "d90c0e97a4c726f32178412b46ec7a6ca41f4295";
-
-export function verifyPackingLock(root, expectedSha256) {
-	const actual = tarballDigest(join(root, "pnpm-lock.yaml"));
-	console.log(
-		`pack lockfile root=${root} actual=${actual} expected=${expectedSha256}`,
+/** Verify a directory's pnpm-lock.yaml matches the committed lockfile at a Git revision. */
+export function verifyLockMatchesRevision(
+	repoRoot,
+	revision = "HEAD",
+	lockRoot = repoRoot,
+) {
+	const actual = tarballDigest(join(lockRoot, "pnpm-lock.yaml"));
+	const expected = sha256(
+		gitShowBuffer(repoRoot, `${revision}:pnpm-lock.yaml`),
 	);
 	assert.equal(
 		actual,
-		expectedSha256,
-		"lockfile differs from authorized shared toolchain lock",
+		expected,
+		`pnpm-lock.yaml at ${lockRoot} differs from git revision ${revision}`,
 	);
-}
-
-function expectedPackingLockSha256(repoRoot, commit) {
-	const resolved = gitExec(repoRoot, ["rev-parse", commit]);
-	const packBase = gitExec(repoRoot, ["rev-parse", R9_PACK_BASE_COMMIT]);
-	const head = gitExec(repoRoot, ["rev-parse", "HEAD"]);
-	if (resolved === packBase) {
-		return R9_HISTORICAL_LOCK_SHA256;
-	}
-	if (resolved === head) {
-		return R9_LOCK_SHA256;
-	}
-	throw new Error(
-		`unrecognized pack commit for lock verification: ${commit} (${resolved})`,
-	);
+	return {
+		revision: gitExec(repoRoot, ["rev-parse", revision]),
+		sha256: actual,
+	};
 }
 
 export function packTarballAtCommit(repoRoot, commit, destDir) {
@@ -324,7 +315,7 @@ export function packTarballAtCommit(repoRoot, commit, destDir) {
 		]);
 		execFileSync("tar", ["-xf", archive, "-C", source]);
 		rmSync(archive);
-		verifyPackingLock(source, expectedPackingLockSha256(repoRoot, commit));
+		verifyLockMatchesRevision(repoRoot, commit, source);
 		symlinkSync(
 			realpathSync(join(repoRoot, "node_modules")),
 			join(source, "node_modules"),
@@ -404,7 +395,13 @@ export function registryEnv(extra = {}) {
 export function writeConsumerNpmrc(siteRoot) {
 	writeFileSync(
 		join(siteRoot, ".npmrc"),
-		`registry=${OFFICIAL_REGISTRY}\n`,
+		[
+			`registry=${OFFICIAL_REGISTRY}`,
+			// pnpm isolated symlinks into the store break Astro route entry resolution;
+			// hoisted layout matches npm and keeps theme page ids under node_modules/.
+			"node-linker=hoisted",
+			"",
+		].join("\n"),
 		"utf8",
 	);
 }
@@ -617,18 +614,27 @@ export function tarballHasProductPath(tarballPath, relPath) {
 export function recordPackedArtifact(repoRoot, tarballPath, commit) {
 	const rev = commit ?? gitExec(repoRoot, ["rev-parse", "HEAD"]);
 	const tree = gitExec(repoRoot, ["rev-parse", `${rev}^{tree}`]);
-	const paths = listTarballProductPaths(tarballPath);
-	const files = paths.map((path) => ({
-		path,
-		sha256: hashTarballProductMember(tarballPath, path),
-	}));
-	return {
-		tarballPath,
-		commit: rev,
-		tree,
-		sha256: tarballDigest(tarballPath),
-		inventory: { paths, files },
-	};
+	const extractDir = mkdtempSync(join(scratchTmp(), "suntory-tar-inspect-"));
+	try {
+		execFileSync("tar", ["-xzf", tarballPath, "-C", extractDir]);
+		const pkgRoot = join(extractDir, "package");
+		const paths = [];
+		walkFiles(pkgRoot, "", paths, { includeDirectories: false });
+		paths.sort();
+		const files = paths.map((path) => ({
+			path,
+			sha256: sha256(readFileSync(join(pkgRoot, path))),
+		}));
+		return {
+			tarballPath,
+			commit: rev,
+			tree,
+			sha256: tarballDigest(tarballPath),
+			inventory: { paths, files },
+		};
+	} finally {
+		cleanupDir(extractDir);
+	}
 }
 
 export function packAndRecordAtCommit(repoRoot, commit, destDir) {
@@ -914,61 +920,31 @@ export function assertUserPathsOutsidePackage(tarballPaths) {
 	}
 }
 
-const DEPENDENCY_GRAPH_CHUNK_BYTES = 16_384;
-
-function chunkUtf8Buffer(buffer, maxBytes) {
-	const chunks = [];
-	let offset = 0;
-	while (offset < buffer.length) {
-		let end = Math.min(offset + maxBytes, buffer.length);
-		while (end > offset && (buffer[end] & 0xc0) === 0x80) {
-			end -= 1;
-		}
-		chunks.push(buffer.subarray(offset, end));
-		offset = end;
+function countPackageNodes(node) {
+	if (!node || typeof node !== "object") {
+		return 0;
 	}
-	return chunks.length > 0 ? chunks : [Buffer.alloc(0)];
+	let count = typeof node.version === "string" ? 1 : 0;
+	if (node.dependencies && typeof node.dependencies === "object") {
+		for (const dep of Object.values(node.dependencies)) {
+			count += countPackageNodes(dep);
+		}
+	}
+	return count;
 }
 
 function countNpmLsPackages(parsed) {
-	if (!parsed || typeof parsed !== "object") {
-		return 0;
-	}
-	const walk = (node) => {
-		if (!node || typeof node !== "object") {
-			return 0;
-		}
-		let count = typeof node.version === "string" ? 1 : 0;
-		if (node.dependencies && typeof node.dependencies === "object") {
-			for (const dep of Object.values(node.dependencies)) {
-				count += walk(dep);
-			}
-		}
-		return count;
-	};
-	return walk(parsed);
+	return countPackageNodes(parsed);
 }
 
 function countPnpmListPackages(parsed) {
-	const walk = (node) => {
-		if (!node || typeof node !== "object") {
-			return 0;
-		}
-		let count = typeof node.version === "string" ? 1 : 0;
-		if (node.dependencies && typeof node.dependencies === "object") {
-			for (const dep of Object.values(node.dependencies)) {
-				count += walk(dep);
-			}
-		}
-		return count;
-	};
 	if (Array.isArray(parsed)) {
-		return parsed.reduce((sum, entry) => sum + walk(entry), 0);
+		return parsed.reduce((sum, entry) => sum + countPackageNodes(entry), 0);
 	}
-	return walk(parsed);
+	return countPackageNodes(parsed);
 }
 
-/** Emit package-manager version and full resolved dependency graph into test diagnostics. */
+/** Emit concise package-manager version and resolved dependency graph digest into test diagnostics. */
 export function recordConsumerDependencyEvidence(
 	siteRoot,
 	packageManager,
@@ -979,8 +955,6 @@ export function recordConsumerDependencyEvidence(
 		encoding: "utf8",
 		env: registryEnv(),
 	}).trim();
-	emit(`${packageManager} version=${pmVersion}`);
-
 	const listArgs =
 		packageManager === "npm"
 			? ["ls", "--all", "--json"]
@@ -992,7 +966,6 @@ export function recordConsumerDependencyEvidence(
 		maxBuffer: 128 * 1024 * 1024,
 	});
 	const stdout = result.stdout ?? "";
-	const stderr = (result.stderr ?? "").trim();
 	const payload = Buffer.from(stdout, "utf8");
 	const digest = createHash("sha256").update(payload).digest("hex");
 	let packageCount = 0;
@@ -1010,23 +983,13 @@ export function recordConsumerDependencyEvidence(
 		packageCount = -1;
 	}
 	emit(
-		`${packageManager} dependency-graph-exit=${result.status ?? "null"} stderr=${stderr ? JSON.stringify(stderr) : '""'}`,
+		`${packageManager}@${pmVersion} dependency-graph exit=${result.status ?? "null"} packages=${packageCount} bytes=${payload.length} sha256=${digest}`,
 	);
 	if (problems) {
 		emit(
 			`${packageManager} dependency-graph-problems=${JSON.stringify(problems)}`,
 		);
 	}
-	const chunks = chunkUtf8Buffer(payload, DEPENDENCY_GRAPH_CHUNK_BYTES);
-	const total = chunks.length;
-	for (let i = 0; i < total; i++) {
-		emit(
-			`${packageManager} dependency-graph-json-chunk=${i + 1}/${total} ${chunks[i].toString("utf8")}`,
-		);
-	}
-	emit(
-		`${packageManager} dependency-graph package-count=${packageCount} byte-length=${payload.length} sha256=${digest}`,
-	);
 }
 
 export function cleanupDir(dir) {

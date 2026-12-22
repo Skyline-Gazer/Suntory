@@ -18,8 +18,10 @@
     "new-post": "node scripts/new-post.js",
     "format": "biome format --write ./src ./scripts",
     "lint": "biome check --write ./src ./scripts",
+    "lint:ci": "biome ci ./src ./scripts",
     "lqips": "npx tsx scripts/generate-lqips.ts",
     "github-cards": "npx tsx scripts/generate-github-card-data.ts",
+    "test:e2e": "playwright test",
     "test:code-groups": "playwright test",
     "check:links": "node scripts/check-doc-links.mjs",
     "test:links": "node --test scripts/check-doc-links.test.mjs",
@@ -37,7 +39,16 @@
     "test:wp-l5-ml1": "node --test scripts/wp-l5-ml1-url-builder.test.mjs scripts/wp-l5-ml1-wiki-link.test.mjs && node --import tsx --test scripts/wp-l5-ml1-m7-collision.test.mjs scripts/wp-l5-ml1-m2a.test.mjs",
     "test:wp-l5-ml1-packed": "node --test scripts/wp-l5-ml1-built-artifact.test.mjs",
     "test:consumer-contract": "SUNTORY_R9_CONSUMER_E2E=1 node --test scripts/package-boundary.test.mjs --test-name-pattern=R9-",
-    "test:wp-l5-dep-compat": "node --test scripts/wp-l5-dep-compat.test.mjs"
+    "test:wp-l5-dep-compat": "node --test scripts/wp-l5-dep-compat.test.mjs",
+    "sync:safe-path": "node scripts/sync-safe-path.mjs",
+    "test:safe-path-distribution": "node --test scripts/safe-path-distribution.test.mjs",
+    "test:starter-distribution": "node --test scripts/starter-distribution.test.mjs",
+    "test:consumer-pnpm-linker": "node --test scripts/consumer-pnpm-linker.test.mjs",
+    "test:theme-consumer-entrypoints": "node --import tsx --test scripts/theme-consumer-entrypoints.test.mjs",
+    "test:release-readiness": "node --test scripts/release-readiness.test.mjs",
+    "test:release-compatibility-matrix": "node --test scripts/release-compatibility-matrix.test.mjs",
+    "test:content-diagnostics": "node --test scripts/content-diagnostics.test.mjs",
+    "check:release-readiness": "node scripts/release-readiness.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
