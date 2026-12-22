@@ -2,9 +2,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-	FORBIDDEN_PUBLISH_PREFIXES,
 	assertNoForbiddenPublishPaths,
 	defaultRepoRoot,
+	FORBIDDEN_PUBLISH_PREFIXES,
 } from "./check-package-boundary.mjs";
 import { buildReleaseReadinessEvidence } from "./release-readiness.mjs";
 

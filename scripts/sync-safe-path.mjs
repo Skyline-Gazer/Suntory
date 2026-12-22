@@ -1,7 +1,7 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto";
 // Copy canonical safe-path into starter distribution (Issue #8 Option A).
 import { copyFileSync, readFileSync } from "node:fs";
-import { createHash } from "node:crypto";
 import { join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
@@ -13,4 +13,6 @@ for (const target of targets) {
 	copyFileSync(canonical, target);
 }
 const digest = createHash("sha256").update(source).digest("hex");
-console.log(`SYNC_OK:safe-path canonical_sha256=${digest} targets=${targets.length}`);
+console.log(
+	`SYNC_OK:safe-path canonical_sha256=${digest} targets=${targets.length}`,
+);

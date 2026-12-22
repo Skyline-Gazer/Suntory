@@ -1,7 +1,7 @@
 #!/usr/bin/env node
+import { execFileSync, spawnSync } from "node:child_process";
 // Issue #8 — consolidated release-readiness evidence (Option A distribution boundaries).
 import { createHash } from "node:crypto";
-import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -83,10 +83,14 @@ function runAssetProvenance(repoRoot) {
 }
 
 function runStarterAssets(repoRoot) {
-	const result = spawnSync("node", ["scripts/check-starter-asset-provenance.mjs"], {
-		cwd: repoRoot,
-		encoding: "utf8",
-	});
+	const result = spawnSync(
+		"node",
+		["scripts/check-starter-asset-provenance.mjs"],
+		{
+			cwd: repoRoot,
+			encoding: "utf8",
+		},
+	);
 	return result.status === 0 ? "pass" : "fail";
 }
 
@@ -119,7 +123,10 @@ export async function buildReleaseReadinessEvidence(repoRoot, options = {}) {
 
 	checks.assetProvenance = runAssetProvenance(repoRoot);
 	checks.starterAssetProvenance = runStarterAssets(repoRoot);
-	if (checks.assetProvenance !== "pass" || checks.starterAssetProvenance !== "pass") {
+	if (
+		checks.assetProvenance !== "pass" ||
+		checks.starterAssetProvenance !== "pass"
+	) {
 		throw new Error("asset provenance check failed");
 	}
 
@@ -147,7 +154,10 @@ export async function buildReleaseReadinessEvidence(repoRoot, options = {}) {
 		schema: "suntory-release-readiness/v1",
 		candidate: identity,
 		checks,
-		starter: { inventoryDigest: starter.digest, fileCount: starter.inventory.length },
+		starter: {
+			inventoryDigest: starter.digest,
+			fileCount: starter.inventory.length,
+		},
 		themePackage,
 		limitations: {
 			p07: "OPEN_LIMITATION",
@@ -157,8 +167,7 @@ export async function buildReleaseReadinessEvidence(repoRoot, options = {}) {
 		distribution: {
 			model: "option-a-filtered-artifacts",
 			sourceBranches: ["dev", "main"],
-			note:
-				"Git history and GitHub-generated source archives remain engineering source distributions; npm tarball and starter/ are curated consumer artifacts.",
+			note: "Git history and GitHub-generated source archives remain engineering source distributions; npm tarball and starter/ are curated consumer artifacts.",
 		},
 	};
 }

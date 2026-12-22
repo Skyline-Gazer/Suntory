@@ -3,17 +3,18 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { defaultRepoRoot } from "./check-package-boundary.mjs";
 import {
-	STARTER_DISTRIBUTION_INVENTORY,
-	auditStarterDistribution,
 	assertStarterForbiddenAbsent,
+	auditStarterDistribution,
+	STARTER_DISTRIBUTION_INVENTORY,
 } from "./check-starter-distribution.mjs";
 
 const repoRoot = defaultRepoRoot();
 
 test("starter tree matches the closed allowlist inventory", () => {
-	assert.deepEqual(auditStarterDistribution(repoRoot).inventory, [
-		...STARTER_DISTRIBUTION_INVENTORY,
-	].sort());
+	assert.deepEqual(
+		auditStarterDistribution(repoRoot).inventory,
+		[...STARTER_DISTRIBUTION_INVENTORY].sort(),
+	);
 });
 
 test("negative: governance paths are rejected from starter inventory audit", () => {

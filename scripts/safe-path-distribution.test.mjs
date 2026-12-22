@@ -19,14 +19,15 @@ test("canonical safe-path is byte-identical in starter distribution", () => {
 });
 
 test("canonical exports resolveCoverPath with the same containment rules", async () => {
-	const { resolveCoverPath } = await import(
-		pathToFileURL(canonicalPath).href
-	);
+	const { resolveCoverPath } = await import(pathToFileURL(canonicalPath).href);
 	const starter = await import(pathToFileURL(starterPath).href);
 	assert.equal(typeof resolveCoverPath, "function");
 	assert.equal(typeof starter.resolveCoverPath, "function");
 	for (const id of ["../x", "", "a/b"]) {
 		assert.equal(resolveCoverPath("public/vndb-covers", id, repoRoot), null);
-		assert.equal(starter.resolveCoverPath("public/vndb-covers", id, repoRoot), null);
+		assert.equal(
+			starter.resolveCoverPath("public/vndb-covers", id, repoRoot),
+			null,
+		);
 	}
 });

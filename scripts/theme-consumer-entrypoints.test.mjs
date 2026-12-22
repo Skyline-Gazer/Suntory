@@ -44,11 +44,16 @@ test("leading-slash strip would wrongly nest absolute store paths under consumer
 });
 
 test("themePageEntryUrl rejects traversal but allows rest-param segments", () => {
-	assert.throws(() => themePageEntryUrl(moduleUrl, "../secret.astro"), /invalid/);
+	assert.throws(
+		() => themePageEntryUrl(moduleUrl, "../secret.astro"),
+		/invalid/,
+	);
 	assert.throws(
 		() => themePageEntryUrl(moduleUrl, "posts/../../secret.astro"),
 		/invalid/,
 	);
-	const resolved = fileURLToPath(themePageEntryUrl(moduleUrl, "[...page].astro"));
+	const resolved = fileURLToPath(
+		themePageEntryUrl(moduleUrl, "[...page].astro"),
+	);
 	assert.match(resolved, /\[\.\.\.page\]\.astro$/);
 });

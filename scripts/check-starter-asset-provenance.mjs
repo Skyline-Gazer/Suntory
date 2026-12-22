@@ -15,7 +15,8 @@ const allowedDigests = new Map();
 for (const line of allowedText.split(/\r?\n/)) {
 	const match =
 		/^\| `starter\/([^`]+)` \| `([a-f0-9]{64})` \| ([\w.-]+) \|/.exec(line);
-	if (match) allowedDigests.set(match[1], { digest: match[2], status: match[3] });
+	if (match)
+		allowedDigests.set(match[1], { digest: match[2], status: match[3] });
 }
 
 const errors = [];
@@ -50,7 +51,9 @@ function walk(dir) {
 			errors.push(`starter asset without provenance: starter/${rel}`);
 			continue;
 		}
-		const digest = createHash("sha256").update(readFileSync(full)).digest("hex");
+		const digest = createHash("sha256")
+			.update(readFileSync(full))
+			.digest("hex");
 		if (digest !== record.digest) {
 			errors.push(`starter provenance digest mismatch: starter/${rel}`);
 		}

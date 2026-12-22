@@ -59,7 +59,9 @@ export function listStarterFiles(starterRoot) {
 
 export function assertStarterForbiddenAbsent(paths) {
 	for (const path of paths) {
-		const base = path.includes("/") ? path.slice(path.lastIndexOf("/") + 1) : path;
+		const base = path.includes("/")
+			? path.slice(path.lastIndexOf("/") + 1)
+			: path;
 		if (STARTER_FORBIDDEN_NAMES.has(base)) {
 			throw new Error(`forbidden starter path: ${path}`);
 		}
@@ -72,7 +74,9 @@ export function assertStarterForbiddenAbsent(paths) {
 }
 
 export function inventoryDigest(paths) {
-	return createHash("sha256").update(JSON.stringify([...paths].sort())).digest("hex");
+	return createHash("sha256")
+		.update(JSON.stringify([...paths].sort()))
+		.digest("hex");
 }
 
 export function auditStarterDistribution(repoRoot) {
@@ -90,7 +94,9 @@ export function auditStarterDistribution(repoRoot) {
 			`starter inventory mismatch: missing=${missing.join(", ") || "none"} extra=${extra.join(", ") || "none"}`,
 		);
 	}
-	const manifest = JSON.parse(readFileSync(join(starterRoot, "package.json"), "utf8"));
+	const manifest = JSON.parse(
+		readFileSync(join(starterRoot, "package.json"), "utf8"),
+	);
 	assertNoInstallScripts(manifest);
 	if (manifest.private !== true) {
 		throw new Error("starter package.json must remain private");

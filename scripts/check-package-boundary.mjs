@@ -48,7 +48,8 @@ export function assertNoForbiddenPublishPaths(filePaths) {
 		const normalized = filePath.replace(/\\/g, "/");
 		for (const prefix of FORBIDDEN_PUBLISH_PREFIXES) {
 			if (prefix.endsWith(".md") || prefix.endsWith(".yaml")) {
-				if (normalized === prefix) violations.push(`forbidden publish path: ${normalized}`);
+				if (normalized === prefix)
+					violations.push(`forbidden publish path: ${normalized}`);
 				continue;
 			}
 			if (
