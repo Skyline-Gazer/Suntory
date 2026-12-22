@@ -6,6 +6,7 @@ import { assertNoInstallScripts } from "./check-package-boundary.mjs";
 
 /** Closed inventory of files in the curated starter distribution (relative to starter/). */
 export const STARTER_DISTRIBUTION_INVENTORY = [
+	".npmrc",
 	"README.md",
 	"astro.config.mjs",
 	"content/pages/about.md",
@@ -95,6 +96,7 @@ export function auditStarterDistribution(repoRoot) {
 		throw new Error("starter package.json must remain private");
 	}
 	for (const required of [
+		".npmrc",
 		"README.md",
 		"package.json",
 		"astro.config.mjs",

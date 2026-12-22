@@ -25,6 +25,10 @@ npm run new-post -- my-first-post
 
 ## pnpm
 
+Keep `node-linker=hoisted` in `.npmrc` (the starter template ships this). pnpm’s
+default isolated linker symlinks the theme through the global store in a way that
+breaks Astro’s compile metadata for injected theme routes.
+
 ```sh
 pnpm add suntory-theme@6.17.0
 pnpm run build

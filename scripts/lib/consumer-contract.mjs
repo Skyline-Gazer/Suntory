@@ -404,7 +404,13 @@ export function registryEnv(extra = {}) {
 export function writeConsumerNpmrc(siteRoot) {
 	writeFileSync(
 		join(siteRoot, ".npmrc"),
-		`registry=${OFFICIAL_REGISTRY}\n`,
+		[
+			`registry=${OFFICIAL_REGISTRY}`,
+			// pnpm isolated symlinks into the store break Astro route entry resolution;
+			// hoisted layout matches npm and keeps theme page ids under node_modules/.
+			"node-linker=hoisted",
+			"",
+		].join("\n"),
 		"utf8",
 	);
 }

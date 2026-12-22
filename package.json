@@ -41,6 +41,8 @@
     "sync:safe-path": "node scripts/sync-safe-path.mjs",
     "test:safe-path-distribution": "node --test scripts/safe-path-distribution.test.mjs",
     "test:starter-distribution": "node --test scripts/starter-distribution.test.mjs",
+    "test:consumer-pnpm-linker": "node --test scripts/consumer-pnpm-linker.test.mjs",
+    "test:theme-consumer-entrypoints": "node --import tsx --test scripts/theme-consumer-entrypoints.test.mjs",
     "test:release-readiness": "node --test scripts/release-readiness.test.mjs",
     "check:release-readiness": "node scripts/release-readiness.mjs"
   },
