@@ -79,11 +79,15 @@ test("#21 release compatibility matrix is internally consistent", () => {
 
 test("#21 negative: deliberately mismatched engines.node fails the consistency gate", () => {
 	const base = loadRepoInputs();
+	const currentMajor = Number.parseInt(base.nodeMajor, 10);
 	assert.throws(
 		() =>
 			assertCompatibilityMatrixConsistency({
 				...base,
-				theme: { ...base.theme, engines: { node: ">=22.0.0" } },
+				theme: {
+					...base.theme,
+					engines: { node: `>=${currentMajor - 2}.0.0` },
+				},
 			}),
 		/theme engines\.node must match/,
 	);
@@ -91,7 +95,10 @@ test("#21 negative: deliberately mismatched engines.node fails the consistency g
 		() =>
 			assertCompatibilityMatrixConsistency({
 				...base,
-				starter: { ...base.starter, engines: { node: ">=26.0.0" } },
+				starter: {
+					...base.starter,
+					engines: { node: `>=${currentMajor + 2}.0.0` },
+				},
 			}),
 		/starter engines\.node must match/,
 	);

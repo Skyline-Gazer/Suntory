@@ -50,6 +50,11 @@ const selectedPackageManagers = (
 	.split(",")
 	.map((pm) => pm.trim())
 	.filter(Boolean);
+assert.ok(
+	selectedPackageManagers.length > 0 &&
+		selectedPackageManagers.every((pm) => pm === "npm" || pm === "pnpm"),
+	`SUNTORY_DEP_COMPAT_PACKAGE_MANAGERS must list npm and/or pnpm; got ${JSON.stringify(process.env.SUNTORY_DEP_COMPAT_PACKAGE_MANAGERS)}`,
+);
 
 function baselineManifest() {
 	const raw = execFileSync("git", ["show", `${DEP_COMPAT_BASE}:package.json`], {
@@ -75,16 +80,41 @@ function assertReleaseWorkflowP15Integrity(releaseYamlText) {
 
 	const depJob = doc?.jobs?.["dep-compat"];
 	assert.ok(depJob, "release.yml missing dep-compat job");
+	assert.notEqual(
+		depJob["continue-on-error"],
+		true,
+		"dep-compat job must not set continue-on-error",
+	);
+	const depMatrix = depJob.strategy?.matrix?.package_manager ?? [];
+	assert.ok(
+		depMatrix.includes("npm") && depMatrix.includes("pnpm"),
+		"dep-compat matrix must include both npm and pnpm",
+	);
 	const depStep = (depJob.steps ?? []).find(
 		(step) =>
 			typeof step.run === "string" &&
 			step.run.includes("pnpm test:wp-l5-dep-compat"),
 	);
 	assert.ok(depStep, "dep-compat job must invoke pnpm test:wp-l5-dep-compat");
+	assert.notEqual(
+		depStep["continue-on-error"],
+		true,
+		"dep-compat step must not set continue-on-error",
+	);
+	assert.equal(
+		depStep.if,
+		undefined,
+		"dep-compat step must not be conditionally skipped",
+	);
 	assert.equal(
 		String(depStep.env?.SUNTORY_DEP_COMPAT_E2E),
 		"1",
 		"dep-compat step must set SUNTORY_DEP_COMPAT_E2E=1",
+	);
+	assert.match(
+		String(depStep.env?.SUNTORY_DEP_COMPAT_PACKAGE_MANAGERS ?? ""),
+		/matrix\.package_manager/,
+		"dep-compat step must forward matrix.package_manager",
 	);
 	assert.match(
 		String(depStep.env?.TMPDIR ?? ""),
@@ -94,16 +124,41 @@ function assertReleaseWorkflowP15Integrity(releaseYamlText) {
 
 	const r9Job = doc?.jobs?.["r9-consumer"];
 	assert.ok(r9Job, "release.yml missing r9-consumer job");
+	assert.notEqual(
+		r9Job["continue-on-error"],
+		true,
+		"r9-consumer job must not set continue-on-error",
+	);
+	const r9Matrix = r9Job.strategy?.matrix?.package_manager ?? [];
+	assert.ok(
+		r9Matrix.includes("npm") && r9Matrix.includes("pnpm"),
+		"r9-consumer matrix must include both npm and pnpm",
+	);
 	const r9Step = (r9Job.steps ?? []).find(
 		(step) =>
 			typeof step.run === "string" &&
 			step.run.includes("pnpm test:package-boundary"),
 	);
 	assert.ok(r9Step, "r9-consumer job must invoke pnpm test:package-boundary");
+	assert.notEqual(
+		r9Step["continue-on-error"],
+		true,
+		"r9-consumer step must not set continue-on-error",
+	);
+	assert.equal(
+		r9Step.if,
+		undefined,
+		"r9-consumer step must not be conditionally skipped",
+	);
 	assert.equal(
 		String(r9Step.env?.SUNTORY_R9_CONSUMER_E2E),
 		"1",
 		"r9-consumer step must set SUNTORY_R9_CONSUMER_E2E=1",
+	);
+	assert.match(
+		String(r9Step.env?.SUNTORY_R9_PACKAGE_MANAGERS ?? ""),
+		/matrix\.package_manager/,
+		"r9-consumer step must forward matrix.package_manager",
 	);
 	assert.match(
 		String(r9Step.env?.TMPDIR ?? ""),
@@ -111,8 +166,21 @@ function assertReleaseWorkflowP15Integrity(releaseYamlText) {
 		"r9-consumer step must bind TMPDIR to runner.temp",
 	);
 
+	const boundariesJob = doc?.jobs?.["release-boundaries"];
+	assert.ok(boundariesJob, "release.yml missing release-boundaries job");
+	assert.notEqual(
+		boundariesJob["continue-on-error"],
+		true,
+		"release-boundaries job must not set continue-on-error",
+	);
+
 	const gate = doc?.jobs?.["release-qualification-gate"];
 	assert.ok(gate, "release.yml missing release-qualification-gate job");
+	assert.notEqual(
+		gate["continue-on-error"],
+		true,
+		"gate job must not set continue-on-error",
+	);
 	assert.equal(
 		gate.if,
 		"always()",
@@ -126,11 +194,24 @@ function assertReleaseWorkflowP15Integrity(releaseYamlText) {
 		);
 	}
 	const gateStep = (gate.steps ?? []).find(
-		(step) => typeof step.run === "string" && step.run.includes('!= "success"'),
+		(step) =>
+			typeof step.run === "string" &&
+			step.run.includes('!= "success"') &&
+			step.run.includes("exit 1"),
 	);
 	assert.ok(
 		gateStep,
-		"release-qualification-gate must explicitly verify all upstream results equal success",
+		"release-qualification-gate must explicitly verify all upstream results equal success and exit 1 otherwise",
+	);
+	assert.notEqual(
+		gateStep["continue-on-error"],
+		true,
+		"gate step must not set continue-on-error",
+	);
+	assert.equal(
+		gateStep.if,
+		undefined,
+		"gate step must not be conditionally skipped",
 	);
 	for (const expr of [
 		"needs.release-boundaries.result",
@@ -201,19 +282,32 @@ test("normal compatible dependency upgrade passes without modifying tests or CI"
 test("P-13: packed manifest audit rejects unsatisfied peer set (NC-1)", () => {
 	const manifest = readPackageManifest(repoRoot);
 	const lockResolved = readImporterResolvedVersions(repoRoot);
-	const incompatible = {
+	// Fixed incompatible fixture (independent of live repo versions so upgrades never break NC-1)
+	const incompatibleFixture = {
 		...manifest,
 		dependencies: {
 			...manifest.dependencies,
 			"@astrojs/mdx": "8.2.0",
+			"@astrojs/markdown-satteri": "0.4.10",
+		},
+		peerDependencies: {
+			...manifest.peerDependencies,
+			astro: "7.4.14",
 		},
 	};
 	assert.throws(
-		() => auditPackedManifestCompatibility(incompatible, null),
+		() => auditPackedManifestCompatibility(incompatibleFixture, null),
 		/requires astro|requires @astrojs\/markdown-satteri/,
 	);
+	const driftedManifest = {
+		...manifest,
+		dependencies: {
+			...manifest.dependencies,
+			"@astrojs/mdx": "99.0.0",
+		},
+	};
 	assert.throws(
-		() => auditPackedManifestCompatibility(incompatible, lockResolved),
+		() => auditPackedManifestCompatibility(driftedManifest, lockResolved),
 		/does not match pnpm-lock\.yaml/,
 	);
 });

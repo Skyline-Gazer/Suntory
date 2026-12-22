@@ -67,7 +67,7 @@ await esbuild.build({
 	bundle: true,
 	format: "esm",
 	platform: "node",
-	target: "node24",
+	target: nodeTarget,
 	logLevel: "silent",
 	packages: "external",
 	plugins: [

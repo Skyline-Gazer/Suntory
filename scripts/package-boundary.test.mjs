@@ -215,6 +215,11 @@ const selectedPackageManagers = (
 	.split(",")
 	.map((pm) => pm.trim())
 	.filter(Boolean);
+assert.ok(
+	selectedPackageManagers.length > 0 &&
+		selectedPackageManagers.every((pm) => pm === "npm" || pm === "pnpm"),
+	`SUNTORY_R9_PACKAGE_MANAGERS must list npm and/or pnpm; got ${JSON.stringify(process.env.SUNTORY_R9_PACKAGE_MANAGERS)}`,
+);
 
 let sharedArtifacts = null;
 function getSharedPackedArtifacts() {

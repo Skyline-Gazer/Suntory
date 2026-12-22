@@ -90,17 +90,21 @@ export function runConsumerBuildWithRetry(
 ) {
 	let lastError;
 	for (let attempt = 1; attempt <= attempts; attempt += 1) {
-		try {
-			runConsumerBuild(siteRoot, baseUrl, packageManager);
-			return;
-		} catch (error) {
-			lastError = error;
-			const text = String(error);
-			const retryable =
-				text.includes("CannotFetchFontFile") || text.includes("fetch failed");
-			if (!retryable || attempt === attempts) {
-				throw error;
-			}
+		const record = runConsumerBuild(siteRoot, baseUrl, packageManager);
+		if (!record.blocked && !record.error && record.status === 0) {
+			return record;
+		}
+		const text = `${record.error ?? ""}\n${record.stdout ?? ""}\n${record.stderr ?? ""}`;
+		lastError = new Error(
+			record.blocked
+				? "BLOCKED_CAPACITY"
+				: `consumer build failed (status=${record.status}): ${text.trim()}`,
+		);
+		const retryable =
+			!record.blocked &&
+			(text.includes("CannotFetchFontFile") || text.includes("fetch failed"));
+		if (!retryable || attempt === attempts) {
+			throw lastError;
 		}
 	}
 	throw lastError;

@@ -235,22 +235,19 @@ export function assertFamilyAManifestPins(manifest, lockResolved = null) {
 		);
 	}
 	if (lockResolved) {
-		if (lockResolved["@astrojs/mdx"] && lockResolved["@astrojs/mdx"] !== mdx) {
+		if (lockResolved["@astrojs/mdx"] !== mdx) {
 			throw new Error(
-				`@astrojs/mdx pin (${mdx}) does not match pnpm-lock.yaml (${lockResolved["@astrojs/mdx"]})`,
+				`@astrojs/mdx pin (${mdx}) does not match pnpm-lock.yaml (${lockResolved["@astrojs/mdx"] ?? "missing"})`,
 			);
 		}
-		if (
-			lockResolved["@astrojs/markdown-satteri"] &&
-			lockResolved["@astrojs/markdown-satteri"] !== satteri
-		) {
+		if (lockResolved["@astrojs/markdown-satteri"] !== satteri) {
 			throw new Error(
-				`@astrojs/markdown-satteri pin (${satteri}) does not match pnpm-lock.yaml (${lockResolved["@astrojs/markdown-satteri"]})`,
+				`@astrojs/markdown-satteri pin (${satteri}) does not match pnpm-lock.yaml (${lockResolved["@astrojs/markdown-satteri"] ?? "missing"})`,
 			);
 		}
-		if (lockResolved.astro && lockResolved.astro !== astroPeer) {
+		if (lockResolved.astro !== astroPeer) {
 			throw new Error(
-				`peerDependencies.astro (${astroPeer}) does not match pnpm-lock.yaml (${lockResolved.astro})`,
+				`peerDependencies.astro (${astroPeer}) does not match pnpm-lock.yaml (${lockResolved.astro ?? "missing"})`,
 			);
 		}
 	}
