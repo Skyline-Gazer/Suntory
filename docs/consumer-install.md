@@ -74,6 +74,12 @@ Optional peers on the theme (`sharp`, and the same `@astrojs/check` /
 `typescript` ranges) remain optional for install size; the starter includes check
 tooling for release qualification (#21).
 
+### Astro upgrade policy
+
+- **Patch/minor upgrades**: Upgrade `suntory-theme`, `astro`, and `@astrojs/svelte` together according to the matrix above (or run `npx @astrojs/upgrade` only when a matching `suntory-theme` release declares compatibility with the target Astro version). Do not bypass peer checks with `legacy-peer-deps=true` or resolver overrides.
+- **Major Astro bumps**: Major Astro upgrades ship as a coordinated `suntory-theme` major release with migration notes in the changelog.
+- **User-visible Astro 7 contract notes**: Content schemas use strict validation (unknown frontmatter keys and duplicate slugs fail the build); missing `content/` directories fail closed (`CONTENT_ROOT_MISSING`), whereas an existing site whose posts are all `draft: true` remains a valid build (`exit 0`, emitting index and `404.html`). Routes preserve `trailingSlash: "always"`.
+
 ## Source distribution vs consumer artifacts
 
 Cloning this repository or downloading GitHub **source archives** exposes the

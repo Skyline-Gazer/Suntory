@@ -1,6 +1,6 @@
 // Issue #8 / #21 — release-time engines, peers, starter check path, documented matrix parity.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
@@ -8,69 +8,93 @@ const repoRoot = join(import.meta.dirname, "..");
 const readJson = (rel) => JSON.parse(readFileSync(join(repoRoot, rel), "utf8"));
 const readText = (rel) => readFileSync(join(repoRoot, rel), "utf8");
 
-function loadMatrix() {
-	const theme = JSON.parse(
-		readFileSync(join(repoRoot, "package.json"), "utf8"),
-	);
-	const starter = JSON.parse(
-		readFileSync(join(repoRoot, "starter/package.json"), "utf8"),
-	);
-	const nodeMajor = readFileSync(
-		join(repoRoot, ".node-version"),
-		"utf8",
-	).trim();
+export function assertCompatibilityMatrixConsistency({
+	theme,
+	starter,
+	nodeMajor,
+	consumerInstallDoc,
+	schemaContent,
+}) {
+	const nodeFloor = `>=${nodeMajor}.0.0`;
 	const peers = theme.peerDependencies ?? {};
+	assert.equal(
+		theme.engines?.node,
+		nodeFloor,
+		"theme engines.node must match .node-version floor",
+	);
+	assert.equal(
+		starter.engines?.node,
+		nodeFloor,
+		"starter engines.node must match .node-version floor",
+	);
+	assert.equal(starter.scripts?.check, "astro check");
+	assert.equal(starter.dependencies?.astro, peers.astro);
+	assert.equal(
+		starter.dependencies?.["@astrojs/svelte"],
+		peers["@astrojs/svelte"],
+	);
+	assert.equal(starter.dependencies?.svelte, peers.svelte);
+	assert.equal(starter.dependencies?.["suntory-theme"], theme.version);
+	assert.equal(
+		starter.devDependencies?.["@astrojs/check"],
+		peers["@astrojs/check"],
+	);
+	assert.equal(starter.devDependencies?.typescript, peers.typescript);
+	assert.ok(
+		typeof schemaContent === "string" && schemaContent.includes("$schema"),
+		"suntory-config schema must ship in dist/",
+	);
+	for (const token of [
+		nodeFloor,
+		theme.version,
+		peers.astro,
+		peers["@astrojs/svelte"],
+		"Compatibility and upgrade matrix",
+		"Astro upgrade policy",
+		"npm run check",
+	]) {
+		assert.match(
+			consumerInstallDoc,
+			new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+		);
+	}
+}
+
+function loadRepoInputs() {
+	const schemaPath = join(repoRoot, "dist/schemas/suntory-config.schema.json");
 	return {
-		nodeFloor: `>=${nodeMajor}.0.0`,
-		themeVersion: theme.version,
-		astro: peers.astro,
-		astroSvelte: peers["@astrojs/svelte"],
-		svelte: peers.svelte,
-		checkPeer: peers["@astrojs/check"],
-		typescriptPeer: peers.typescript,
-		starterAstro: starter.dependencies?.astro,
-		starterSvelteIntegration: starter.dependencies?.["@astrojs/svelte"],
-		starterSvelte: starter.dependencies?.svelte,
-		starterTheme: starter.dependencies?.["suntory-theme"],
-		starterCheckDev: starter.devDependencies?.["@astrojs/check"],
-		starterTypescriptDev: starter.devDependencies?.typescript,
-		schemaPath: "dist/schemas/suntory-config.schema.json",
+		theme: readJson("package.json"),
+		starter: readJson("starter/package.json"),
+		nodeMajor: readText(".node-version").trim(),
+		consumerInstallDoc: readText("docs/consumer-install.md"),
+		schemaContent: existsSync(schemaPath)
+			? readFileSync(schemaPath, "utf8")
+			: "",
 	};
 }
 
 test("#21 release compatibility matrix is internally consistent", () => {
-	const theme = readJson("package.json");
-	const starter = readJson("starter/package.json");
-	const matrix = loadMatrix();
-
-	assert.equal(theme.engines?.node, matrix.nodeFloor);
-	assert.equal(starter.engines?.node, matrix.nodeFloor);
-	assert.equal(starter.scripts?.check, "astro check");
-	assert.equal(starter.dependencies?.astro, matrix.astro);
-	assert.equal(starter.dependencies?.["@astrojs/svelte"], matrix.astroSvelte);
-	assert.equal(starter.dependencies?.svelte, matrix.svelte);
-	assert.equal(starter.dependencies?.["suntory-theme"], matrix.themeVersion);
-	assert.equal(matrix.starterCheckDev, matrix.checkPeer);
-	assert.equal(matrix.starterTypescriptDev, matrix.typescriptPeer);
-	assert.ok(
-		readFileSync(join(repoRoot, matrix.schemaPath), "utf8").includes("$schema"),
-		"suntory-config schema must ship in dist/",
-	);
+	assertCompatibilityMatrixConsistency(loadRepoInputs());
 });
 
-test("consumer-install documents the versioned matrix and Node floor", () => {
-	const matrix = loadMatrix();
-	const doc = readText("docs/consumer-install.md");
-	for (const token of [
-		matrix.nodeFloor,
-		matrix.themeVersion,
-		matrix.astro,
-		matrix.astroSvelte,
-		"Compatibility and upgrade matrix",
-		"npm run check",
-	]) {
-		assert.match(doc, new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-	}
+test("#21 negative: deliberately mismatched engines.node fails the consistency gate", () => {
+	const base = loadRepoInputs();
+	assert.throws(
+		() =>
+			assertCompatibilityMatrixConsistency({
+				...base,
+				theme: { ...base.theme, engines: { node: ">=22.0.0" } },
+			}),
+		/theme engines\.node must match/,
+	);
+	assert.throws(
+		() =>
+			assertCompatibilityMatrixConsistency({
+				...base,
+				starter: { ...base.starter, engines: { node: ">=26.0.0" } },
+			}),
+		/starter engines\.node must match/,
+	);
 });
 
 test("release-readiness documents #6 historical source-distribution limitation", () => {

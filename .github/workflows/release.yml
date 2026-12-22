@@ -29,6 +29,7 @@ jobs:
           pnpm test:consumer-pnpm-linker
           pnpm test:theme-consumer-entrypoints
           pnpm test:release-compatibility-matrix
+          pnpm test:content-diagnostics
           pnpm test:release-readiness
           pnpm check:release-readiness
       - name: Asset provenance (theme & starter)
