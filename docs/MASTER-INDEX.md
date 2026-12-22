@@ -1256,3 +1256,13 @@ implied.
 - [pre-alpha-closeout-2026-12-21/pilot-result.json](audit/pre-alpha-closeout-2026-12-21/pilot-result.json)
 - [pre-alpha-closeout-2026-12-21/continuity-handoff.md](audit/pre-alpha-closeout-2026-12-21/continuity-handoff.md)
 - [pre-alpha-closeout-2026-12-21/raw/github-run-50808202758.json](audit/pre-alpha-closeout-2026-12-21/raw/github-run-50808202758.json)
+
+## Issue #8 · Release readiness · Option A · 2026-12-22
+
+Candidate `39ced4b3af1af27aa109247f7dc4dfaa123d383a`, tree `6e04a27f1f4b6a80f1970699d6d728fd6313a737`, remains **FAIL / HOLD**. The hosted qualification run `50958690645` ended as `cancelled` before R9/P-15 and dependent predicates completed. Independent Reviewer and Euclid both returned FAIL. P-07 remains `OPEN_LIMITATION`, `GATE-L5-DEP-COMPAT` remains open, and Issue #6 historical source exposure remains explicit. Public Early Alpha admission is blocked. No merge, publication, release, deployment or lifecycle transition occurred.
+
+- [docs/audit/release-readiness-issue8-2026-12-22/README.md](audit/release-readiness-issue8-2026-12-22/README.md)
+- [docs/audit/release-readiness-issue8-2026-12-22/continuity.md](audit/release-readiness-issue8-2026-12-22/continuity.md)
+- [docs/audit/release-readiness-issue8-2026-12-22/independent-review.md](audit/release-readiness-issue8-2026-12-22/independent-review.md)
+- [docs/audit/release-readiness-issue8-2026-12-22/euclid-gate-verdict.md](audit/release-readiness-issue8-2026-12-22/euclid-gate-verdict.md)
+- [docs/audit/release-readiness-issue8-2026-12-22/SHA256SUMS](audit/release-readiness-issue8-2026-12-22/SHA256SUMS)

@@ -37,6 +37,26 @@ Read the [closeout and readiness report](README.md). Formal lifecycle
 advancement, `main`, release, publication, deployment and Stage-2 unlock remain
 LOCKED.
 
+## Issue #8 release readiness checkpoint (2026-12-22)
+
+The Option A release candidate `39ced4b3af1af27aa109247f7dc4dfaa123d383a`
+(tree `6e04a27f1f4b6a80f1970699d6d728fd6313a737`) remains **FAIL / HOLD**.
+The artifact boundaries, safe-path parity, compatibility matrix and provenance
+checks are implemented, but the exact-candidate hosted qualification run ended
+as `cancelled` before R9/P-15, DEP-COMPAT, subpath and late compatibility
+predicates completed. Independent QA returned FAIL and Euclid, the sole Gate
+Owner, returned FAIL.
+
+P-07 remains `OPEN_LIMITATION`, `GATE-L5-DEP-COMPAT` remains open, and Issue #6
+historical source exposure remains an explicit limitation. Public Early Alpha
+admission is blocked. Private product validation may continue. A fresh immutable
+candidate with a complete hosted qualification run is required before another
+release-readiness verdict. Merge, publication, release, deployment and lifecycle
+transition remain LOCKED.
+
+See the [release readiness record](audit/release-readiness-issue8-2026-12-22/README.md)
+and [continuity checkpoint](audit/release-readiness-issue8-2026-12-22/continuity.md).
+
 ## REA gates (current)
 
 | WP | Gate | Status | Index id |
