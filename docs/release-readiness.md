@@ -8,6 +8,20 @@ This document records how Suntory separates **engineering source** from **curate
 - **Consumer artifacts:** the npm theme tarball (`suntory-theme` via `npm pack`) and the copied `starter/` site template. Allowlists are enforced on **actual artifact inventories**, not on git history.
 - **Not consumer artifacts:** public git history and GitHub-generated source archives remain source distributions. Filtering consumer tarballs does **not** make engineering-only files private.
 
+### Issue #6 — historical source exposure (explicit, not filtered)
+
+Option A only curates **forward** consumer artifacts (`npm pack` inventory and the
+closed `starter/` tree). It does **not** rewrite, redact, or license-filter
+**public git history** or GitHub-generated **source archives**. Engineering
+commits may still contain demonstration assets or paths that are not approved
+for redistribution; `node scripts/check-asset-provenance.mjs` governs what ships
+in the **theme tarball**, not what ever appeared in repository history.
+
+Release qualification therefore records **current-tree** provenance passes on
+packed artifacts while **preserving** any documented #6 historical licensing
+limitation for Owner acceptance on npm publication. Consumer docs repeat this
+boundary in `docs/consumer-install.md` § “Source distribution vs consumer artifacts”.
+
 ## Machine verification
 
 | Command | Purpose |
@@ -15,6 +29,7 @@ This document records how Suntory separates **engineering source** from **curate
 | `node scripts/sync-safe-path.mjs` | Copy `src/lib/safe-path.canonical.mjs` into `starter/scripts/lib/safe-path.mjs` |
 | `pnpm run test:safe-path-distribution` | Byte parity and API parity for safe-path |
 | `pnpm run test:starter-distribution` | Closed `starter/` inventory, forbidden governance paths, package eligibility |
+| `pnpm run test:release-compatibility-matrix` | #21 engines, peer pins, starter `astro check` path, docs matrix parity |
 | `pnpm run test:package-boundary` | npm tarball allowlist, LICENSE/NOTICE/README, no install scripts, consumer install (R9) |
 | `node scripts/check-asset-provenance.mjs` | Theme `public/` and `src/assets/` licensing ledger |
 | `node scripts/check-starter-asset-provenance.mjs` | Starter ships no unledgered binary assets |

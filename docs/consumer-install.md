@@ -37,5 +37,47 @@ pnpm new-post my-first-post
 
 The starter declares Astro, its Svelte integration and Svelte. Keep
 those dependencies when adapting the starter. The theme provides its default
-icon collections. Astro's image service controls whether it installs Sharp. Install
-`@astrojs/check` and `typescript` in your site to run Astro diagnostics.
+icon collections. Astro's image service controls whether it installs Sharp.
+
+## Astro diagnostics (starter)
+
+The in-repo `starter/` template ships `@astrojs/check` and `typescript` as `devDependencies` and
+exposes an out-of-the-box check path on the documented Node.js 24.x floor (minimum 24.0.0):
+
+```sh
+npm run check
+# or: pnpm check
+```
+
+If you fork the starter, keep `scripts.check`, those devDependencies, and
+`tsconfig.json` aligned with the matrix below when you change theme or Astro pins.
+
+## Compatibility and upgrade matrix
+
+Qualified pins for the current repository release candidate (`suntory-theme` on branch `dev` /
+`release/r8-option-a`). CI exercises Node.js 24.x only (minimum 24.0.0); `engines.node` is `>=24.0.0`.
+Upgrade the theme and Astro stack together;
+do not mix unrelated major versions.
+
+| Surface | Component | Qualified pin |
+| --- | --- | --- |
+| Runtime | Node.js | `>=24.0.0` (CI: 24.x) |
+| Theme package | `suntory-theme` | `6.17.0` |
+| Peers (site) | `astro` | `7.4.14` |
+| Peers (site) | `@astrojs/svelte` | `9.1.6` |
+| Peers (site) | `svelte` | `^5.59.1` |
+| Starter dev | `@astrojs/check` | `^0.9.12` |
+| Starter dev | `typescript` | `^6.0.3` |
+| Config schema | `suntory-config` JSON Schema | `dist/schemas/suntory-config.schema.json` in the packed theme |
+
+Optional peers on the theme (`sharp`, and the same `@astrojs/check` /
+`typescript` ranges) remain optional for install size; the starter includes check
+tooling for release qualification (#21).
+
+## Source distribution vs consumer artifacts
+
+Cloning this repository or downloading GitHub **source archives** exposes the
+full engineering tree, including governance and historical assets. That source
+distribution is **not** the same as the curated npm tarball or copied `starter/`
+template (Issue #8 Option A). Filtering consumer artifacts does **not** rewrite
+or license-filter public git history; see `docs/release-readiness.md` and Issue #6.

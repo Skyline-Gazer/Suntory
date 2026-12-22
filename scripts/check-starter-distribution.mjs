@@ -21,6 +21,7 @@ export const STARTER_DISTRIBUTION_INVENTORY = [
 	"src/content.config.ts",
 	"src/icons/.gitkeep",
 	"suntory.config.yaml",
+	"tsconfig.json",
 ];
 
 export const STARTER_FORBIDDEN_NAMES = new Set([
@@ -100,6 +101,16 @@ export function auditStarterDistribution(repoRoot) {
 	assertNoInstallScripts(manifest);
 	if (manifest.private !== true) {
 		throw new Error("starter package.json must remain private");
+	}
+	if (manifest.scripts?.check !== "astro check") {
+		throw new Error(
+			"starter package.json must expose scripts.check = astro check",
+		);
+	}
+	for (const dep of ["@astrojs/check", "typescript"]) {
+		if (!manifest.devDependencies?.[dep]) {
+			throw new Error(`starter package.json must declare devDependency ${dep}`);
+		}
 	}
 	for (const required of [
 		".npmrc",
